@@ -56,6 +56,12 @@ old_g = '<div class="scroll" id="guide-body"></div>'
 assert old_g in s
 s = s.replace(old_g, '<div class="scroll">' + hero('photos/hero-guide.jpg','GUEST EXPERIENCE GUIDE','Make every<br>welcome matter.','Practical guidance, best practices and tools for an exceptional guest experience.','ph-pad') + '<div id="guide-body"></div></div>', 1)
 
+# Guest Services: three separate desks, named by location instead of one catch-all name
+for rid, nm in [(3,'Guest Services – Main Entrance (Door K)'),(17,'Guest Services – Atrium (Door N)'),(18,'Guest Services – Ground Floor (Doors C & J)')]:
+    key = f"{{id:{rid}, num:3, name:'Guest Services (Doors K, N, C & J)'"
+    assert key in s, rid
+    s = s.replace(key, f"{{id:{rid}, num:3, name:'{nm}'")
+
 # JS at end of main script
 i = s.rfind("</script>")
 s = s[:i] + js + "\n" + s[i:]
