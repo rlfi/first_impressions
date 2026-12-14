@@ -390,6 +390,15 @@ function capDates(){
       body = `<div class="status">Not sent to the team yet.</div>
         <div class="actions"><button class="btn primary small" onclick="act(()=>api('/dates/${d.id}/announce',{body:{}}),r=>'Sent to '+r.notified+' members')">${ic('send')} Send RSVP Request</button>
         <button class="btn ghost small" onclick="if(confirm('Delete this date?'))act(()=>api('/dates/${d.id}',{method:'DELETE'}),'Date deleted')">${ic('trash')}</button></div>`;
+      if (open) {
+        const crow = m => { const a=asg.find(x=>x.member_id===m.id);
+          return `<div class="li"><span class="nm">${esc(m.name)}</span><select onchange="act(()=>api('/assign',{body:{date_id:${d.id},member_id:${m.id},position_id:Number(this.value)||null}}))">${posOpts(a?a.position_id:null)}</select></div>`; };
+        body += mapHtml(mapLabels, 'cm'+d.id) + `<div class="subhead">CAPTAINS</div><div class="list">${captains.map(crow).join('')}</div>
+          <div class="status">Members can be assigned once they answer Yes.</div>
+          <div class="actions"><button class="btn ghost small" onclick="openDate=null;render()">Close</button></div>`;
+      } else {
+        body += `<div class="actions"><button class="btn ghost small" onclick="openDate=${d.id};render()">Map &amp; Assignments</button></div>`;
+      }
     } else {
       body = `<div class="counts"><span class="pill g">${yes.length} yes</span><span class="pill r">${no.length} no</span><span class="pill n">${none.length} no reply</span><span class="pill o">${assigned}/${yes.length} assigned</span></div>`;
       if (open) {
@@ -410,7 +419,7 @@ function capDates(){
           ${none.length?`<button class="btn ghost small" onclick="act(()=>api('/dates/${d.id}/remind',{body:{}}),r=>'Reminded '+r.notified)">${ic('bell')} Remind ${none.length}</button>`:''}
           <button class="btn ghost small" onclick="openDate=null;render()">Close</button></div>`;
       } else {
-        body += `<div class="actions"><button class="btn ghost small" onclick="openDate=${d.id};render()">Roster &amp; Assignments</button>
+        body += `<div class="actions"><button class="btn ghost small" onclick="openDate=${d.id};render()">Map &amp; Roster</button>
           ${unsent?`<span class="pill o" style="align-self:center">${unsent} not sent</span>`:''}</div>`;
       }
     }
@@ -451,7 +460,6 @@ function capTeam(){
 function capPositions(){
   $app.innerHTML = `<div class="sec">Positions</div><div class="card">` +
     (admin.positions.length ? `<div class="list">${admin.positions.map(p=>`<div class="li"><span class="muted-ic">${ic('pin')}</span><span class="nm">${esc(p.name)}</span>
-      <button class="btn ghost small" onclick="renamePos(${p.id})">${ic('edit')}</button>
       <button class="btn ghost small" onclick="if(confirm('Remove this position?'))act(()=>api('/positions/${p.id}',{method:'DELETE'}),'Removed')">${ic('trash')}</button></div>`).join('')}</div>` : `<p>No positions yet.</p>`) +
     `</div><div class="card"><label for="np">New position</label><input id="np" placeholder="e.g. Front Left">
       <button class="btn primary" id="addp">${ic('plus')} Add Position</button></div>`;
