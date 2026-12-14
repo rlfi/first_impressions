@@ -228,15 +228,19 @@ function renderSignedOut(){
   $app.innerHTML = `
     <div class="card gold">
       <div class="row"><div class="badge" style="background:var(--teal-pale);color:var(--teal-dark)">${ic('people')}</div>
-      <div><h2>Join the Catch Team</h2><p>Enter your name and the team code from your captain.</p></div></div>
+      <div><h2>Join the Catch Team</h2><p>Enter your name and the team code from your captain. Captains can enter their captain code here too.</p></div></div>
       <label for="nm">Your name</label><input id="nm" autocomplete="name" placeholder="First and last name">
       <label for="code">Team code</label><input id="code" autocapitalize="characters" autocomplete="off">
       <button class="btn primary" id="go">Join</button><div class="err" id="err"></div>
     </div>
-    <button class="linkbtn" onclick="showCaptainLogin=true;render()">Captain sign-in</button>`;
+    <button class="btn ghost" style="width:auto;margin:14px auto 0;padding:10px 18px" onclick="showCaptainLogin=true;render()">Captain Sign-In</button>`;
   document.getElementById('go').onclick = async () => {
     try{
-      const r = await api('/join',{body:{name:document.getElementById('nm').value, code:document.getElementById('code').value}});
+      const code = document.getElementById('code').value.trim();
+      // A 6-digit number is a captain code: sign the captain in from this form too
+      const r = /^\d{6}$/.test(code)
+        ? await api('/captain-login',{body:{code}})
+        : await api('/join',{body:{name:document.getElementById('nm').value, code}});
       token=r.token; localStorage.setItem('catchToken',token); render();
     }catch(e){ document.getElementById('err').textContent = e.message; }
   };
