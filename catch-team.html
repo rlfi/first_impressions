@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Catch Team - ResLife Hub</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ResLife Hub">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root{
+    --teal:#16a394; --teal-dark:#0f7a6e; --teal-pale:#e2f6f2;
+    --gold:#d4af37; --gold-pale:#fbf4dc;
+    --bg:#f7f4ee; --card:#fff; --text:#1c2733; --muted:#7c8a99; --line:#eef1f5;
+    --green:#3fb37f; --green-bg:#e6f7ee; --red:#e35660; --red-bg:#fdeaec;
+    --orange:#f0a323; --orange-bg:#fef2df; --blue:#4a90d9; --blue-bg:#e8f2fc;
+    --shadow:0 6px 18px rgba(15,30,45,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#e7ebf0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;}
+  .shell{max-width:420px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;}
+  @media(min-width:480px){body{padding:24px 0;}.shell{min-height:860px;border-radius:40px;box-shadow:0 30px 60px rgba(10,20,35,0.35);border:8px solid #0b1626;overflow:hidden;}}
+  svg.i{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+  .top-bar{display:flex;align-items:center;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 16px 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+  .icon-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--text);border:none;cursor:pointer;flex:0 0 40px;text-decoration:none;}
+  .top-bar h1{flex:1;font-size:16.5px;font-weight:800;margin:0;text-align:center;padding-right:40px;}
+  .seg{display:flex;gap:4px;margin:12px 16px 0;background:#ebe7df;border-radius:12px;padding:3px;}
+  .seg button{flex:1;border:none;background:none;padding:8px 4px;border-radius:9px;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;position:relative;}
+  .seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,0.08);}
+  .seg .dot{position:absolute;top:5px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--red);}
+  main{flex:1;padding:4px 0 calc(24px + env(safe-area-inset-bottom));}
+  .card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);margin:12px 16px 0;padding:16px;}
+  .card.gold{border-top:2.5px solid var(--gold);}
+  .card h2{margin:0 0 4px;font-size:15.5px;font-weight:800;}
+  .card p{margin:0;font-size:13px;color:var(--muted);line-height:1.45;}
+  .sec{margin:20px 20px 0;font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);}
+  label{display:block;font-size:12px;font-weight:700;margin:14px 0 6px;}
+  input,select,textarea{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid #dfe4ea;border-radius:11px;background:#fff;color:var(--text);}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--teal-pale);border-color:var(--teal);}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:12px;padding:12px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;margin-top:14px;}
+  .btn.primary{background:var(--teal);color:#fff;}
+  .btn.ghost{background:var(--bg);color:var(--text);}
+  .btn.small{width:auto;padding:8px 12px;font-size:12.5px;margin-top:0;}
+  .btn:disabled{opacity:0.5;}
+  .linkbtn{background:none;border:none;color:var(--teal-dark);font:inherit;font-size:13px;font-weight:700;padding:14px 0 0;cursor:pointer;display:block;margin:0 auto;}
+  .err{color:var(--red);font-size:12.5px;margin-top:10px;min-height:1em;}
+  .row{display:flex;align-items:center;gap:12px;}
+  .badge{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .date-big{font-size:17px;font-weight:800;}
+  .date-sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .yn{display:flex;gap:10px;margin-top:14px;}
+  .yn button{flex:1;border-radius:12px;padding:12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;border:2px solid transparent;}
+  .yn .yes{background:var(--green-bg);color:#1f7a50;}
+  .yn .no{background:var(--red-bg);color:#b3343d;}
+  .yn .yes.sel{border-color:var(--green);} .yn .no.sel{border-color:var(--red);}
+  .assigned{margin-top:14px;background:var(--gold-pale);border-radius:12px;padding:12px 14px;}
+  .assigned .k{font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#8a6d12;}
+  .assigned .v{font-size:18px;font-weight:900;margin-top:2px;}
+  .status{margin-top:12px;font-size:13px;color:var(--muted);}
+  .pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;}
+  .pill.g{background:var(--green-bg);color:#1f7a50;} .pill.r{background:var(--red-bg);color:#b3343d;} .pill.n{background:#eef1f5;color:var(--muted);} .pill.o{background:var(--orange-bg);color:#a66a07;}
+  .counts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+  .list{margin-top:10px;}
+  .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;}
+  .li:first-child{border-top:none;}
+  .li .nm{flex:1;min-width:0;font-weight:600;}
+  .li select{width:auto;max-width:55%;font-size:13px;padding:7px 8px;}
+  .subhead{font-size:12px;font-weight:800;margin-top:14px;color:var(--muted);}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .muted-ic{color:var(--muted);display:flex;}
+  .chat{display:flex;flex-direction:column;gap:8px;margin:12px 16px 0;}
+  .msg{max-width:82%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;box-shadow:var(--shadow);}
+  .msg.mine{align-self:flex-end;background:var(--teal);color:#fff;border-color:var(--teal);}
+  .msg .who{font-size:11px;font-weight:800;opacity:0.75;margin-bottom:2px;}
+  .msg .t{font-size:14px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word;}
+  .msg .ts{font-size:10.5px;opacity:0.6;margin-top:3px;}
+  .composer{display:flex;gap:8px;margin:12px 16px 0;position:sticky;bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom));background:var(--bg);padding-top:8px;}
+  .composer textarea{resize:none;height:44px;}
+  .composer button{width:48px;border:none;border-radius:12px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .steps{margin:10px 0 0;padding-left:20px;font-size:13.5px;line-height:1.7;}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1c2733;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90%;text-align:center;}
+  .toast.show{opacity:1;}
+  .empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px;}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top-bar">
+    <a class="icon-btn" href="index.html#home" aria-label="Back" id="back"></a>
+    <h1>Catch Team</h1>
+  </div>
+  <div id="tabs"></div>
+  <main id="app"><div class="empty">Loading…</div></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'https://reslife-catch-team.mgrobinson07.workers.dev';
+const $app = document.getElementById('app');
+const $tabs = document.getElementById('tabs');
+
+function ic(name){
+  const p = {
+    back:'<path d="M15 19l-7-7 7-7"/>',
+    bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    belloff:'<path d="M8.7 3A6 6 0 0 1 18 8a21 21 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.7 4.7 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M2 2l20 20"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+    check:'<path d="M5 12l5 5L20 7"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    people:'<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.6"/><path d="M15 20a5 5 0 0 1 7.5-4.3"/>',
+    share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+    send:'<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>',
+    trash:'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>',
+    pin:'<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'
+  };
+  return `<svg class="i" viewBox="0 0 24 24">${p[name]||''}</svg>`;
+}
+document.getElementById('back').innerHTML = ic('back');
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); }
+function fmtDate(d){
+  const [y,m,day]=d.date.split('-').map(Number);
+  return new Date(y,m-1,day).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+}
+function fmtTime(ts){ const d=new Date(ts.replace(' ','T')+'Z'); return d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+
+let token = localStorage.getItem('catchToken') || '';
+async function api(path, opts={}){
+  const r = await fetch(API+path, {
+    method: opts.method || (opts.body ? 'POST' : 'GET'),
+    headers: {'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})},
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  const data = await r.json().catch(()=>({}));
+  if (r.status === 401) { token=''; localStorage.removeItem('catchToken'); render(); throw new Error('signed-out'); }
+  if (!r.ok) throw new Error(data.error || 'Something went wrong.');
+  return data;
+}
+
+/* ---------- Notifications ---------- */
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const pushSupported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+let swReg = null;
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then(r => { swReg = r; }).catch(()=>{});
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'refresh') render(); });
+}
+function notifState(){
+  if (isIOS && !isStandalone) return 'install';
+  if (!pushSupported) return 'unsupported';
+  return Notification.permission; // granted | denied | default
+}
+async function enableNotifications(){
+  try{
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { toast('Notifications were not allowed.'); return render(); }
+    const reg = swReg || await navigator.serviceWorker.ready;
+    const { vapidPublic } = await api('/config');
+    const key = Uint8Array.from(atob(vapidPublic.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:key });
+    await api('/subscribe', { body:{ endpoint: sub.endpoint } });
+    toast('Notifications are on.');
+  }catch(e){ toast(e.message || 'Could not turn on notifications.'); }
+  render();
+}
+// Keep the server's copy of this device's subscription current
+async function syncSubscription(){
+  if (notifState() !== 'granted') return;
+  try{
+    const reg = swReg || await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (sub) await api('/subscribe', { body:{ endpoint: sub.endpoint } });
+  }catch(e){}
+}
+function notifCard(){
+  const s = notifState();
+  if (s === 'granted') return '';
+  if (s === 'install') return `
+    <div class="card gold">
+      <div class="row"><div class="badge" style="background:var(--orange-bg);color:var(--orange)">${ic('bell')}</div>
+      <div><h2>Add the Hub to your Home Screen</h2><p>iPhone only sends notifications to apps on the Home Screen.</p></div></div>
+      <ol class="steps">
+        <li>Tap the Share button ${ic('share')} in Safari</li>
+        <li>Tap <b>Add to Home Screen</b>, then <b>Add</b></li>
+        <li>Open <b>ResLife Hub</b> from your Home Screen and tap <b>Catch Team</b></li>
+      </ol>
+    </div>`;
+  if (s === 'unsupported') return `<div class="card"><p>This browser can't receive notifications. Check back here for serve dates and your position.</p></div>`;
+  if (s === 'denied') return `<div class="card"><div class="row"><div class="badge" style="background:var(--red-bg);color:var(--red)">${ic('belloff')}</div><p>Notifications are blocked for this app. Turn them on in your phone's Settings to get serve dates and assignments.</p></div></div>`;
+  return `
+    <div class="card gold">
+      <div class="row"><div class="badge" style="background:var(--teal-pale);color:var(--teal-dark)">${ic('bell')}</div>
+      <div><h2>Turn on notifications</h2><p>Get serve dates and your position as soon as they're posted.</p></div></div>
+      <button class="btn primary" onclick="enableNotifications()">Turn On Notifications</button>
+    </div>`;
+}
+
+/* ---------- Signed out ---------- */
+let showCaptainLogin = false;
+function renderSignedOut(){
+  $tabs.innerHTML = '';
+  if (isIOS && !isStandalone) { $app.innerHTML = notifCard() + `<p class="empty">Then join the team from there.</p>`; return; }
+  if (showCaptainLogin) {
+    $app.innerHTML = `
+      <div class="card gold">
+        <h2>Captain sign-in</h2><p>Enter your 6-digit captain code.</p>
+        <label for="cc">Captain code</label><input id="cc" inputmode="numeric" maxlength="6" autocomplete="off">
+        <button class="btn primary" id="go">Sign In</button><div class="err" id="err"></div>
+      </div>
+      <button class="linkbtn" onclick="showCaptainLogin=false;render()">Back to joining the team</button>`;
+    document.getElementById('go').onclick = async () => {
+      try{ const r = await api('/captain-login',{body:{code:document.getElementById('cc').value}}); token=r.token; localStorage.setItem('catchToken',token); render(); }
+      catch(e){ document.getElementById('err').textContent = e.message; }
+    };
+    return;
+  }
+  $app.innerHTML = `
+    <div class="card gold">
+      <div class="row"><div class="badge" style="background:var(--teal-pale);color:var(--teal-dark)">${ic('people')}</div>
+      <div><h2>Join the Catch Team</h2><p>Enter your name and the team code from your captain.</p></div></div>
+      <label for="nm">Your name</label><input id="nm" autocomplete="name" placeholder="First and last name">
+      <label for="code">Team code</label><input id="code" autocapitalize="characters" autocomplete="off">
+      <button class="btn primary" id="go">Join</button><div class="err" id="err"></div>
+    </div>
+    <button class="linkbtn" onclick="showCaptainLogin=true;render()">Captain sign-in</button>`;
+  document.getElementById('go').onclick = async () => {
+    try{
+      const r = await api('/join',{body:{name:document.getElementById('nm').value, code:document.getElementById('code').value}});
+      token=r.token; localStorage.setItem('catchToken',token); render();
+    }catch(e){ document.getElementById('err').textContent = e.message; }
+  };
+}
+
+/* ---------- Member ---------- */
+async function rsvp(id, answer){
+  try{ await api('/rsvp',{body:{date_id:id, answer}}); toast(answer==='yes'?"Thanks! You're on the list.":'Got it. Thanks for letting us know.'); render(); }
+  catch(e){ toast(e.message); }
+}
+function memberHome(data){
+  $tabs.innerHTML = '';
+  const dates = data.dates || [];
+  const cards = dates.map(d => {
+    let inner;
+    if (d.answer === 'yes' && d.position) inner = `
+      <div class="assigned"><div class="k">Your position</div><div class="v">${esc(d.position)}</div></div>
+      <div class="status">Serving both services.</div>`;
+    else if (d.answer === 'yes') inner = `<div class="status"><span class="pill g">Yes</span>&nbsp; You're on the list. Your position will show here once a captain assigns it.</div>
+      <button class="linkbtn" style="margin:0;padding-top:10px" onclick="rsvp(${d.id},'no')">Can't make it now?</button>`;
+    else if (d.answer === 'no') inner = `<div class="status"><span class="pill r">No</span>&nbsp; You said you can't serve.</div>
+      <button class="linkbtn" style="margin:0;padding-top:10px" onclick="rsvp(${d.id},'yes')">Can make it now?</button>`;
+    else inner = `<p style="margin-top:10px;font-size:13.5px;color:var(--text)">Can you serve both services?</p>
+      <div class="yn"><button class="yes" onclick="rsvp(${d.id},'yes')">Yes</button><button class="no" onclick="rsvp(${d.id},'no')">No</button></div>`;
+    return `<div class="card gold">
+      <div class="row"><div class="badge" style="background:var(--blue-bg);color:var(--blue)">${ic('calendar')}</div>
+      <div><div class="date-big">${fmtDate(d)}</div><div class="date-sub">${esc(d.times)}${d.label?' · '+esc(d.label):''}</div></div></div>
+      ${inner}</div>`;
+  }).join('');
+  $app.innerHTML = notifCard() + `<div class="sec">Serve dates</div>` +
+    (cards || `<div class="empty">No serve dates right now. You'll be notified when one is posted.</div>`);
+}
+
+/* ---------- Captain ---------- */
+let capTab = localStorage.getItem('catchCapTab') || 'dates';
+let openDate = null;
+let admin = null;
+let chatTimer = null;
+function setCapTab(t){ capTab=t; localStorage.setItem('catchCapTab',t); render(); }
+
+function capTabs(){
+  const pending = admin.members.filter(m=>m.status==='pending').length;
+  const t = [['dates','Dates'],['team','Team'],['chat','Captains'],['positions','Positions']];
+  $tabs.innerHTML = `<div class="seg">${t.map(([k,l])=>`<button class="${capTab===k?'on':''}" onclick="setCapTab('${k}')">${l}${k==='team'&&pending?'<span class="dot"></span>':''}</button>`).join('')}</div>`;
+}
+async function act(fn, msg){ try{ const r = await fn(); if (msg) toast(typeof msg==='function'?msg(r):msg); render(); }catch(e){ toast(e.message); } }
+
+function capDates(){
+  const members = admin.members.filter(m=>m.role==='member' && m.status==='active');
+  const posOpts = id => `<option value="">Assign…</option>` + admin.positions.map(p=>`<option value="${p.id}" ${p.id===id?'selected':''}>${esc(p.name)}</option>`).join('');
+  const cards = admin.dates.map(d => {
+    const rs = admin.rsvps.filter(r=>r.date_id===d.id);
+    const yes = members.filter(m=>rs.find(r=>r.member_id===m.id && r.answer==='yes'));
+    const no = members.filter(m=>rs.find(r=>r.member_id===m.id && r.answer==='no'));
+    const none = members.filter(m=>!rs.find(r=>r.member_id===m.id));
+    const asg = admin.assignments.filter(a=>a.date_id===d.id);
+    const unsent = asg.filter(a=>!a.sent_at && yes.find(m=>m.id===a.member_id)).length;
+    const assigned = yes.filter(m=>asg.find(a=>a.member_id===m.id)).length;
+    const open = openDate === d.id;
+    let body = '';
+    if (!d.announced_at) {
+      body = `<div class="status">Not sent to the team yet.</div>
+        <div class="actions"><button class="btn primary small" onclick="act(()=>api('/dates/${d.id}/announce',{body:{}}),r=>'Sent to '+r.notified+' members')">${ic('send')} Send RSVP Request</button>
+        <button class="btn ghost small" onclick="if(confirm('Delete this date?'))act(()=>api('/dates/${d.id}',{method:'DELETE'}),'Date deleted')">${ic('trash')}</button></div>`;
+    } else {
+      body = `<div class="counts"><span class="pill g">${yes.length} yes</span><span class="pill r">${no.length} no</span><span class="pill n">${none.length} no reply</span><span class="pill o">${assigned}/${yes.length} assigned</span></div>`;
+      if (open) {
+        body += `<div class="subhead">YES: ASSIGN POSITIONS</div><div class="list">` +
+          (yes.map(m=>{ const a=asg.find(x=>x.member_id===m.id);
+            return `<div class="li"><span class="nm">${esc(m.name)}</span>${a&&a.sent_at?`<span class="muted-ic" title="Sent">${ic('check')}</span>`:''}
+              <select onchange="act(()=>api('/assign',{body:{date_id:${d.id},member_id:${m.id},position_id:Number(this.value)||null}}))">${posOpts(a?a.position_id:null)}</select></div>`;}).join('') || '<div class="li"><span class="nm" style="color:var(--muted)">No one yet</span></div>') + `</div>`;
+        if (!admin.positions.length) body += `<div class="status">Add positions in the Positions tab to assign them.</div>`;
+        if (no.length) body += `<div class="subhead">NO</div><div class="list">${no.map(m=>`<div class="li"><span class="nm">${esc(m.name)}</span></div>`).join('')}</div>`;
+        if (none.length) body += `<div class="subhead">NO REPLY</div><div class="list">${none.map(m=>`<div class="li"><span class="nm">${esc(m.name)}</span></div>`).join('')}</div>`;
+        body += `<div class="actions">
+          ${unsent?`<button class="btn primary small" onclick="act(()=>api('/dates/${d.id}/send-assignments',{body:{}}),r=>'Sent '+r.notified+' assignment'+(r.notified===1?'':'s'))">${ic('send')} Send ${unsent} Assignment${unsent===1?'':'s'}</button>`:''}
+          ${none.length?`<button class="btn ghost small" onclick="act(()=>api('/dates/${d.id}/remind',{body:{}}),r=>'Reminded '+r.notified)">${ic('bell')} Remind ${none.length}</button>`:''}
+          <button class="btn ghost small" onclick="openDate=null;render()">Close</button></div>`;
+      } else {
+        body += `<div class="actions"><button class="btn ghost small" onclick="openDate=${d.id};render()">Roster &amp; Assignments</button>
+          ${unsent?`<span class="pill o" style="align-self:center">${unsent} not sent</span>`:''}</div>`;
+      }
+    }
+    return `<div class="card gold">
+      <div class="row"><div class="badge" style="background:var(--blue-bg);color:var(--blue)">${ic('calendar')}</div>
+      <div><div class="date-big">${fmtDate(d)}</div><div class="date-sub">${esc(d.times)}${d.label?' · '+esc(d.label):''}</div></div></div>
+      ${body}</div>`;
+  }).join('');
+  $app.innerHTML = notifCard() + `<div class="sec">Serve dates</div>` + (cards || '<div class="empty">No upcoming dates.</div>') + `
+    <div class="sec">Add a date</div>
+    <div class="card">
+      <label for="nd">Date</label><input type="date" id="nd">
+      <label for="nt">Times</label><input id="nt" value="9 & 11 AM">
+      <label for="nl">Label (optional)</label><input id="nl" placeholder="e.g. Special service">
+      <button class="btn primary" id="addd">${ic('plus')} Add Date</button>
+    </div>`;
+  document.getElementById('addd').onclick = () => act(()=>api('/dates',{body:{date:document.getElementById('nd').value,times:document.getElementById('nt').value,label:document.getElementById('nl').value}}),'Date added. Send the RSVP request when ready.');
+}
+
+function capTeam(){
+  const pend = admin.members.filter(m=>m.status==='pending');
+  const act_ = admin.members.filter(m=>m.status==='active' && m.role==='member');
+  const caps = admin.members.filter(m=>m.role==='captain');
+  const bell = m => m.devices ? `<span class="muted-ic" title="Notifications on">${ic('bell')}</span>` : `<span class="muted-ic" title="Notifications off" style="color:var(--red)">${ic('belloff')}</span>`;
+  $app.innerHTML = notifCard() +
+    (pend.length ? `<div class="sec">Join requests</div><div class="card"><div class="list">${pend.map(m=>`
+      <div class="li"><span class="nm">${esc(m.name)}</span>
+        <button class="btn primary small" onclick="act(()=>api('/members/${m.id}/approve',{body:{}}),'Approved')">Approve</button>
+        <button class="btn ghost small" onclick="if(confirm('Decline ${esc(m.name).replace(/'/g,'')}?'))act(()=>api('/members/${m.id}/remove',{body:{}}),'Declined')">Decline</button></div>`).join('')}</div></div>` : '') +
+    `<div class="sec">Members (${act_.length})</div><div class="card">` +
+      (act_.length ? `<div class="list">${act_.map(m=>`<div class="li">${bell(m)}<span class="nm">${esc(m.name)}</span>
+        <button class="btn ghost small" onclick="if(confirm('Remove ${esc(m.name).replace(/'/g,'')} from the team?'))act(()=>api('/members/${m.id}/remove',{body:{}}),'Removed')">${ic('trash')}</button></div>`).join('')}</div>
+        <p style="margin-top:10px;font-size:12px">${ic('belloff')} means that person hasn't turned on notifications yet.</p>` : `<p>No members yet. Share the team code so people can join.</p>`) +
+    `</div><div class="sec">Captains</div><div class="card"><div class="list">${caps.map(m=>`<div class="li">${bell(m)}<span class="nm">${esc(m.name)}</span></div>`).join('')}</div></div>`;
+}
+
+function capPositions(){
+  $app.innerHTML = `<div class="sec">Positions</div><div class="card">` +
+    (admin.positions.length ? `<div class="list">${admin.positions.map(p=>`<div class="li"><span class="muted-ic">${ic('pin')}</span><span class="nm">${esc(p.name)}</span>
+      <button class="btn ghost small" onclick="renamePos(${p.id})">${ic('edit')}</button>
+      <button class="btn ghost small" onclick="if(confirm('Remove this position?'))act(()=>api('/positions/${p.id}',{method:'DELETE'}),'Removed')">${ic('trash')}</button></div>`).join('')}</div>` : `<p>No positions yet.</p>`) +
+    `</div><div class="card"><label for="np">New position</label><input id="np" placeholder="e.g. Front Left">
+      <button class="btn primary" id="addp">${ic('plus')} Add Position</button></div>`;
+  document.getElementById('addp').onclick = () => act(()=>api('/positions',{body:{name:document.getElementById('np').value}}),'Position added');
+}
+function renamePos(id){
+  const p = admin.positions.find(x=>x.id===id);
+  const name = prompt('Rename position', p ? p.name : '');
+  if (name && name.trim()) act(()=>api('/positions',{body:{id, name}}),'Renamed');
+}
+
+let chatMsgs = [];
+async function capChat(){
+  $app.innerHTML = `<div class="chat" id="chat"></div>
+    <div class="composer"><textarea id="cm" placeholder="Message the captains"></textarea><button id="cs" aria-label="Send">${ic('send')}</button></div>`;
+  const draw = () => {
+    const el = document.getElementById('chat'); if (!el) return;
+    el.innerHTML = chatMsgs.length ? chatMsgs.map(m=>`<div class="msg ${m.member_id===admin.me.id?'mine':''}">
+      ${m.member_id===admin.me.id?'':`<div class="who">${esc(m.name)}</div>`}<div class="t">${esc(m.body)}</div><div class="ts">${fmtTime(m.created_at)}</div></div>`).join('')
+      : '<div class="empty">Captains only. Members can\'t see this.</div>';
+    el.lastElementChild?.scrollIntoView({block:'end'});
+  };
+  const load = async () => { try{ const r = await api('/chat'); chatMsgs = r.messages; draw(); }catch(e){} };
+  draw(); await load();
+  document.getElementById('cs').onclick = async () => {
+    const ta = document.getElementById('cm'); const v = ta.value.trim(); if (!v) return;
+    ta.value=''; try{ await api('/chat',{body:{body:v}}); await load(); }catch(e){ toast(e.message); ta.value=v; }
+  };
+  clearInterval(chatTimer);
+  chatTimer = setInterval(()=>{ if (capTab==='chat' && document.visibilityState==='visible') load(); }, 6000);
+}
+
+/* ---------- Main ---------- */
+async function render(){
+  clearInterval(chatTimer);
+  if (!token) return renderSignedOut();
+  try{
+    const me = (await api('/me')).me;
+    syncSubscription();
+    if (me.status === 'pending') {
+      $tabs.innerHTML = '';
+      $app.innerHTML = `<div class="card gold"><div class="row"><div class="badge" style="background:var(--orange-bg);color:var(--orange)">${ic('clock')}</div>
+        <div><h2>Waiting for approval</h2><p>A captain will approve you shortly, ${esc(me.name.split(' ')[0])}.</p></div></div></div>` + notifCard();
+      return;
+    }
+    if (me.role === 'captain') {
+      admin = await api('/admin');
+      capTabs();
+      if (capTab==='team') capTeam(); else if (capTab==='chat') capChat(); else if (capTab==='positions') capPositions(); else capDates();
+    } else {
+      memberHome(await api('/my'));
+    }
+  }catch(e){
+    if (e.message !== 'signed-out') $app.innerHTML = `<div class="empty">Couldn't load. Check your connection and try again.<br><button class="btn ghost small" style="margin:12px auto 0" onclick="render()">Retry</button></div>`;
+  }
+}
+document.addEventListener('visibilitychange', () => { if (token && document.visibilityState==='visible' && capTab!=='chat') render(); });
+render();
+</script>
+</body>
+</html>

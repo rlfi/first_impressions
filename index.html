@@ -1083,10 +1083,11 @@ const tiles = [
   {icon:'map', color:'var(--green)', bg:'var(--green-bg)', title:'Campus Map', sub:'Explore the campus', go:'map'},
   {icon:'question', color:'var(--blue)', bg:'var(--blue-bg)', title:'Quick Answers', sub:'Common questions', go:'search'},
   {icon:'phone', color:'var(--teal-dark)', bg:'var(--teal-pale)', title:'Important Contacts', sub:'Staff & emergency info', go:'contacts'},
-  {icon:'chat', color:'var(--red)', bg:'var(--red-bg)', title:'Contact Your Captain', sub:"Text if you can't serve", go:'captains'}
+  {icon:'chat', color:'var(--red)', bg:'var(--red-bg)', title:'Contact Your Captain', sub:"Text if you can't serve", go:'captains'},
+  {icon:'hand', color:'var(--blue)', bg:'var(--blue-bg)', title:'Catch Team', sub:'Serve dates & positions', link:'catch-team.html'}
 ];
 document.getElementById('home-tiles').innerHTML = tiles.map(t=>`
-  <div class="tile" onclick="${t.external?`window.open('${t.external}','_blank')`:`go('${t.go}')`}">
+  <div class="tile" onclick="${t.external?`window.open('${t.external}','_blank')`:t.link?`location.href='${t.link}'`:`go('${t.go}')`}">
     ${badgeIcon(t.icon,t.color,t.bg)}
     <h3>${t.title}</h3>
     ${t.sub?`<p>${t.sub}</p>`:''}
