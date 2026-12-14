@@ -708,115 +708,162 @@
     50%{transform:translateY(-6px);}
   }
 
-/* ================= PREMIUM PREVIEW THEME ================= */
+/* ================= GUEST EXPERIENCE 2.0 PREVIEW THEME ================= */
 @font-face{font-family:LxSerif;src:url(fonts/serif.woff2) format('woff2');font-display:swap}
 @font-face{font-family:LxSerif;font-style:italic;src:url(fonts/serif-italic.woff2) format('woff2');font-display:swap}
 @font-face{font-family:LxSans;font-weight:100 900;src:url(fonts/sans.woff2) format('woff2');font-display:swap}
 :root{
-  --ink:#0B1626; --paper:#F6F3EE; --stone:#8C8478; --gold:#C9A96E; --gold-d:#9A7A43; --gold-l:#E6CFA0; --hair:rgba(11,22,38,.08);
+  --ink:#0E1B2C; --navy2:#16283F; --paper:#F7F5F1; --stone:#7F8794; --hair:rgba(14,27,44,.07);
+  --gold:#C9A96E; --gold-l:#E6CFA0;
   --bg:var(--paper); --text:var(--ink); --muted:var(--stone); --line:var(--hair);
-  --teal:var(--ink); --teal-dark:var(--gold-d); --teal-pale:#EFE9DD;
-  --shadow:0 1px 2px rgba(11,22,38,.04),0 10px 28px rgba(11,22,38,.07);
+  --shadow:0 1px 2px rgba(14,27,44,.04),0 8px 24px rgba(14,27,44,.07);
 }
-body{font-family:LxSans,-apple-system,sans-serif;background:#d6d9de;letter-spacing:-.005em}
+body{font-family:LxSans,-apple-system,sans-serif;background:#d6d9de;letter-spacing:-.01em}
 .shell{background:var(--paper)}
 @media(min-width:480px){.shell{border-color:#05090f;border-radius:50px;box-shadow:0 40px 80px rgba(5,10,20,.4)}}
-svg.i{stroke-width:1.5}
+svg.i{stroke-width:1.8}
 
-/* inner-screen headers: quiet, editorial */
+/* headers: centered, bold, calm */
 .top-bar{background:var(--paper);border-bottom:none;padding-top:calc(18px + env(safe-area-inset-top))}
-.top-bar h1{font-family:LxSerif;font-weight:400;font-size:24px;letter-spacing:-.01em;line-height:1.05}
-.top-bar.left-align h1{font-size:34px}
-.icon-btn{background:#fff;border:1px solid var(--hair);color:var(--ink)}
+.top-bar h1{font-family:LxSans;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.top-bar.left-align h1{font-family:LxSerif;font-weight:400;font-size:36px;letter-spacing:-.01em}
+.icon-btn{background:#fff;border:1px solid var(--hair);color:var(--ink);box-shadow:0 1px 2px rgba(14,27,44,.05)}
 .icon-btn svg.i{width:17px;height:17px}
 
+/* editorial page intro */
+.px-intro{padding:6px 22px 4px}
+.px-kick{font-size:10.5px;letter-spacing:.22em;font-weight:700;color:var(--stone)}
+.px-h{font-family:LxSerif;font-size:40px;line-height:1;margin-top:8px;letter-spacing:-.01em}
+.px-h em{color:#9A7A43}
+.px-sub{font-size:14px;color:var(--stone);margin-top:8px;line-height:1.45}
+.px-search{display:flex;align-items:center;gap:10px;margin:16px 16px 0;background:#fff;border-radius:16px;padding:13px 14px;color:var(--stone);font-size:14.5px;box-shadow:var(--shadow);cursor:pointer}
+.px-search svg.i{width:18px;height:18px}
+
+/* segmented pills */
+.pill-toggle,.underline-tabs{display:flex;background:#ECE9E3!important;border-radius:14px!important;padding:4px!important;margin:16px 16px 10px!important;gap:0!important;border:none!important}
+.pill-toggle button,.underline-tabs button{flex:1!important;background:none!important;border:none!important;box-shadow:none!important;border-radius:11px!important;padding:10px 4px!important;font-size:13px!important;font-weight:600!important;color:#5d6673!important;text-transform:none!important;letter-spacing:-.01em!important;transition:all .2s}
+.pill-toggle button.active,.underline-tabs button.active{background:var(--ink)!important;color:#fff!important;box-shadow:0 4px 12px rgba(14,27,44,.25)!important}
+.underline-tabs button::after{display:none!important}
+
 /* cards & lists */
-.list-card,.info-card,.alert-card,.room-detail,.contact-row,.detail-block{border:none!important;border-radius:22px!important;box-shadow:var(--shadow)!important;background:#fff}
-.list-row{border-color:var(--hair)!important;padding-top:15px;padding-bottom:15px}
-.row-badge,.badge{background:#F1ECE2!important;color:var(--gold-d)!important;border-radius:50%!important}
-.row-badge svg.i,.badge svg.i{stroke-width:1.5}
-.row-text h4{font-family:LxSerif;font-weight:400;font-size:21px;letter-spacing:-.005em;line-height:1.1}
-.row-text p{color:var(--stone);font-size:12.5px;margin-top:4px}
-.chev{color:#b9b1a5}
-.info-card h4,.alert-card .a-head,.room-detail h3{font-family:LxSerif;font-weight:400;font-size:21px}
-.detail-hero{background:var(--ink)!important;color:#fff}
-.detail-hero h2{font-family:LxSerif;font-weight:400;font-size:34px;letter-spacing:-.01em}
-.detail-circle{background:rgba(201,169,110,.18)!important;color:var(--gold-l)!important}
-.detail-block h5{letter-spacing:.2em;color:var(--stone)}
-.sec-label{letter-spacing:.22em;font-size:10.5px;color:var(--stone)}
+.list-card,.info-card,.room-detail,.contact-row,.detail-block{border:none!important;border-radius:22px!important;box-shadow:var(--shadow)!important;background:#fff}
+.list-row{border-color:var(--hair)!important;padding-top:14px;padding-bottom:14px}
+.row-badge,.badge{border-radius:14px!important}
+.row-text h4{font-weight:650;font-size:16px;letter-spacing:-.02em}
+.row-text p{color:var(--stone);font-size:12.5px;margin-top:3px}
+.chev{color:#b9bec6}
+.info-card h4,.room-detail h3{font-weight:700;letter-spacing:-.02em}
+.detail-hero{background:linear-gradient(160deg,#13253C,#0E1B2C)!important;color:#fff}
+.detail-hero h2{font-family:LxSerif;font-weight:400;font-size:36px;letter-spacing:-.01em}
+.sec-label{letter-spacing:.2em;font-size:10.5px;color:var(--stone)}
 
-/* emergency card: ink with a red signal */
-.alert-card{background:var(--ink)!important;color:#fff!important;position:relative;overflow:hidden}
+/* emergency card */
+.alert-card{background:var(--ink)!important;color:#fff!important;border:none!important;border-radius:22px!important;position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .alert-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#E5484D}
-.alert-card .a-head{font-family:LxSans;font-size:11px!important;letter-spacing:.22em;font-weight:600;color:#FF8A8D!important}
-.alert-card .a-num{font-family:LxSerif;font-weight:400;font-size:26px;color:#fff}
-.alert-card p{color:rgba(255,255,255,.78)!important}
-
-/* toggles → underline tabs */
-.pill-toggle{background:transparent!important;border-bottom:1px solid var(--hair);border-radius:0!important;padding:0!important;margin:6px 18px 8px!important;gap:20px;justify-content:flex-start}
-.pill-toggle button{background:none!important;box-shadow:none!important;color:var(--stone)!important;font-weight:500!important;font-size:14px!important;padding:8px 0 11px!important;border-radius:0!important;flex:none!important;position:relative}
-.pill-toggle button.active{color:var(--ink)!important;font-weight:650!important}
-.pill-toggle button.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);border-radius:2px}
-.underline-tabs button.active{color:var(--ink)!important;border-color:var(--ink)!important}
+.alert-card .a-head{font-size:11px!important;letter-spacing:.2em;font-weight:700;color:#FF8A8D!important}
+.alert-card .a-num{font-family:LxSerif;font-weight:400;font-size:27px;color:#fff}
+.alert-card p{color:rgba(255,255,255,.8)!important}
 
 /* buttons, chips, search */
 .btn-primary,.cta-btn,.send-btn,.splash-btn{background:var(--ink)!important;color:#fff!important;border-radius:14px!important}
 .btn-secondary{border-radius:14px!important;border-color:var(--hair)!important;color:var(--ink)!important;background:#fff!important}
-.chip,.suggest-chip,.door-chip{background:#fff!important;border:1px solid var(--hair)!important;color:var(--ink)!important;border-radius:99px!important}
+.chip,.suggest-chip,.door-chip{background:#fff!important;border:1px solid var(--hair)!important;color:var(--ink)!important;border-radius:99px!important;box-shadow:0 1px 2px rgba(14,27,44,.04)}
 .door-chip.active{background:var(--ink)!important;color:#fff!important}
-.search-bar{background:#fff!important;border:1px solid var(--hair)!important;border-radius:16px!important;box-shadow:var(--shadow)}
+.search-bar{background:#fff!important;border:none!important;border-radius:16px!important;box-shadow:var(--shadow)}
 .bubble.bot{background:#fff!important;border:none!important;box-shadow:var(--shadow)}
 .bubble.user{background:var(--ink)!important}
 .bot-avatar{background:var(--ink)!important;color:var(--gold-l)!important;font-family:LxSerif}
 .chat-input-row{background:var(--paper)!important;border-top:1px solid var(--hair)!important}
+.legend-list .row{border-radius:14px}
+.legend-list .row.active{background:#fff!important;box-shadow:var(--shadow)}
 
-/* floating glass navigation */
-.bottom-nav{margin:0 18px calc(14px + env(safe-area-inset-bottom));padding:6px!important;border-radius:30px;border:1px solid rgba(11,22,38,.05)!important;
-  background:rgba(255,255,255,.82)!important;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 12px 30px rgba(11,22,38,.14)}
-.nav-btn{border-radius:24px;padding:7px 0!important;font-weight:600!important;color:#8a919c!important;font-size:10px!important}
+/* floating navigation */
+.bottom-nav{margin:0 16px calc(12px + env(safe-area-inset-bottom));padding:6px!important;border-radius:30px;border:1px solid rgba(14,27,44,.05)!important;
+  background:rgba(255,255,255,.86)!important;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 12px 30px rgba(14,27,44,.14)}
+.nav-btn{border-radius:24px;padding:7px 0!important;font-weight:600!important;color:#7c8592!important;font-size:10px!important}
 .nav-btn.active{background:var(--ink);color:#fff!important}
 
-/* ---------- new home ---------- */
-#screen-home{background:var(--ink);position:relative}
+/* ---------- HOME ---------- */
+#screen-home{background:var(--ink)}
 #screen-home .scroll{background:var(--ink)!important;color:#fff}
 #home-tiles,.hero{display:none!important}
-.lx-hero{position:relative;height:430px;background:url(hero.jpg) 50% 30%/cover}
-.lx-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,38,.6) 0%,rgba(11,22,38,.12) 30%,rgba(11,22,38,.5) 62%,var(--ink) 100%)}
-.lx-top{position:absolute;z-index:2;top:calc(22px + env(safe-area-inset-top));left:24px;right:24px;display:flex;align-items:center}
-.lx-word{font-size:11px;letter-spacing:.3em;font-weight:600;color:#fff}
-.lx-word span{color:var(--gold-l)}
-.lx-bell{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.08);backdrop-filter:blur(10px)}
-.lx-bell svg.i{width:17px;height:17px}
-.lx-hello{position:absolute;z-index:2;left:24px;right:24px;bottom:96px}
-.lx-date{font-size:10.5px;letter-spacing:.26em;font-weight:600;color:var(--gold-l)}
-.lx-h1{font-family:LxSerif;font-size:48px;line-height:.98;margin-top:10px;color:#fff;letter-spacing:-.005em}
-.lx-h1 em{color:var(--gold-l)}
-.lx-tag{font-size:14px;color:rgba(255,255,255,.72);margin-top:8px}
-.lx-glass{position:relative;z-index:3;margin:-78px 16px 0;border-radius:26px;padding:18px 20px;background:rgba(255,255,255,.09);
-  backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 40px rgba(0,0,0,.3);color:#fff;cursor:pointer;display:block;text-decoration:none}
-.lx-k{font-size:10px;letter-spacing:.22em;font-weight:600;color:rgba(255,255,255,.6)}
-.lx-gt{font-family:LxSerif;font-size:28px;line-height:1.05;margin-top:5px}
-.lx-gm{font-size:13px;color:rgba(255,255,255,.7);margin-top:5px}
-.lx-row{display:flex;align-items:center;gap:12px}
-.lx-ring{margin-left:auto;flex:0 0 64px;height:64px;border-radius:50%;border:1px solid rgba(201,169,110,.6);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.lx-ring b{font-family:LxSerif;font-weight:400;font-size:27px;line-height:1;color:var(--gold-l)}
-.lx-ring span{font-size:8px;letter-spacing:.18em;color:rgba(255,255,255,.6);margin-top:2px}
-.lx-pos{margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
-.lx-pos i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.lx-pos small{margin-left:auto;color:var(--gold-l);font-size:12.5px}
-.lx-list{padding:24px 24px 30px}
-.lx-sec{font-size:10px;letter-spacing:.24em;color:rgba(255,255,255,.42);font-weight:600;margin:6px 0 4px}
-.lx-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px;color:#fff;cursor:pointer}
-.lx-item svg.i{color:var(--gold-l);width:20px;height:20px}
-.lx-item .lx-sub{font-size:12px;color:rgba(255,255,255,.45);margin-top:2px}
-.lx-item .lx-arr{margin-left:auto;color:rgba(255,255,255,.3)}
-.lx-links{display:flex;gap:20px;margin-top:22px;font-size:13px}
-.lx-links a{color:var(--gold-l);text-decoration:none;display:flex;align-items:center;gap:6px}
-.lx-links svg.i{width:14px;height:14px}
-#screen-home .bottom-nav{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-#screen-home .nav-btn{color:rgba(255,255,255,.6)!important}
+.lx-hero{position:relative;height:440px;background:url(hero.jpg) 50% 28%/cover}
+.lx-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,27,44,.55) 0%,rgba(14,27,44,.08) 28%,rgba(14,27,44,.55) 66%,var(--ink) 100%)}
+.lx-top{position:absolute;z-index:2;top:calc(22px + env(safe-area-inset-top));left:22px;right:22px;display:flex;align-items:center}
+.lx-word{font-size:14px;letter-spacing:.24em;font-weight:700;color:#fff}
+.lx-bell{margin-left:auto;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+.lx-bell svg.i{width:18px;height:18px}
+.lx-hello{position:absolute;z-index:2;left:22px;right:22px;bottom:22px}
+.lx-date{font-size:11px;letter-spacing:.2em;font-weight:700;color:#fff;opacity:.9}
+.lx-h1{font-family:LxSerif;font-size:46px;line-height:1;margin-top:8px;color:#fff}
+.lx-tag{font-size:15px;color:rgba(255,255,255,.85);margin-top:8px}
+.lx-body{padding:8px 16px 24px}
+.lx-sec{font-size:17px;font-weight:650;letter-spacing:-.02em;margin:14px 6px 12px;color:#fff}
+.lx-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lx-q{background:#F7F5F1;border-radius:20px;padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;color:var(--ink);font-size:11.5px;font-weight:650;text-align:center;line-height:1.15;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.lx-qi{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.lx-qi svg.i{width:21px;height:21px;stroke-width:2}
+.lx-card{background:#F7F5F1;border-radius:22px;overflow:hidden;color:var(--ink)}
+.lx-row{display:flex;align-items:center;gap:13px;padding:13px 16px;border-top:1px solid var(--hair);cursor:pointer;text-decoration:none;color:inherit}
+.lx-row:first-child{border-top:none}
+.lx-ri{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:0 0 36px}
+.lx-ri svg.i{width:19px;height:19px;stroke-width:2}
+.lx-rt{font-size:15.5px;font-weight:600;letter-spacing:-.02em}
+.lx-rs{font-size:12px;color:var(--stone);margin-top:2px}
+.lx-arr{margin-left:auto;color:#b9bec6}
+.lx-arr svg.i{width:17px;height:17px}
+#screen-home .bottom-nav{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#screen-home .nav-btn{color:rgba(255,255,255,.65)!important}
 #screen-home .nav-btn.active{background:#fff;color:var(--ink)!important}
-#screen-home .cap-banner{margin:16px 16px 0}
+#screen-home .cap-banner{margin:4px 0 10px}
+
+/* ---------- FIND A MINISTRY ---------- */
+.px-cat{position:relative;margin:12px 16px 0;border-radius:22px;overflow:hidden;color:#fff;padding:18px 18px 16px;cursor:pointer;min-height:96px;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
+.px-cat .pc-ic{position:absolute;right:-10px;top:-10px;opacity:.16}
+.px-cat .pc-ic svg.i{width:120px;height:120px;stroke-width:1.2}
+.px-cat .pc-t{font-size:22px;font-weight:700;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+.px-cat .pc-s{font-size:12.5px;opacity:.8;margin-top:3px}
+.px-cat .pc-a{margin-left:auto;align-self:center;transition:transform .2s}
+.px-cat.open .pc-a{transform:rotate(90deg)}
+.px-cat-list{margin:8px 16px 0;display:none}
+.px-cat-list.open{display:block}
+
+/* ---------- GUIDE ---------- */
+.px-prog{margin:8px 16px 12px;background:#fff;border-radius:22px;padding:18px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow)}
+.px-ring{position:relative;width:76px;height:76px;flex:0 0 76px}
+.px-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.px-pt{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.px-ps{font-size:12.5px;color:var(--stone);margin-top:3px}
+.px-bar{height:7px;border-radius:7px;background:#ECE9E3;margin-top:10px;overflow:hidden}
+.px-bar i{display:block;height:100%;background:#34C759;border-radius:7px;transition:width .3s}
+.px-sec{margin:0 16px 10px;background:#fff;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.px-sh{display:flex;align-items:center;gap:12px;padding:15px 16px;cursor:pointer}
+.px-done{width:24px;height:24px;border-radius:50%;border:2px solid #d5d9df;flex:0 0 24px;display:flex;align-items:center;justify-content:center}
+.px-done.on{background:#34C759;border-color:#34C759;color:#fff}
+.px-done svg.i{width:14px;height:14px;stroke-width:3}
+.px-st{font-size:15.5px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+.px-sc{font-size:12px;color:var(--stone);margin-top:3px}
+.px-sa{margin-left:auto;color:#b9bec6;transition:transform .2s}
+.px-sec.open .px-sa{transform:rotate(90deg)}
+.px-items{display:none;padding:0 16px 10px 52px}
+.px-sec.open .px-items{display:block}
+.px-it{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--hair);cursor:pointer;font-size:14px;line-height:1.4}
+.px-cb{width:20px;height:20px;border-radius:6px;border:2px solid #cfd4da;flex:0 0 20px;margin-top:1px;display:flex;align-items:center;justify-content:center}
+.px-it.on .px-cb{background:var(--ink);border-color:var(--ink);color:#fff}
+.px-it.on .px-cb svg.i{width:12px;height:12px;stroke-width:3}
+.px-it.on span{color:var(--stone)}
+.px-quote{margin:14px 16px 20px;border-radius:22px;overflow:hidden;position:relative;height:150px;background:url(hero.jpg) 50% 40%/cover;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.px-quote::before{content:"";position:absolute;inset:0;background:rgba(14,27,44,.62)}
+.px-quote div{position:relative;font-family:LxSerif;font-style:italic;font-size:30px;line-height:1.05;color:var(--gold-l)}
+.px-quote small{position:relative;font-size:11px;letter-spacing:.2em;margin-top:10px;opacity:.85}
+.px-reset{display:block;margin:0 auto;background:none;border:none;color:var(--stone);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+
+/* ---------- NURSERY ---------- */
+.animal-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;padding:6px 16px 20px!important}
+.animal-card{background:#fff!important;border:none!important;border-radius:20px!important;box-shadow:var(--shadow);padding:16px 14px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px;position:relative;min-height:120px}
+.animal-emoji{font-size:44px!important;line-height:1}
+.animal-card span.name{font-size:16px!important;font-weight:700!important;letter-spacing:-.02em;margin-top:auto}
+.animal-card .lvl{font-size:11.5px;color:var(--stone);font-weight:500}
 
 </style>
 </head>
@@ -869,11 +916,10 @@ svg.i{stroke-width:1.5}
       </div>
 
       <div class="lx-hero">
-        <div class="lx-top"><div class="lx-word">RESLIFE <span>·</span> GUEST EXPERIENCE</div><div class="lx-bell" id="lx-bell"></div></div>
-        <div class="lx-hello"><div class="lx-date" id="lx-date"></div><div class="lx-h1" id="lx-greet">Good morning,<br><em>Team.</em></div><div class="lx-tag">See a need. Fill a need.</div></div>
+        <div class="lx-top"><div class="lx-word">RESLIFE</div><div class="lx-bell" id="lx-bell"></div></div>
+        <div class="lx-hello"><div class="lx-date" id="lx-date"></div><div class="lx-h1" id="lx-greet"></div><div class="lx-tag">See a need. Fill a need.</div></div>
       </div>
-      <a class="lx-glass" href="catch-team.html" id="lx-serve"></a>
-      <div class="lx-list" id="lx-list"></div>
+      <div class="lx-body" id="lx-body"></div>
       <a class="cap-banner" id="cap-banner" href="sms-signup.html" hidden>
         <span id="icon-cap-banner"></span>
         <div class="cb-text">
@@ -915,10 +961,13 @@ svg.i{stroke-width:1.5}
   <div class="screen" id="screen-ministry">
     <div class="top-bar">
       <button class="icon-btn" onclick="back()"><span id="icon-ministry-back"></span></button>
-      <h1>Where Does This Ministry Meet?</h1>
+      <h1>Find a Ministry</h1>
       <button class="icon-btn" onclick="go('search')"><span id="icon-ministry-search"></span></button>
     </div>
     <div class="scroll">
+      <div class="px-intro"><div class="px-kick">FIND YOUR PLACE</div><div class="px-h">There's a place<br>for you.</div>
+        <div class="px-sub">Every ministry, every room, every service.</div></div>
+      <div class="px-search" onclick="go('search')"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search ministries, rooms or leaders…</div>
       <div class="pill-toggle" id="ministry-toggle"></div>
       <div id="ministry-list"></div>
     </div>
@@ -953,6 +1002,7 @@ svg.i{stroke-width:1.5}
       <div style="width:40px"></div>
     </div>
     <div class="scroll">
+      <div class="px-intro"><div class="px-h">Find Your<br>Nursery Room</div><div class="px-sub">Choose the child's room by animal name.</div></div>
       <div class="pill-toggle" id="nursery-toggle"></div>
       <div class="animal-grid" id="nursery-grid"></div>
     </div>
@@ -1909,59 +1959,138 @@ render();
   else if(initialHash==='map-level1'){ setFloor('main'); }
 })();
 
-/* ---------- PREVIEW HOME ---------- */
-(function(){
-  const I = d => `<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
-  const P = {
-    search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
-    map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
-    chat:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 3V11.5A8.5 8.5 0 0 1 11.5 3h1A8.5 8.5 0 0 1 21 11.5z"/>',
-    heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-    q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5V14M12 17.5v.01"/>',
-    phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
-    arr:'<path d="M9 6l6 6-6 6"/>', ext:'<path d="M14 4h6v6M10 14L20 4"/>',
-    bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'
-  };
-  document.getElementById('lx-bell').innerHTML = I(P.bell);
-  const now = new Date(), h = now.getHours();
-  const part = h<12 ? 'morning' : h<17 ? 'afternoon' : 'evening';
-  document.getElementById('lx-greet').innerHTML = `Good ${part},<br><em>Team.</em>`;
-  document.getElementById('lx-date').textContent = now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}).toUpperCase().replace(',', ' ·');
-  const item = (icon,title,sub,act) => `<div class="lx-item" onclick="${act}">${I(P[icon])}<div><div>${title}</div>${sub?`<div class="lx-sub">${sub}</div>`:''}</div><span class="lx-arr">${I(P.arr)}</span></div>`;
-  document.getElementById('lx-list').innerHTML =
-    `<div class="lx-sec">ON A SUNDAY</div>` +
-    item('search','Find a ministry','Rooms &amp; locations',"go('ministry')") +
-    item('map','Campus map','Every floor and door',"go('map')") +
-    item('chat','Contact your captain',"Text if you can't serve","go('captains')") +
-    `<div class="lx-sec" style="margin-top:22px">RESOURCES</div>` +
-    item('heart','Guest Experience Guide','Best practices &amp; steps',"go('guide')") +
-    item('q','Quick answers','Common questions',"go('search')") +
-    item('phone','Important contacts','Staff &amp; emergency info',"go('contacts')") +
-    `<div class="lx-links"><a href="https://reslife.org/ministries/" target="_blank">${I(P.ext)}reslife.org</a><a href="https://reslife.churchcenter.com/registrations/events" target="_blank">${I(P.ext)}Classes &amp; Events</a></div>`;
+/* ================= GUEST EXPERIENCE 2.0 PREVIEW ================= */
+var PX = {
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+  pin:'<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  people:'<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.6"/><path d="M15 20a5 5 0 0 1 7.5-4.3"/>',
+  book:'<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v17H5.5A2.5 2.5 0 0 0 3 22.5z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v17h5.5a2.5 2.5 0 0 1 2.5 2.5z"/>',
+  chat:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 3V11.5A8.5 8.5 0 0 1 11.5 3h1A8.5 8.5 0 0 1 21 11.5z"/>',
+  text:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 3V11.5A8.5 8.5 0 0 1 11.5 3h1A8.5 8.5 0 0 1 21 11.5z"/><path d="M8 10h8M8 14h5"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5V14M12 17.5v.01"/>',
+  hand:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3 14.5a1.5 1.5 0 0 1 2.4-1.8L8 15"/>',
+  baby:'<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M10.5 8h.01M13.5 8h.01"/>',
+  ext:'<path d="M14 4h6v6M10 14L20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+  arr:'<path d="M9 6l6 6-6 6"/>', check:'<path d="M5 12l5 5L20 7"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/>'
+};
+var pxI = n => `<svg class="i" viewBox="0 0 24 24">${PX[n]}</svg>`;
 
-  // Serving card: live from Catch Team when signed in on this device
-  const card = document.getElementById('lx-serve');
-  const generic = () => { card.innerHTML = `<div class="lx-row"><div><div class="lx-k">CATCH TEAM</div><div class="lx-gt">Serve dates &amp; positions</div><div class="lx-gm">RSVP, see your spot on the map</div></div></div>`; };
-  generic();
-  const tok = localStorage.getItem('catchToken');
-  if (!tok) return;
-  const API = 'https://reslife-catch-team.mgrobinson07.workers.dev';
-  fetch(API + '/my', {headers:{Authorization:'Bearer '+tok}}).then(r=>r.json()).then(d=>{
-    if (!d.me || d.me.role !== 'member') {
-      card.innerHTML = `<div class="lx-row"><div><div class="lx-k">CATCH TEAM · ${d.me?String(d.me.role).toUpperCase():''}</div><div class="lx-gt">Open dashboard</div><div class="lx-gm">Dates, roster &amp; assignments</div></div></div>`;
-      return;
-    }
-    const next = (d.dates||[])[0]; if (!next) return;
-    const [y,m,dd] = next.date.split('-').map(Number); const dt = new Date(y,m-1,dd);
-    const days = Math.max(0, Math.round((dt - new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
-    const label = dt.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
-    const status = next.position ? `<div class="lx-pos"><i></i>${next.position}<small>View on map →</small></div>`
-      : next.answer === 'yes' ? `<div class="lx-pos"><i></i>You're on the list<small>Position coming soon</small></div>`
-      : next.answer === 'no' ? `<div class="lx-pos"><i style="background:#8c8478"></i>You said you can't serve</div>`
-      : `<div class="lx-pos"><i></i>Can you serve?<small>Answer now →</small></div>`;
-    card.innerHTML = `<div class="lx-row"><div><div class="lx-k">YOU'RE SERVING</div><div class="lx-gt">${label}</div><div class="lx-gm">Catch Team · ${next.times}</div></div><div class="lx-ring"><b>${days}</b><span>DAYS</span></div></div>${status}`;
-  }).catch(()=>{});
+/* ---------- HOME ---------- */
+(function(){
+  document.getElementById('lx-bell').innerHTML = pxI('bell');
+  const now = new Date(), h = now.getHours();
+  document.getElementById('lx-greet').innerHTML = `Good ${h<12?'morning':h<17?'afternoon':'evening'},<br><i>Team.</i>`;
+  document.getElementById('lx-date').textContent = now.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}).toUpperCase();
+  const q = (icon,color,bg,label,act) => `<div class="lx-q" onclick="${act}"><div class="lx-qi" style="background:${bg};color:${color}">${pxI(icon)}</div>${label}</div>`;
+  const row = (icon,color,bg,title,sub,act,href) => `<${href?`a href="${href}" target="_blank"`:`div onclick="${act}"`} class="lx-row"><div class="lx-ri" style="background:${bg};color:${color}">${pxI(icon)}</div><div><div class="lx-rt">${title}</div><div class="lx-rs">${sub}</div></div><span class="lx-arr">${pxI(href?'ext':'arr')}</span></${href?'a':'div'}>`;
+  document.getElementById('lx-body').innerHTML =
+    `<div class="lx-sec">Quick Access</div>
+     <div class="lx-quick">
+       ${q('pin','#F0A323','#FEF2DF','Campus<br>Map',"go('map')")}
+       ${q('people','#7C5CBF','#EFE9FB','Find a<br>Ministry',"go('ministry')")}
+       ${q('book','#4A90D9','#E8F2FC','Guest<br>Guide',"go('guide')")}
+       ${q('chat','#E35660','#FDEAEC','Ask<br>ResLife',"go('chat')")}
+     </div>
+     <div class="lx-sec" style="margin-top:22px">Serving</div>
+     <div class="lx-card">
+       ${row('text','#E35660','#FDEAEC','Contact Your Captain',"Text if you can't serve","go('captains')")}
+       ${row('phone','#16A394','#E2F6F2','Important Contacts','Staff &amp; emergency info',"go('contacts')")}
+       ${row('q','#4A90D9','#E8F2FC','Quick Answers','Common questions',"go('search')")}
+       ${row('hand','#3FB37F','#E6F7EE','Catch Team','Serve dates &amp; positions',"location.href='catch-team.html'")}
+     </div>
+     <div class="lx-sec" style="margin-top:22px">ResLife</div>
+     <div class="lx-card">
+       ${row('ext','#7C5CBF','#EFE9FB','ResLife Website','Ministries &amp; more','', 'https://reslife.org/ministries/')}
+       ${row('cal','#0F7A6E','#E2F6F2','Classes &amp; Events',"See what's coming up",'', 'https://reslife.churchcenter.com/registrations/events')}
+     </div>`;
 })();
+
+/* ---------- FIND A MINISTRY: grouped by audience ---------- */
+var PX_GROUPS = [
+  {k:'adults', t:'Adults', s:'Services, classes &amp; coffee', icon:'people', bg:'linear-gradient(135deg,#1E3A5F,#0E1B2C)',
+    match:m=>!/school|grade|pre-k/i.test(m.title)},
+  {k:'students', t:'Students', s:'Middle &amp; High School', icon:'star', bg:'linear-gradient(135deg,#5B3F99,#2B1F4F)',
+    match:m=>/school/i.test(m.title)},
+  {k:'kids', t:'Kids', s:'6 weeks – 5th grade', icon:'baby', bg:'linear-gradient(135deg,#C2702A,#6E3A12)',
+    match:m=>/grade|pre-k/i.test(m.title)}
+];
+var pxOpen = {adults:true, students:false, kids:false};
+function buildMinistryToggle(){
+  const labels=[{k:'sunam',l:'Sunday AM'},{k:'sunpm',l:'Sunday PM'},{k:'wed',l:'Wednesday'}];
+  document.getElementById('ministry-toggle').innerHTML = labels.map(o=>
+    `<button class="${o.k===currentDay?'active':''}" onclick="setDay('${o.k}')">${o.l}</button>`).join('');
+}
+function pxToggleGroup(k){ pxOpen[k]=!pxOpen[k]; renderMinistryList(); }
+function renderMinistryList(){
+  if (!PX_GROUPS) return;
+  const items = ministries[currentDay].map((m,i)=>({m,i}));
+  document.getElementById('ministry-list').innerHTML = PX_GROUPS.map(g=>{
+    const rows = items.filter(x=>g.match(x.m));
+    if (!rows.length) return '';
+    return `<div class="px-cat ${pxOpen[g.k]?'open':''}" style="background:${g.bg}" onclick="pxToggleGroup('${g.k}')">
+        <div class="pc-ic">${pxI(g.icon)}</div>
+        <div><div class="pc-t">${g.t}</div><div class="pc-s">${g.s} · ${rows.length}</div></div>
+        <div class="pc-a">${pxI('arr')}</div></div>
+      <div class="px-cat-list ${pxOpen[g.k]?'open':''}"><div class="list-card">${rows.map(({m,i})=>`
+        <div class="list-row" onclick="openMinistry('${currentDay}',${i})">
+          <div class="row-badge" style="background:${m.bg};color:${m.color};">${ic(m.icon)}</div>
+          <div class="row-text"><h4>${m.title}</h4><p>${pinSvgSmall()}${m.loc}${m.pastor?' · '+m.pastor:''}</p></div>
+          <div class="chev">${ic('chevron')}</div>
+        </div>`).join('')}</div></div>`;
+  }).join('') + '<div style="height:16px"></div>';
+}
+
+/* ---------- GUIDE: progress + collapsible sections ---------- */
+let pxChecks = {}; try{ pxChecks = JSON.parse(localStorage.getItem('pxGuide')||'{}'); }catch(e){}
+let pxGuideOpen = 0;
+function pxSaveChecks(){ try{ localStorage.setItem('pxGuide', JSON.stringify(pxChecks)); }catch(e){} }
+function renderGuide(){
+  const total = guideSections.reduce((n,s)=>n+s.items.length,0);
+  const done = Object.values(pxChecks).filter(Boolean).length;
+  const secsDone = guideSections.filter((s,si)=>s.items.every((_,ii)=>pxChecks[si+'-'+ii])).length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  const C = 2*Math.PI*32;
+  document.getElementById('guide-body').innerHTML = `
+    <div class="px-prog">
+      <div class="px-ring"><svg viewBox="0 0 76 76" width="76" height="76"><circle cx="38" cy="38" r="32" fill="none" stroke="#ECE9E3" stroke-width="7"/>
+        <circle cx="38" cy="38" r="32" fill="none" stroke="#34C759" stroke-width="7" stroke-linecap="${pct?'round':'butt'}" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 38 38)"/></svg><b>${pct}%</b></div>
+      <div style="flex:1"><div class="px-pt">Your Training Progress</div><div class="px-ps">${secsDone} of ${guideSections.length} sections complete</div><div class="px-bar"><i style="width:${pct}%"></i></div></div>
+    </div>` +
+    guideSections.map((s,si)=>{
+      const all = s.items.every((_,ii)=>pxChecks[si+'-'+ii]);
+      return `<div class="px-sec ${pxGuideOpen===si?'open':''}">
+        <div class="px-sh" onclick="pxGuideOpen=(pxGuideOpen===${si}?-1:${si});renderGuide()">
+          <div class="px-done ${all?'on':''}">${all?pxI('check'):''}</div>
+          ${badgeIcon(s.icon,s.color,s.bg,36)}
+          <div><div class="px-st">${s.title}</div><div class="px-sc">${s.items.length} practices</div></div>
+          <div class="px-sa">${pxI('arr')}</div></div>
+        <div class="px-items">${s.items.map((t,ii)=>{const on=pxChecks[si+'-'+ii];
+          return `<div class="px-it ${on?'on':''}" onclick="pxChecks['${si}-${ii}']=!pxChecks['${si}-${ii}'];pxSaveChecks();renderGuide()"><div class="px-cb">${on?pxI('check'):''}</div><span>${t}</span></div>`;}).join('')}</div>
+      </div>`;}).join('') +
+    `<div class="px-quote"><div>See a need.<br>Fill a need.</div><small>PHILIPPIANS 2:4</small></div>
+     <button class="px-reset" onclick="if(confirm('Reset your checklist?')){pxChecks={};pxSaveChecks();renderGuide();}">Reset checklist</button><div style="height:20px"></div>`;
+}
+renderGuide();
+
+/* ---------- NURSERY ---------- */
+function buildNurseryToggle(){
+  document.getElementById('nursery-toggle').innerHTML = `
+    <button class="${nurseryLevel==='lower'?'active':''}" onclick="setNurseryLevel('lower')">Lower Level</button>
+    <button class="${nurseryLevel==='upper'?'active':''}" onclick="setNurseryLevel('upper')">Upper Level</button>`;
+}
+function renderNursery(){
+  const list = nurseryLevel==='lower'?nurseryLower:nurseryUpper;
+  const lvl = nurseryLevel==='lower'?'Lower Level':'Upper Level';
+  document.getElementById('nursery-grid').innerHTML = list.map(([name,emoji])=>`
+    <div class="animal-card"><span class="animal-emoji">${emoji}</span><span class="name">${name}</span><span class="lvl">${lvl}</span></div>`).join('');
+}
+buildNurseryToggle(); renderNursery(); buildMinistryToggle(); renderMinistryList();
 
 </script>
 </body>
