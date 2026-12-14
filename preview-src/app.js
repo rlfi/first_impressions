@@ -155,3 +155,39 @@ function areaPhoto(name){ const hit = AREA_PHOTOS.find(([re])=>re.test(name||'')
     if (ph && hero){ hero.classList.add('has-photo'); hero.style.setProperty("--ph", `linear-gradient(180deg,rgba(14,27,44,.3),rgba(14,27,44,.9)),url(${ph}) center/cover`); }
   };
 })();
+
+/* ---------- SEARCH: keyword matching + quick answers ---------- */
+var PX_STOP = new Set('where whats what is are the a an closest nearest near how do does i im to find can for my of in at on and me get there it you your go with show tell about please s'.split(' '));
+var PX_SYN = {bathroom:'restroom',bathrooms:'restroom',toilet:'restroom',toilets:'restroom',washroom:'restroom',restrooms:'restroom',kids:'kid',children:'kid',child:'kid',cafe:'café'};
+function pxTokens(q){
+  return q.toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9é]+/).filter(Boolean)
+    .map(w=>PX_SYN[w]||w).filter(w=>!PX_STOP.has(w))
+    .map(w=>w.length>4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0,-1) : w);
+}
+runSearch = function(){
+  const raw = document.getElementById('search-input').value.trim();
+  const q = raw.toLowerCase();
+  const defaultEl = document.getElementById('search-default');
+  const resultsEl = document.getElementById('search-results');
+  if(!q){ defaultEl.style.display=''; resultsEl.style.display='none'; return; }
+  defaultEl.style.display='none'; resultsEl.style.display='';
+  const toks = pxTokens(q);
+  const scored = searchIndex.map(it=>{
+    const t = it.title.toLowerCase(), s = it.sub.toLowerCase();
+    let sc = (t.includes(q)?10:0) + (s.includes(q)?4:0);
+    toks.forEach(w=>{ if(t.includes(w)) sc+=3; else if(s.includes(w)) sc+=1; });
+    return {it, sc};
+  }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,12).map(x=>x.it);
+  const qn = ' '+toks.join(' ')+' ';
+  const answers = chatRules.filter(r=>r.kw.some(k=>{ const kt = pxTokens(k).join(' '); return kt && (qn.includes(' '+kt+' ') || q.includes(k)); })).slice(0,2);
+  const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let html = answers.map(r=>`<div class="sr-answer"><div class="sr-k">Quick answer</div><div class="sr-a">${r.a}</div>${/restroom/.test(r.kw.join(' '))?`<button class="sr-btn" onclick="go('map')">Open Campus Map</button>`:''}</div>`).join('');
+  if (scored.length) html += `<div class="list-card">${scored.map(m=>`
+    <div class="list-row" onclick="searchIndex_click(${searchIndex.indexOf(m)})">
+      <div class="row-badge" style="background:${m.bg};color:${m.color};">${ic(m.icon)}</div>
+      <div class="row-text"><h4>${m.title}</h4><p>${m.sub}</p></div>
+      <div class="chev">${ic('chevron')}</div>
+    </div>`).join('')}</div>`;
+  if (!html) html = `<div class="cta-block"><p>No results for "${esc(raw)}".</p></div>`;
+  resultsEl.innerHTML = html;
+};
