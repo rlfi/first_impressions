@@ -948,6 +948,16 @@ svg.i{stroke-width:1.8}
 #screen-home .lx-rs{color:rgba(255,255,255,.55)}
 #screen-home .lx-arr{color:rgba(255,255,255,.35)}
 
+/* real area photos */
+.rd-banner{height:170px;margin:-16px -16px 14px;border-radius:22px 22px 0 0;background-size:cover;background-position:center}
+.room-detail{overflow:hidden}
+.rd-photo{display:none!important}
+.detail-hero.has-photo{background:var(--ph)!important;padding-top:130px!important}
+.detail-hero.has-photo .md-icon,.detail-hero.has-photo>div:first-child:not(h2){display:none}
+.detail-hero.has-photo .loc{color:rgba(255,255,255,.8)!important}
+.detail-hero.has-photo *{text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.detail-hero.has-photo .loc+*,.detail-hero.has-photo [class*=pastor]{color:var(--gold-l)!important}
+
 </style>
 </head>
 <body>
@@ -2175,15 +2185,29 @@ function renderNursery(){
 }
 buildNurseryToggle(); renderNursery(); buildMinistryToggle(); renderMinistryList();
 
-/* ---------- MAP: photo thumb on the Worship Center card ---------- */
+/* ---------- AREA PHOTOS (real ResLife photos where we have them) ---------- */
+var AREA_PHOTOS = [
+  [/^Worship Center: Main/, 'photos/worship-center.jpg'],
+  [/Ground Floor \(9th/, 'photos/areas/ground-floor.jpg'],
+  [/^Atrium$/, 'photos/areas/atrium.jpg']
+];
+function areaPhoto(name){ const hit = AREA_PHOTOS.find(([re])=>re.test(name||'')); return hit ? hit[1] : null; }
 (function(){
-  const orig = selectRoom;
+  const origSel = selectRoom;
   selectRoom = function(id){
-    orig(id);
-    const r = roomById(id), head = document.querySelector('#room-detail-slot .rd-head');
-    if (head && /Worship Center/.test(r.name)) head.insertAdjacentHTML('afterbegin','<div class="rd-photo" style="background-image:url(photos/worship-center.jpg)"></div>');
+    origSel(id);
+    const ph = areaPhoto(roomById(id).name), card = document.querySelector('#room-detail-slot .room-detail');
+    if (ph && card) card.insertAdjacentHTML('afterbegin', `<div class="rd-banner" style="background-image:url(${ph})"></div>`);
   };
   if (typeof selectedRoom!=='undefined' && selectedRoom) selectRoom(selectedRoom);
+  const origMin = openMinistry;
+  openMinistry = function(day, i){
+    origMin(day, i);
+    const m = ministries[day][i]; let ph = null;
+    if (m.mapRoom){ const r = roomById(m.mapRoom); ph = r && areaPhoto(r.name); }
+    const hero = document.querySelector('#md-body .detail-hero');
+    if (ph && hero){ hero.classList.add('has-photo'); hero.style.setProperty("--ph", `linear-gradient(180deg,rgba(14,27,44,.3),rgba(14,27,44,.9)),url(${ph}) center/cover`); }
+  };
 })();
 
 </script>
