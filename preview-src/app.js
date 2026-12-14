@@ -1,0 +1,133 @@
+
+/* ================= GUEST EXPERIENCE 2.0 PREVIEW ================= */
+var PX = {
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+  pin:'<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  people:'<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.6"/><path d="M15 20a5 5 0 0 1 7.5-4.3"/>',
+  book:'<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v17H5.5A2.5 2.5 0 0 0 3 22.5z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v17h5.5a2.5 2.5 0 0 1 2.5 2.5z"/>',
+  chat:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 3V11.5A8.5 8.5 0 0 1 11.5 3h1A8.5 8.5 0 0 1 21 11.5z"/>',
+  text:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 3V11.5A8.5 8.5 0 0 1 11.5 3h1A8.5 8.5 0 0 1 21 11.5z"/><path d="M8 10h8M8 14h5"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5V14M12 17.5v.01"/>',
+  hand:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3 14.5a1.5 1.5 0 0 1 2.4-1.8L8 15"/>',
+  baby:'<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M10.5 8h.01M13.5 8h.01"/>',
+  ext:'<path d="M14 4h6v6M10 14L20 4M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+  arr:'<path d="M9 6l6 6-6 6"/>', check:'<path d="M5 12l5 5L20 7"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/>'
+};
+var pxI = n => `<svg class="i" viewBox="0 0 24 24">${PX[n]}</svg>`;
+
+/* ---------- HOME ---------- */
+(function(){
+  document.getElementById('lx-bell').innerHTML = pxI('bell');
+  const now = new Date(), h = now.getHours();
+  document.getElementById('lx-greet').innerHTML = `Good ${h<12?'morning':h<17?'afternoon':'evening'},<br><i>Team.</i>`;
+  document.getElementById('lx-date').textContent = now.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}).toUpperCase();
+  const q = (icon,color,bg,label,act) => `<div class="lx-q" onclick="${act}"><div class="lx-qi" style="background:${bg};color:${color}">${pxI(icon)}</div>${label}</div>`;
+  const row = (icon,color,bg,title,sub,act,href) => `<${href?`a href="${href}" target="_blank"`:`div onclick="${act}"`} class="lx-row"><div class="lx-ri" style="background:${bg};color:${color}">${pxI(icon)}</div><div><div class="lx-rt">${title}</div><div class="lx-rs">${sub}</div></div><span class="lx-arr">${pxI(href?'ext':'arr')}</span></${href?'a':'div'}>`;
+  document.getElementById('lx-body').innerHTML =
+    `<div class="lx-sec">Quick Access</div>
+     <div class="lx-quick">
+       ${q('pin','#F0A323','#FEF2DF','Campus<br>Map',"go('map')")}
+       ${q('people','#7C5CBF','#EFE9FB','Find a<br>Ministry',"go('ministry')")}
+       ${q('book','#4A90D9','#E8F2FC','Guest<br>Guide',"go('guide')")}
+       ${q('chat','#E35660','#FDEAEC','Ask<br>ResLife',"go('chat')")}
+     </div>
+     <div class="lx-sec" style="margin-top:22px">Serving</div>
+     <div class="lx-card">
+       ${row('text','#E35660','#FDEAEC','Contact Your Captain',"Text if you can't serve","go('captains')")}
+       ${row('phone','#16A394','#E2F6F2','Important Contacts','Staff &amp; emergency info',"go('contacts')")}
+       ${row('q','#4A90D9','#E8F2FC','Quick Answers','Common questions',"go('search')")}
+       ${row('hand','#3FB37F','#E6F7EE','Catch Team','Serve dates &amp; positions',"location.href='catch-team.html'")}
+     </div>
+     <div class="lx-sec" style="margin-top:22px">ResLife</div>
+     <div class="lx-card">
+       ${row('ext','#7C5CBF','#EFE9FB','ResLife Website','Ministries &amp; more','', 'https://reslife.org/ministries/')}
+       ${row('cal','#0F7A6E','#E2F6F2','Classes &amp; Events',"See what's coming up",'', 'https://reslife.churchcenter.com/registrations/events')}
+     </div>`;
+})();
+
+/* ---------- FIND A MINISTRY: grouped by audience ---------- */
+var PX_GROUPS = [
+  {k:'adults', t:'Adults', s:'Services, classes &amp; coffee', icon:'people', ppl:['p-woman','p-man','p-older'], bg:'linear-gradient(135deg,#1E3A5F,#0E1B2C)',
+    match:m=>!/school|grade|pre-k/i.test(m.title)},
+  {k:'students', t:'Students', s:'Middle &amp; High School', icon:'star', ppl:['p-stud1','p-stud2','p-stud3'], bg:'linear-gradient(135deg,#5B3F99,#2B1F4F)',
+    match:m=>/school/i.test(m.title)},
+  {k:'kids', t:'Kids', s:'6 weeks – 5th grade', icon:'baby', ppl:['p-girl','p-boy','p-baby'], bg:'linear-gradient(135deg,#C2702A,#6E3A12)',
+    match:m=>/grade|pre-k/i.test(m.title)}
+];
+var pxOpen = {adults:true, students:false, kids:false};
+function buildMinistryToggle(){
+  const labels=[{k:'sunam',l:'Sunday AM'},{k:'sunpm',l:'Sunday PM'},{k:'wed',l:'Wednesday'}];
+  document.getElementById('ministry-toggle').innerHTML = labels.map(o=>
+    `<button class="${o.k===currentDay?'active':''}" onclick="setDay('${o.k}')">${o.l}</button>`).join('');
+}
+function pxToggleGroup(k){ pxOpen[k]=!pxOpen[k]; renderMinistryList(); }
+function renderMinistryList(){
+  if (!PX_GROUPS) return;
+  const items = ministries[currentDay].map((m,i)=>({m,i}));
+  document.getElementById('ministry-list').innerHTML = PX_GROUPS.map(g=>{
+    const rows = items.filter(x=>g.match(x.m));
+    if (!rows.length) return '';
+    return `<div class="px-cat ${pxOpen[g.k]?'open':''}" style="background:${g.bg}" onclick="pxToggleGroup('${g.k}')">
+        <div class="pc-ppl">${g.ppl.map(n=>`<img src="illus/${n}.svg" alt="">`).join('')}</div>
+        <div><div class="pc-t">${g.t}</div><div class="pc-s">${g.s} · ${rows.length}</div></div>
+        <div class="pc-a">${pxI('arr')}</div></div>
+      <div class="px-cat-list ${pxOpen[g.k]?'open':''}"><div class="list-card">${rows.map(({m,i})=>`
+        <div class="list-row" onclick="openMinistry('${currentDay}',${i})">
+          <div class="row-badge" style="background:${m.bg};color:${m.color};">${ic(m.icon)}</div>
+          <div class="row-text"><h4>${m.title}</h4><p>${pinSvgSmall()}${m.loc}${m.pastor?' · '+m.pastor:''}</p></div>
+          <div class="chev">${ic('chevron')}</div>
+        </div>`).join('')}</div></div>`;
+  }).join('') + '<div style="height:16px"></div>';
+}
+
+/* ---------- GUIDE: progress + collapsible sections ---------- */
+let pxChecks = {}; try{ pxChecks = JSON.parse(localStorage.getItem('pxGuide')||'{}'); }catch(e){}
+let pxGuideOpen = 0;
+function pxSaveChecks(){ try{ localStorage.setItem('pxGuide', JSON.stringify(pxChecks)); }catch(e){} }
+function renderGuide(){
+  const total = guideSections.reduce((n,s)=>n+s.items.length,0);
+  const done = Object.values(pxChecks).filter(Boolean).length;
+  const secsDone = guideSections.filter((s,si)=>s.items.every((_,ii)=>pxChecks[si+'-'+ii])).length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  const C = 2*Math.PI*32;
+  document.getElementById('guide-body').innerHTML = `
+    <div class="px-prog">
+      <div class="px-ring"><svg viewBox="0 0 76 76" width="76" height="76"><circle cx="38" cy="38" r="32" fill="none" stroke="#ECE9E3" stroke-width="7"/>
+        <circle cx="38" cy="38" r="32" fill="none" stroke="#34C759" stroke-width="7" stroke-linecap="${pct?'round':'butt'}" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 38 38)"/></svg><b>${pct}%</b></div>
+      <div style="flex:1"><div class="px-pt">Your Training Progress</div><div class="px-ps">${secsDone} of ${guideSections.length} sections complete</div><div class="px-bar"><i style="width:${pct}%"></i></div></div>
+    </div>` +
+    guideSections.map((s,si)=>{
+      const all = s.items.every((_,ii)=>pxChecks[si+'-'+ii]);
+      return `<div class="px-sec ${pxGuideOpen===si?'open':''}">
+        <div class="px-sh" onclick="pxGuideOpen=(pxGuideOpen===${si}?-1:${si});renderGuide()">
+          <div class="px-done ${all?'on':''}">${all?pxI('check'):''}</div>
+          ${badgeIcon(s.icon,s.color,s.bg,36)}
+          <div><div class="px-st">${s.title}</div><div class="px-sc">${s.items.length} practices</div></div>
+          <div class="px-sa">${pxI('arr')}</div></div>
+        <div class="px-items">${s.items.map((t,ii)=>{const on=pxChecks[si+'-'+ii];
+          return `<div class="px-it ${on?'on':''}" onclick="pxChecks['${si}-${ii}']=!pxChecks['${si}-${ii}'];pxSaveChecks();renderGuide()"><div class="px-cb">${on?pxI('check'):''}</div><span>${t}</span></div>`;}).join('')}</div>
+      </div>`;}).join('') +
+    `<div class="px-quote"><div>See a need.<br>Fill a need.</div><small>PHILIPPIANS 2:4</small></div>
+     <button class="px-reset" onclick="if(confirm('Reset your checklist?')){pxChecks={};pxSaveChecks();renderGuide();}">Reset checklist</button><div style="height:20px"></div>`;
+}
+renderGuide();
+
+/* ---------- NURSERY ---------- */
+function buildNurseryToggle(){
+  document.getElementById('nursery-toggle').innerHTML = `
+    <button class="${nurseryLevel==='lower'?'active':''}" onclick="setNurseryLevel('lower')">Lower Level</button>
+    <button class="${nurseryLevel==='upper'?'active':''}" onclick="setNurseryLevel('upper')">Upper Level</button>`;
+}
+function renderNursery(){
+  const list = nurseryLevel==='lower'?nurseryLower:nurseryUpper;
+  const lvl = nurseryLevel==='lower'?'Lower Level':'Upper Level';
+  document.getElementById('nursery-grid').innerHTML = list.map(([name,emoji])=>`
+    <div class="animal-card"><img class="animal-ill" src="illus/${name==='The Big Room'?'big-room':name.toLowerCase()}.svg" alt=""><span class="name">${name}</span><span class="lvl">${lvl}</span></div>`).join('');
+}
+buildNurseryToggle(); renderNursery(); buildMinistryToggle(); renderMinistryList();
