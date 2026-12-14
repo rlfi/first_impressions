@@ -143,7 +143,8 @@ function ic(name){
     edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
     expand:'<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
     close:'<path d="M6 6l12 12M18 6L6 18"/>',
-    minus:'<path d="M5 12h14"/>'
+    minus:'<path d="M5 12h14"/>',
+    chat:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 3V11.5A8.5 8.5 0 0 1 11.5 3h1A8.5 8.5 0 0 1 21 11.5z"/>'
   };
   return `<svg class="i" viewBox="0 0 24 24">${p[name]||''}</svg>`;
 }
@@ -454,7 +455,15 @@ function capTeam(){
       (act_.length ? `<div class="list">${act_.map(m=>`<div class="li">${bell(m)}<span class="nm">${esc(m.name)}</span>
         <button class="btn ghost small" onclick="if(confirm('Remove ${esc(m.name).replace(/'/g,'')} from the team?'))act(()=>api('/members/${m.id}/remove',{body:{}}),'Removed')">${ic('trash')}</button></div>`).join('')}</div>
         <p style="margin-top:10px;font-size:12px">${ic('belloff')} means that person hasn't turned on notifications yet.</p>` : `<p>No members yet. Share the team code so people can join.</p>`) +
-    `</div><div class="sec">Captains</div><div class="card"><div class="list">${caps.map(m=>`<div class="li">${bell(m)}<span class="nm">${esc(m.name)}</span></div>`).join('')}</div></div>`;
+    `</div>` + notJoined() + `<div class="sec">Captains</div><div class="card"><div class="list">${caps.map(m=>`<div class="li">${bell(m)}<span class="nm">${esc(m.name)}</span></div>`).join('')}</div></div>`;
+}
+
+function notJoined(){
+  const left = (admin.roster||[]).filter(r=>!r.member_id);
+  if (!left.length) return '';
+  return `<div class="sec">Not joined yet (${left.length})</div><div class="card"><div class="list">${left.map(r=>`
+    <div class="li"><span class="nm">${esc(r.name)}</span>${r.phone?`<a class="btn ghost small" style="text-decoration:none" href="sms:${esc(r.phone.replace(/[^0-9]/g,''))}">${ic('chat')} ${esc(r.phone)}</a>`:''}</div>`).join('')}</div>
+    <p style="margin-top:10px;font-size:12px">Tap a number to text them. They drop off this list once they join.</p></div>`;
 }
 
 function capPositions(){
