@@ -9,7 +9,7 @@ s = s.replace("</style>", theme + "\n</style>", 1)
 old = '      <a class="cap-banner" id="cap-banner"'
 assert old in s
 s = s.replace(old, '''      <div class="lx-hero">
-        <div class="lx-top"><div class="lx-word">RESLIFE</div><div class="lx-bell" id="lx-bell"></div></div>
+        <div class="lx-top"><div class="lx-brand"><img class="lx-logo" src="logo-white.png" alt=""><div class="lx-word">RESLIFE</div></div><div class="lx-bell" id="lx-bell"></div></div>
         <div class="lx-hello"><div class="lx-date" id="lx-date"></div><div class="lx-h1" id="lx-greet"></div><div class="lx-tag">See a need. Fill a need.</div></div>
       </div>
       <div class="lx-body" id="lx-body"></div>

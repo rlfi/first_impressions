@@ -173,3 +173,6 @@ svg.i{stroke-width:1.8}
 /* center button icons on the text line */
 .btn-primary,.btn-secondary{display:flex!important;align-items:center;justify-content:center;gap:8px}
 .btn-primary svg,.btn-secondary svg,.btn-chev{display:inline-flex;vertical-align:middle;margin:0!important}
+
+.lx-brand{display:flex;align-items:center;gap:10px}
+.lx-logo{height:40px;width:40px;display:block;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
