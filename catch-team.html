@@ -445,6 +445,7 @@ function capTeam(){
   const pend = admin.members.filter(m=>m.status==='pending');
   const act_ = admin.members.filter(m=>m.status==='active' && m.role==='member');
   const caps = admin.members.filter(m=>m.role==='captain');
+  const admins = admin.members.filter(m=>m.role==='admin');
   const bell = m => m.devices ? `<span class="muted-ic" title="Notifications on">${ic('bell')}</span>` : `<span class="muted-ic" title="Notifications off" style="color:var(--red)">${ic('belloff')}</span>`;
   $app.innerHTML = notifCard() +
     (pend.length ? `<div class="sec">Join requests</div><div class="card"><div class="list">${pend.map(m=>`
@@ -455,7 +456,7 @@ function capTeam(){
       (act_.length ? `<div class="list">${act_.map(m=>`<div class="li">${bell(m)}<span class="nm">${esc(m.name)}</span>
         <button class="btn ghost small" onclick="if(confirm('Remove ${esc(m.name).replace(/'/g,'')} from the team?'))act(()=>api('/members/${m.id}/remove',{body:{}}),'Removed')">${ic('trash')}</button></div>`).join('')}</div>
         <p style="margin-top:10px;font-size:12px">${ic('belloff')} means that person hasn't turned on notifications yet.</p>` : `<p>No members yet. Share the team code so people can join.</p>`) +
-    `</div>` + notJoined() + `<div class="sec">Captains</div><div class="card"><div class="list">${caps.map(m=>`<div class="li">${bell(m)}<span class="nm">${esc(m.name)}</span></div>`).join('')}</div></div>`;
+    `</div>` + notJoined() + `<div class="sec">Captains</div><div class="card"><div class="list">${caps.map(m=>`<div class="li">${bell(m)}<span class="nm">${esc(m.name)}</span></div>`).join('')}</div></div>${admins.length?`<div class="sec">Admins</div><div class="card"><div class="list">${admins.map(m=>`<div class="li">${bell(m)}<span class="nm">${esc(m.name)}</span></div>`).join('')}</div></div>`:''}`;
 }
 
 function notJoined(){
@@ -516,7 +517,7 @@ async function render(){
         <div><h2>Waiting for approval</h2><p>A captain will approve you shortly, ${esc(me.name.split(' ')[0])}.</p></div></div></div>` + notifCard() + `<button class="linkbtn" onclick="signOut()">Not you, or a captain? Sign out</button>`;
       return;
     }
-    if (me.role === 'captain') {
+    if (me.role === 'captain' || me.role === 'admin') {
       admin = await api('/admin');
       capTabs();
       if (capTab==='team') capTeam(); else if (capTab==='chat') capChat(); else if (capTab==='positions') capPositions(); else capDates();
