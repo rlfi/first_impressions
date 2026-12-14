@@ -865,6 +865,14 @@ svg.i{stroke-width:1.8}
 .animal-card span.name{font-size:16px!important;font-weight:700!important;letter-spacing:-.02em;margin-top:auto}
 .animal-card .lvl{font-size:11.5px;color:var(--stone);font-weight:500}
 
+.px-cat{min-height:118px}
+.pc-ppl{position:absolute;right:40px;bottom:6px;display:flex;align-items:flex-end}
+.pc-ppl img{width:50px;height:50px;margin-left:-14px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.pc-ppl img:nth-child(2){width:60px;height:60px;margin-bottom:6px;z-index:2}
+.animal-ill{width:64px;height:64px;filter:drop-shadow(0 6px 10px rgba(14,27,44,.12))}
+
+.px-cat .pc-s{max-width:58%}
+
 </style>
 </head>
 <body>
@@ -1562,7 +1570,7 @@ function setMdNurseryLevel(l){ mdNurseryLevel=l; buildMdNurseryToggle(); renderM
 function renderMdNursery(){
   const list = mdNurseryLevel==='lower'?nurseryLower:nurseryUpper;
   document.getElementById('md-nursery-grid').innerHTML = list.map(([name,emoji])=>`
-    <div class="animal-card"><span class="animal-emoji">${emoji}</span><span class="name">${name}</span></div>`).join('');
+    <div class="animal-card"><img class="animal-ill" src="illus/${name==='The Big Room'?'big-room':name.toLowerCase()}.svg" alt=""><span class="name">${name}</span></div>`).join('');
 }
 function toggleMdDirections(entrance, loc){
   const drop = document.getElementById('md-directions-drop');
@@ -1638,7 +1646,7 @@ function setNurseryLevel(l){ nurseryLevel=l; buildNurseryToggle(); renderNursery
 function renderNursery(){
   const list = nurseryLevel==='lower'?nurseryLower:nurseryUpper;
   document.getElementById('nursery-grid').innerHTML = list.map(([name,emoji])=>`
-    <div class="animal-card"><span class="animal-emoji">${emoji}</span><span class="name">${name}</span></div>`).join('');
+    <div class="animal-card"><img class="animal-ill" src="illus/${name==='The Big Room'?'big-room':name.toLowerCase()}.svg" alt=""><span class="name">${name}</span></div>`).join('');
 }
 buildNurseryToggle();
 renderNursery();
@@ -2013,11 +2021,11 @@ var pxI = n => `<svg class="i" viewBox="0 0 24 24">${PX[n]}</svg>`;
 
 /* ---------- FIND A MINISTRY: grouped by audience ---------- */
 var PX_GROUPS = [
-  {k:'adults', t:'Adults', s:'Services, classes &amp; coffee', icon:'people', bg:'linear-gradient(135deg,#1E3A5F,#0E1B2C)',
+  {k:'adults', t:'Adults', s:'Services, classes &amp; coffee', icon:'people', ppl:['p-woman','p-man','p-older'], bg:'linear-gradient(135deg,#1E3A5F,#0E1B2C)',
     match:m=>!/school|grade|pre-k/i.test(m.title)},
-  {k:'students', t:'Students', s:'Middle &amp; High School', icon:'star', bg:'linear-gradient(135deg,#5B3F99,#2B1F4F)',
+  {k:'students', t:'Students', s:'Middle &amp; High School', icon:'star', ppl:['p-stud1','p-stud2','p-stud3'], bg:'linear-gradient(135deg,#5B3F99,#2B1F4F)',
     match:m=>/school/i.test(m.title)},
-  {k:'kids', t:'Kids', s:'6 weeks – 5th grade', icon:'baby', bg:'linear-gradient(135deg,#C2702A,#6E3A12)',
+  {k:'kids', t:'Kids', s:'6 weeks – 5th grade', icon:'baby', ppl:['p-girl','p-boy','p-baby'], bg:'linear-gradient(135deg,#C2702A,#6E3A12)',
     match:m=>/grade|pre-k/i.test(m.title)}
 ];
 var pxOpen = {adults:true, students:false, kids:false};
@@ -2034,7 +2042,7 @@ function renderMinistryList(){
     const rows = items.filter(x=>g.match(x.m));
     if (!rows.length) return '';
     return `<div class="px-cat ${pxOpen[g.k]?'open':''}" style="background:${g.bg}" onclick="pxToggleGroup('${g.k}')">
-        <div class="pc-ic">${pxI(g.icon)}</div>
+        <div class="pc-ppl">${g.ppl.map(n=>`<img src="illus/${n}.svg" alt="">`).join('')}</div>
         <div><div class="pc-t">${g.t}</div><div class="pc-s">${g.s} · ${rows.length}</div></div>
         <div class="pc-a">${pxI('arr')}</div></div>
       <div class="px-cat-list ${pxOpen[g.k]?'open':''}"><div class="list-card">${rows.map(({m,i})=>`
@@ -2088,7 +2096,7 @@ function renderNursery(){
   const list = nurseryLevel==='lower'?nurseryLower:nurseryUpper;
   const lvl = nurseryLevel==='lower'?'Lower Level':'Upper Level';
   document.getElementById('nursery-grid').innerHTML = list.map(([name,emoji])=>`
-    <div class="animal-card"><span class="animal-emoji">${emoji}</span><span class="name">${name}</span><span class="lvl">${lvl}</span></div>`).join('');
+    <div class="animal-card"><img class="animal-ill" src="illus/${name==='The Big Room'?'big-room':name.toLowerCase()}.svg" alt=""><span class="name">${name}</span><span class="lvl">${lvl}</span></div>`).join('');
 }
 buildNurseryToggle(); renderNursery(); buildMinistryToggle(); renderMinistryList();
 
