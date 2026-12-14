@@ -156,10 +156,12 @@ svg.i{stroke-width:1.8}
 .animal-card span.name{font-size:16px!important;font-weight:700!important;letter-spacing:-.02em;margin-top:auto}
 .animal-card .lvl{font-size:11.5px;color:var(--stone);font-weight:500}
 
-.px-cat{min-height:118px}
+.px-cat{min-height:150px}
+.px-cat .pc-t{text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.px-cat .pc-s{opacity:.9}
 .pc-ppl{position:absolute;right:40px;bottom:6px;display:flex;align-items:flex-end}
 .pc-ppl img{width:50px;height:50px;margin-left:-14px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
 .pc-ppl img:nth-child(2){width:60px;height:60px;margin-bottom:6px;z-index:2}
 .animal-ill{width:64px;height:64px;filter:drop-shadow(0 6px 10px rgba(14,27,44,.12))}
 
-.px-cat .pc-s{max-width:58%}
+

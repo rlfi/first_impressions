@@ -53,11 +53,11 @@ var pxI = n => `<svg class="i" viewBox="0 0 24 24">${PX[n]}</svg>`;
 
 /* ---------- FIND A MINISTRY: grouped by audience ---------- */
 var PX_GROUPS = [
-  {k:'adults', t:'Adults', s:'Services, classes &amp; coffee', icon:'people', ppl:['p-woman','p-man','p-older'], bg:'linear-gradient(135deg,#1E3A5F,#0E1B2C)',
+  {k:'adults', t:'Adults', s:'Services, classes &amp; coffee', icon:'people', photo:'photos/adults.jpg', bg:'linear-gradient(135deg,#1E3A5F,#0E1B2C)',
     match:m=>!/school|grade|pre-k/i.test(m.title)},
-  {k:'students', t:'Students', s:'Middle &amp; High School', icon:'star', ppl:['p-stud1','p-stud2','p-stud3'], bg:'linear-gradient(135deg,#5B3F99,#2B1F4F)',
+  {k:'students', t:'Students', s:'Middle &amp; High School', icon:'star', photo:'photos/students.jpg', bg:'linear-gradient(135deg,#5B3F99,#2B1F4F)',
     match:m=>/school/i.test(m.title)},
-  {k:'kids', t:'Kids', s:'6 weeks – 5th grade', icon:'baby', ppl:['p-girl','p-boy','p-baby'], bg:'linear-gradient(135deg,#C2702A,#6E3A12)',
+  {k:'kids', t:'Kids', s:'6 weeks – 5th grade', icon:'baby', photo:'photos/kids.jpg', bg:'linear-gradient(135deg,#C2702A,#6E3A12)',
     match:m=>/grade|pre-k/i.test(m.title)}
 ];
 var pxOpen = {adults:true, students:false, kids:false};
@@ -73,8 +73,7 @@ function renderMinistryList(){
   document.getElementById('ministry-list').innerHTML = PX_GROUPS.map(g=>{
     const rows = items.filter(x=>g.match(x.m));
     if (!rows.length) return '';
-    return `<div class="px-cat ${pxOpen[g.k]?'open':''}" style="background:${g.bg}" onclick="pxToggleGroup('${g.k}')">
-        <div class="pc-ppl">${g.ppl.map(n=>`<img src="illus/${n}.svg" alt="">`).join('')}</div>
+    return `<div class="px-cat ${pxOpen[g.k]?'open':''}" style="background:linear-gradient(180deg,rgba(8,14,24,.05) 0%,rgba(8,14,24,.35) 45%,rgba(8,14,24,.82) 100%),url('${g.photo}') center/cover,${g.bg}" onclick="pxToggleGroup('${g.k}')">
         <div><div class="pc-t">${g.t}</div><div class="pc-s">${g.s} · ${rows.length}</div></div>
         <div class="pc-a">${pxI('arr')}</div></div>
       <div class="px-cat-list ${pxOpen[g.k]?'open':''}"><div class="list-card">${rows.map(({m,i})=>`
