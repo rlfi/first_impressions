@@ -267,7 +267,7 @@ function memberHome(data){
       ${inner}</div>`;
   }).join('');
   $app.innerHTML = notifCard() + `<div class="sec">Serve dates</div>` +
-    (cards || `<div class="empty">No serve dates right now. You'll be notified when one is posted.</div>`);
+    (cards || `<div class="empty">No serve dates right now. You'll be notified when one is posted.</div>`) + `<button class="linkbtn" onclick="signOut()">Sign out</button>`;
 }
 
 /* ---------- Captain ---------- */
@@ -389,6 +389,8 @@ async function capChat(){
   chatTimer = setInterval(()=>{ if (capTab==='chat' && document.visibilityState==='visible') load(); }, 6000);
 }
 
+function signOut(){ if(!confirm('Sign out of Catch Team on this device?')) return; token=''; localStorage.removeItem('catchToken'); showCaptainLogin=false; render(); }
+
 /* ---------- Main ---------- */
 async function render(){
   clearInterval(chatTimer);
@@ -399,7 +401,7 @@ async function render(){
     if (me.status === 'pending') {
       $tabs.innerHTML = '';
       $app.innerHTML = `<div class="card gold"><div class="row"><div class="badge" style="background:var(--orange-bg);color:var(--orange)">${ic('clock')}</div>
-        <div><h2>Waiting for approval</h2><p>A captain will approve you shortly, ${esc(me.name.split(' ')[0])}.</p></div></div></div>` + notifCard();
+        <div><h2>Waiting for approval</h2><p>A captain will approve you shortly, ${esc(me.name.split(' ')[0])}.</p></div></div></div>` + notifCard() + `<button class="linkbtn" onclick="signOut()">Not you, or a captain? Sign out</button>`;
       return;
     }
     if (me.role === 'captain') {
