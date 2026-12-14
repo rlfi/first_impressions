@@ -87,6 +87,17 @@
   .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1c2733;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90%;text-align:center;}
   .toast.show{opacity:1;}
   .empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px;}
+  .map-wrap{margin-top:12px;border-radius:12px;overflow:auto;border:1px solid var(--line);background:#fff;-webkit-overflow-scrolling:touch;}
+  .map{position:relative;width:200%;}
+  .map img{display:block;width:100%;height:auto;}
+  .ml{position:absolute;display:flex;flex-direction:column;gap:2px;pointer-events:none;}
+  .ml span{background:rgba(28,39,51,0.9);color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;white-space:nowrap;}
+  .ml.me span{background:var(--teal);font-size:12px;}
+  .ml.up{transform:translate(-50%,calc(-100% - 16px));} .ml.down{transform:translate(-50%,16px);}
+  .ml.left{transform:translate(calc(-100% - 16px),-50%);} .ml.right{transform:translate(16px,-50%);}
+  .ring{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid var(--teal);border-radius:50%;box-shadow:0 0 0 4px rgba(22,163,148,0.25);animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(22,163,148,0.35);}50%{box-shadow:0 0 0 9px rgba(22,163,148,0.05);}}
+  .map-hint{font-size:11.5px;color:var(--muted);margin-top:6px;}
 </style>
 </head>
 <body>
@@ -206,6 +217,43 @@ function notifCard(){
     </div>`;
 }
 
+
+/* ---------- Position map (crop of the Healing Service main-floor map) ---------- */
+// Pin = icon centre on the full training map (% of width/height) + label side
+const PINS = {
+  'Floor Manager - Left':[44.93,56.42,'down'], 'Floor Manager - Right':[59.77,56.42,'down'],
+  'Catcher 1':[52.37,51.22,'down'], 'Catcher 2':[52.37,51.22,'down'], 'Catcher 3':[52.37,51.22,'down'],
+  'Front Steward - K':[41.30,55.64,'left'], 'Front Steward - J':[44.92,52.80,'left'],
+  'Front Steward - F':[59.79,52.80,'right'], 'Front Steward - E':[63.42,55.64,'right'],
+  'Aisle Steward - Left of K':[36.02,59.58,'down'], 'Aisle Steward - K-J':[39.04,52.47,'up'],
+  'Aisle Steward - J-H':[46.82,48.52,'up'], 'Aisle Steward - H-G':[52.35,48.52,'up'],
+  'Aisle Steward - G-F':[57.88,48.52,'up'], 'Aisle Steward - F-E':[65.67,52.47,'up'],
+  'Aisle Steward - Right of E':[72.75,59.27,'down'],
+  'Cover-up Person':[41.81,58.65,'down'], 'Traffic Director':[52.34,33.82,'up']
+};
+const CROP = {x0:30, w:48, y0:30, h:34};
+const pinXY = name => { const p = PINS[name]; return p ? [(p[0]-CROP.x0)/CROP.w*100, (p[1]-CROP.y0)/CROP.h*100, p[2]] : null; };
+const shortName = n => { const [f,...r] = String(n).trim().split(/\s+/); return r.length ? `${f} ${r[r.length-1][0]}.` : f; };
+// labels: [{pos:'Aisle Steward - H-G', text:'Jane D.', me:bool}]
+function mapHtml(labels, id){
+  const groups = {};
+  labels.forEach(l => { const xy = pinXY(l.pos); if (!xy) return; const k = xy[0].toFixed(2)+','+xy[1].toFixed(2); (groups[k] = groups[k] || {xy, items:[]}).items.push(l); });
+  const marks = Object.values(groups).map(g => {
+    const me = g.items.some(i=>i.me);
+    return (me ? `<div class="ring" style="left:${g.xy[0]}%;top:${g.xy[1]}%"></div>` : '') +
+      `<div class="ml ${g.xy[2]} ${me?'me':''}" style="left:${g.xy[0]}%;top:${g.xy[1]}%">${g.items.map(i=>`<span>${esc(i.text)}</span>`).join('')}</div>`;
+  }).join('');
+  return `<div class="map-wrap" id="${id}"><div class="map"><img src="catch-map.jpg" alt="Main floor positions">${marks}</div></div><div class="map-hint">Drag to see the whole front area.</div>`;
+}
+// Centre a map's scroll on a pin (or the stage) once it is drawn
+function centerMap(id, posName){
+  const el = document.getElementById(id); if (!el) return;
+  const go = () => { const xy = pinXY(posName) || [ (52.35-CROP.x0)/CROP.w*100, 55 ];
+    el.scrollLeft = el.scrollWidth*xy[0]/100 - el.clientWidth/2;
+    el.scrollTop = el.scrollHeight*xy[1]/100 - el.clientHeight/2; };
+  const img = el.querySelector('img'); if (img.complete) go(); else img.onload = go;
+}
+
 /* ---------- Signed out ---------- */
 let showCaptainLogin = false;
 function renderSignedOut(){
@@ -258,6 +306,7 @@ function memberHome(data){
     let inner;
     if (d.answer === 'yes' && d.position) inner = `
       <div class="assigned"><div class="k">Your position</div><div class="v">${esc(d.position)}</div></div>
+      ${PINS[d.position] ? mapHtml([{pos:d.position, text:'You', me:true}], 'mm'+d.id) : ''}
       <div class="status">Serving both services.</div>`;
     else if (d.answer === 'yes') inner = `<div class="status"><span class="pill g">Yes</span>&nbsp; You're on the list. Your position will show here once a captain assigns it.</div>
       <button class="linkbtn" style="margin:0;padding-top:10px" onclick="rsvp(${d.id},'no')">Can't make it now?</button>`;
@@ -272,6 +321,7 @@ function memberHome(data){
   }).join('');
   $app.innerHTML = notifCard() + `<div class="sec">Serve dates</div>` +
     (cards || `<div class="empty">No serve dates right now. You'll be notified when one is posted.</div>`) + `<button class="linkbtn" onclick="signOut()">Sign out</button>`;
+  dates.forEach(d => { if (d.answer==='yes' && d.position) centerMap('mm'+d.id, d.position); });
 }
 
 /* ---------- Captain ---------- */
@@ -293,12 +343,16 @@ function capDates(){
   const posOpts = id => `<option value="">Assign…</option>` + admin.positions.map(p=>`<option value="${p.id}" ${p.id===id?'selected':''}>${esc(p.name)}</option>`).join('');
   const cards = admin.dates.map(d => {
     const rs = admin.rsvps.filter(r=>r.date_id===d.id);
+    const captains = admin.members.filter(m=>m.role==='captain' && m.status==='active');
     const yes = members.filter(m=>rs.find(r=>r.member_id===m.id && r.answer==='yes'));
+    const serving = [...captains, ...yes];
     const no = members.filter(m=>rs.find(r=>r.member_id===m.id && r.answer==='no'));
     const none = members.filter(m=>!rs.find(r=>r.member_id===m.id));
     const asg = admin.assignments.filter(a=>a.date_id===d.id);
-    const unsent = asg.filter(a=>!a.sent_at && yes.find(m=>m.id===a.member_id)).length;
+    const unsent = asg.filter(a=>!a.sent_at && serving.find(m=>m.id===a.member_id)).length;
     const assigned = yes.filter(m=>asg.find(a=>a.member_id===m.id)).length;
+    const posName = id => (admin.positions.find(p=>p.id===id)||{}).name;
+    const mapLabels = asg.filter(a=>serving.find(m=>m.id===a.member_id)).map(a=>({pos:posName(a.position_id), text:shortName(serving.find(m=>m.id===a.member_id).name)}));
     const open = openDate === d.id;
     let body = '';
     if (!d.announced_at) {
@@ -308,6 +362,11 @@ function capDates(){
     } else {
       body = `<div class="counts"><span class="pill g">${yes.length} yes</span><span class="pill r">${no.length} no</span><span class="pill n">${none.length} no reply</span><span class="pill o">${assigned}/${yes.length} assigned</span></div>`;
       if (open) {
+        body += mapHtml(mapLabels, 'cm'+d.id);
+        const row = m => { const a=asg.find(x=>x.member_id===m.id);
+            return `<div class="li"><span class="nm">${esc(m.name)}</span>${a&&a.sent_at?`<span class="muted-ic" title="Sent">${ic('check')}</span>`:''}
+              <select onchange="act(()=>api('/assign',{body:{date_id:${d.id},member_id:${m.id},position_id:Number(this.value)||null}}))">${posOpts(a?a.position_id:null)}</select></div>`; };
+        body += `<div class="subhead">CAPTAINS</div><div class="list">${captains.map(row).join('')}</div>`;
         body += `<div class="subhead">YES: ASSIGN POSITIONS</div><div class="list">` +
           (yes.map(m=>{ const a=asg.find(x=>x.member_id===m.id);
             return `<div class="li"><span class="nm">${esc(m.name)}</span>${a&&a.sent_at?`<span class="muted-ic" title="Sent">${ic('check')}</span>`:''}
@@ -337,6 +396,7 @@ function capDates(){
       <label for="nl">Label (optional)</label><input id="nl" placeholder="e.g. Special service">
       <button class="btn primary" id="addd">${ic('plus')} Add Date</button>
     </div>`;
+  if (openDate) centerMap('cm'+openDate);
   document.getElementById('addd').onclick = () => act(()=>api('/dates',{body:{date:document.getElementById('nd').value,times:document.getElementById('nt').value,label:document.getElementById('nl').value}}),'Date added. Send the RSVP request when ready.');
 }
 
