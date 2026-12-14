@@ -983,7 +983,7 @@ Object.entries(staticIcons).forEach(([id,name])=>{
   try{
     // Beta: every user is a team captain, so show to all. Set to false before
     // volunteers get the app; then only ?captain=1 links show it.
-    const SHOW_TO_ALL = true;
+    const SHOW_TO_ALL = false;
     if(new URLSearchParams(location.search).get('captain')==='1') localStorage.setItem('capInvite','1');
     if((SHOW_TO_ALL || localStorage.getItem('capInvite')==='1') && localStorage.getItem('capSignedUp')!=='1'){
       document.getElementById('icon-cap-banner').innerHTML = badgeIcon('chat','#0f7a6e','#e2f6f2',38);
