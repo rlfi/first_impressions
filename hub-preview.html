@@ -886,6 +886,54 @@ svg.i{stroke-width:1.8}
 .lx-brand{display:flex;align-items:center;gap:10px}
 .lx-logo{height:40px;width:40px;display:block;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 
+/* =========== 2.1 — photo heroes on inner screens =========== */
+#screen-map>.top-bar,#screen-ministry>.top-bar,#screen-guide>.top-bar,#screen-nursery>.top-bar{display:none!important}
+.ph-hero{position:relative;min-height:330px;background-size:cover;background-position:50% 30%;color:#fff;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top)) 22px 26px;border-radius:0 0 28px 28px;overflow:hidden}
+.ph-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,27,44,.6) 0%,rgba(14,27,44,.12) 30%,rgba(14,27,44,.62) 62%,rgba(14,27,44,.94) 100%)}
+.ph-top{position:relative;z-index:2;display:flex;align-items:center;gap:12px}
+.ph-btn{width:38px;height:38px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;flex:0 0 38px}
+.ph-btn svg.i{width:19px;height:19px;stroke-width:2.2}
+.ph-hero .lx-logo{width:34px;height:34px}
+.ph-hero .lx-word{font-size:13px}
+.ph-text{position:relative;z-index:2;margin-top:auto;padding-top:60px}
+.ph-eye{font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--gold-l)}
+.ph-h{font-family:LxSerif;font-size:41px;line-height:1.02;margin-top:8px;letter-spacing:-.005em}
+.ph-sub{font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.86);margin-top:9px;max-width:320px}
+
+/* map: toggle on the photo, map in a floating card */
+.ph-map{padding-bottom:84px;background-position:50% 35%}
+#screen-map .underline-tabs{position:relative;z-index:3;margin:-66px 22px 0!important;padding:4px!important;border-radius:999px;background:rgba(255,255,255,.16)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18)!important;display:flex;gap:4px}
+#screen-map .underline-tabs .floor-btn{flex:1;border:none!important;border-radius:999px!important;background:transparent!important;color:#fff!important;font-weight:600;padding:10px 0!important;box-shadow:none!important}
+#screen-map .underline-tabs .floor-btn.active{background:#F7F1E6!important;color:var(--ink)!important}
+#screen-map .map-wrap{margin:18px 16px 4px!important;background:#fff;border-radius:24px;padding:10px;box-shadow:0 14px 34px rgba(14,27,44,.14)}
+.rd-head{display:flex;align-items:center;gap:12px}
+.rd-photo{width:62px;height:62px;border-radius:14px;background-size:cover;background-position:center;flex:0 0 62px}
+.rd-photo+.rd-num{display:none!important}
+
+/* ministry: search sits on the hero edge, serif photo cards */
+#screen-ministry .px-search{position:relative;z-index:3;margin:-24px 16px 12px!important;box-shadow:0 10px 26px rgba(14,27,44,.14)}
+.px-cat{min-height:112px!important;border-radius:20px!important;padding:16px 18px 14px!important}
+.px-cat .pc-t{font-family:LxSerif;font-weight:400;font-size:31px;letter-spacing:-.005em;line-height:1}
+.px-cat .pc-s{font-size:13px;margin-top:4px}
+
+/* guide: progress card overlaps the hero, photo thumbnails on rows */
+#guide-body .px-prog{position:relative;z-index:3;margin-top:-34px!important;box-shadow:0 14px 34px rgba(14,27,44,.14)}
+.px-thumb{width:64px;height:64px;border-radius:14px;background-size:cover;background-position:center;flex:0 0 64px;position:relative}
+.px-tick{position:absolute;right:-5px;bottom:-5px;width:22px;height:22px;border-radius:50%;background:#34C759;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.px-tick svg.i{width:12px;height:12px;stroke-width:3}
+.px-sh{padding:12px 16px 12px 12px!important}
+.px-st{font-size:16.5px!important;font-weight:700!important}
+.px-items{padding:0 16px 10px 88px!important}
+
+/* nursery: 3D animals, name bottom-left, chevron */
+#screen-nursery #nursery-toggle{margin-top:16px}
+.animal-card{min-height:156px!important;padding:14px!important;background:#FFFDF9!important}
+.animal-card .animal-ill{width:88px;height:88px;align-self:center;margin:2px 0 4px;filter:drop-shadow(0 8px 12px rgba(14,27,44,.14))}
+.animal-card span.name{font-size:17px!important;margin-top:auto}
+.an-arr{position:absolute;right:12px;bottom:18px;color:#9aa1ab}
+.an-arr svg.i{width:18px;height:18px}
+.ph-pad{padding-bottom:56px}
+
 </style>
 </head>
 <body>
@@ -961,7 +1009,8 @@ svg.i{stroke-width:1.8}
       <h1>Campus Map</h1>
       <button class="icon-btn" onclick="go('search')"><span id="icon-map-search"></span></button>
     </div>
-    <div class="scroll">
+    <div class="scroll"><div class="ph-hero ph-map" style="background-image:url(hero.jpg)"><div class="ph-top"><button class="ph-btn" onclick="back()" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="lx-brand"><img class="lx-logo" src="logo-white.png" alt=""><div class="lx-word">RESLIFE</div></div><button class="ph-btn" style="margin-left:auto" onclick="go('search')" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div><div class="ph-text"><div class="ph-eye">CAMPUS MAP</div><div class="ph-h">Find Your Way.</div><div class="ph-sub">Explore the campus, find rooms, and get where you need to go.</div></div></div>
+
       <div class="underline-tabs">
         <button class="floor-btn active" data-floor="upper" onclick="setFloor('upper')">Main Level</button>
         <button class="floor-btn" data-floor="main" onclick="setFloor('main')">Level 1</button>
@@ -985,9 +1034,8 @@ svg.i{stroke-width:1.8}
       <h1>Find a Ministry</h1>
       <button class="icon-btn" onclick="go('search')"><span id="icon-ministry-search"></span></button>
     </div>
-    <div class="scroll">
-      <div class="px-intro"><div class="px-kick">FIND YOUR PLACE</div><div class="px-h">There's a place<br>for you.</div>
-        <div class="px-sub">Every ministry, every room, every service.</div></div>
+    <div class="scroll"><div class="ph-hero ph-pad" style="background-image:url(photos/hero-ministry.jpg)"><div class="ph-top"><button class="ph-btn" onclick="back()" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="lx-brand"><img class="lx-logo" src="logo-white.png" alt=""><div class="lx-word">RESLIFE</div></div><button class="ph-btn" style="margin-left:auto" onclick="go('search')" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div><div class="ph-text"><div class="ph-eye">FIND A MINISTRY</div><div class="ph-h">There&rsquo;s a place<br>for you.</div><div class="ph-sub">Find your people. Discover your place.</div></div></div>
+
       <div class="px-search" onclick="go('search')"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search ministries, rooms or leaders…</div>
       <div class="pill-toggle" id="ministry-toggle"></div>
       <div id="ministry-list"></div>
@@ -1012,7 +1060,8 @@ svg.i{stroke-width:1.8}
       <h1>Guest Experience Guide</h1>
       <div style="width:40px"></div>
     </div>
-    <div class="scroll" id="guide-body"></div>
+    <div class="scroll"><div class="ph-hero ph-pad" style="background-image:url(photos/hero-guide.jpg)"><div class="ph-top"><button class="ph-btn" onclick="back()" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="lx-brand"><img class="lx-logo" src="logo-white.png" alt=""><div class="lx-word">RESLIFE</div></div><button class="ph-btn" style="margin-left:auto" onclick="go('search')" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div><div class="ph-text"><div class="ph-eye">GUEST EXPERIENCE GUIDE</div><div class="ph-h">Make every<br>welcome matter.</div><div class="ph-sub">Practical guidance, best practices and tools for an exceptional guest experience.</div></div></div>
+<div id="guide-body"></div></div>
   </div>
 
   <!-- NURSERY -->
@@ -1022,8 +1071,8 @@ svg.i{stroke-width:1.8}
       <h1>Nursery Rooms</h1>
       <div style="width:40px"></div>
     </div>
-    <div class="scroll">
-      <div class="px-intro"><div class="px-h">Find Your<br>Nursery Room</div><div class="px-sub">Choose the child's room by animal name.</div></div>
+    <div class="scroll"><div class="ph-hero " style="background-image:url(photos/hero-nursery.jpg)"><div class="ph-top"><button class="ph-btn" onclick="back()" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="lx-brand"><img class="lx-logo" src="logo-white.png" alt=""><div class="lx-word">RESLIFE</div></div><button class="ph-btn" style="margin-left:auto" onclick="go('search')" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div><div class="ph-text"><div class="ph-eye">NURSERY ROOMS</div><div class="ph-h">A Safe, Caring Place<br>for Your Child.</div><div class="ph-sub">Find your child&rsquo;s room by animal name.</div></div></div>
+
       <div class="pill-toggle" id="nursery-toggle"></div>
       <div class="animal-grid" id="nursery-grid"></div>
     </div>
@@ -2068,7 +2117,8 @@ function renderMinistryList(){
 
 /* ---------- GUIDE: progress + collapsible sections ---------- */
 let pxChecks = {}; try{ pxChecks = JSON.parse(localStorage.getItem('pxGuide')||'{}'); }catch(e){}
-let pxGuideOpen = 0;
+let pxGuideOpen = -1;
+var PX_GTHUMB = ['g-welcome','g-initiative','g-available','g-visitors'];
 function pxSaveChecks(){ try{ localStorage.setItem('pxGuide', JSON.stringify(pxChecks)); }catch(e){} }
 function renderGuide(){
   const total = guideSections.reduce((n,s)=>n+s.items.length,0);
@@ -2086,8 +2136,7 @@ function renderGuide(){
       const all = s.items.every((_,ii)=>pxChecks[si+'-'+ii]);
       return `<div class="px-sec ${pxGuideOpen===si?'open':''}">
         <div class="px-sh" onclick="pxGuideOpen=(pxGuideOpen===${si}?-1:${si});renderGuide()">
-          <div class="px-done ${all?'on':''}">${all?pxI('check'):''}</div>
-          ${badgeIcon(s.icon,s.color,s.bg,36)}
+          <div class="px-thumb" style="background-image:url(photos/${PX_GTHUMB[si]||PX_GTHUMB[0]}.jpg)">${all?`<span class="px-tick">${pxI('check')}</span>`:''}</div>
           <div><div class="px-st">${s.title}</div><div class="px-sc">${s.items.length} practices</div></div>
           <div class="px-sa">${pxI('arr')}</div></div>
         <div class="px-items">${s.items.map((t,ii)=>{const on=pxChecks[si+'-'+ii];
@@ -2108,9 +2157,20 @@ function renderNursery(){
   const list = nurseryLevel==='lower'?nurseryLower:nurseryUpper;
   const lvl = nurseryLevel==='lower'?'Lower Level':'Upper Level';
   document.getElementById('nursery-grid').innerHTML = list.map(([name,emoji])=>`
-    <div class="animal-card"><img class="animal-ill" src="illus/${name==='The Big Room'?'big-room':name.toLowerCase()}.svg" alt=""><span class="name">${name}</span><span class="lvl">${lvl}</span></div>`).join('');
+    <div class="animal-card"><img class="animal-ill" src="illus3d/${name==='The Big Room'?'big-room':name.toLowerCase()}.png" alt=""><span class="name">${name}</span><span class="lvl">${lvl}</span><span class="an-arr"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div>`).join('');
 }
 buildNurseryToggle(); renderNursery(); buildMinistryToggle(); renderMinistryList();
+
+/* ---------- MAP: photo thumb on the Worship Center card ---------- */
+(function(){
+  const orig = selectRoom;
+  selectRoom = function(id){
+    orig(id);
+    const r = roomById(id), head = document.querySelector('#room-detail-slot .rd-head');
+    if (head && /Worship Center/.test(r.name)) head.insertAdjacentHTML('afterbegin','<div class="rd-photo" style="background-image:url(photos/worship-center.jpg)"></div>');
+  };
+  if (typeof selectedRoom!=='undefined' && selectedRoom) selectRoom(selectedRoom);
+})();
 
 </script>
 </body>

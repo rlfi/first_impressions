@@ -87,7 +87,8 @@ function renderMinistryList(){
 
 /* ---------- GUIDE: progress + collapsible sections ---------- */
 let pxChecks = {}; try{ pxChecks = JSON.parse(localStorage.getItem('pxGuide')||'{}'); }catch(e){}
-let pxGuideOpen = 0;
+let pxGuideOpen = -1;
+var PX_GTHUMB = ['g-welcome','g-initiative','g-available','g-visitors'];
 function pxSaveChecks(){ try{ localStorage.setItem('pxGuide', JSON.stringify(pxChecks)); }catch(e){} }
 function renderGuide(){
   const total = guideSections.reduce((n,s)=>n+s.items.length,0);
@@ -105,8 +106,7 @@ function renderGuide(){
       const all = s.items.every((_,ii)=>pxChecks[si+'-'+ii]);
       return `<div class="px-sec ${pxGuideOpen===si?'open':''}">
         <div class="px-sh" onclick="pxGuideOpen=(pxGuideOpen===${si}?-1:${si});renderGuide()">
-          <div class="px-done ${all?'on':''}">${all?pxI('check'):''}</div>
-          ${badgeIcon(s.icon,s.color,s.bg,36)}
+          <div class="px-thumb" style="background-image:url(photos/${PX_GTHUMB[si]||PX_GTHUMB[0]}.jpg)">${all?`<span class="px-tick">${pxI('check')}</span>`:''}</div>
           <div><div class="px-st">${s.title}</div><div class="px-sc">${s.items.length} practices</div></div>
           <div class="px-sa">${pxI('arr')}</div></div>
         <div class="px-items">${s.items.map((t,ii)=>{const on=pxChecks[si+'-'+ii];
@@ -127,6 +127,17 @@ function renderNursery(){
   const list = nurseryLevel==='lower'?nurseryLower:nurseryUpper;
   const lvl = nurseryLevel==='lower'?'Lower Level':'Upper Level';
   document.getElementById('nursery-grid').innerHTML = list.map(([name,emoji])=>`
-    <div class="animal-card"><img class="animal-ill" src="illus/${name==='The Big Room'?'big-room':name.toLowerCase()}.svg" alt=""><span class="name">${name}</span><span class="lvl">${lvl}</span></div>`).join('');
+    <div class="animal-card"><img class="animal-ill" src="illus3d/${name==='The Big Room'?'big-room':name.toLowerCase()}.png" alt=""><span class="name">${name}</span><span class="lvl">${lvl}</span><span class="an-arr"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></div>`).join('');
 }
 buildNurseryToggle(); renderNursery(); buildMinistryToggle(); renderMinistryList();
+
+/* ---------- MAP: photo thumb on the Worship Center card ---------- */
+(function(){
+  const orig = selectRoom;
+  selectRoom = function(id){
+    orig(id);
+    const r = roomById(id), head = document.querySelector('#room-detail-slot .rd-head');
+    if (head && /Worship Center/.test(r.name)) head.insertAdjacentHTML('afterbegin','<div class="rd-photo" style="background-image:url(photos/worship-center.jpg)"></div>');
+  };
+  if (typeof selectedRoom!=='undefined' && selectedRoom) selectRoom(selectedRoom);
+})();

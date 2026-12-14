@@ -20,21 +20,41 @@ s = s.replace('<div class="tiles" id="home-tiles"></div>', '<div class="tiles" i
 old = '''      <div class="pill-toggle" id="ministry-toggle"></div>
       <div id="ministry-list"></div>'''
 assert old in s
-s = s.replace(old, '''      <div class="px-intro"><div class="px-kick">FIND YOUR PLACE</div><div class="px-h">There's a place<br>for you.</div>
-        <div class="px-sub">Every ministry, every room, every service.</div></div>
-      <div class="px-search" onclick="go('search')"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search ministries, rooms or leaders…</div>
+s = s.replace(old, '''      <div class="px-search" onclick="go('search')"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search ministries, rooms or leaders…</div>
 ''' + old, 1)
 s = s.replace('<h1>Where Does This Ministry Meet?</h1>', '<h1>Find a Ministry</h1>', 1)
 
 # Nursery intro
 old = '''      <div class="pill-toggle" id="nursery-toggle"></div>'''
 assert old in s
-s = s.replace(old, '''      <div class="px-intro"><div class="px-h">Find Your<br>Nursery Room</div><div class="px-sub">Choose the child's room by animal name.</div></div>
-''' + old, 1)
+s = s.replace(old, '''''' + old, 1)
 
 old = '''    <div class="animal-card"><span class="animal-emoji">${emoji}</span><span class="name">${name}</span></div>`).join('');'''
 assert old in s
 s = s.replace(old, '''    <div class="animal-card"><img class="animal-ill" src="illus/${name==='The Big Room'?'big-room':name.toLowerCase()}.svg" alt=""><span class="name">${name}</span></div>`).join('');''')
+
+# ---------- 2.1: photo heroes on Map / Ministry / Guide / Nursery ----------
+BACK='<svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>'
+SRCH='<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
+def hero(photo, eye, title, sub, cls=''):
+    return (f'<div class="ph-hero {cls}" style="background-image:url({photo})">'
+            f'<div class="ph-top"><button class="ph-btn" onclick="back()" aria-label="Back">{BACK}</button>'
+            f'<div class="lx-brand"><img class="lx-logo" src="logo-white.png" alt=""><div class="lx-word">RESLIFE</div></div>'
+            f'<button class="ph-btn" style="margin-left:auto" onclick="go(\'search\')" aria-label="Search">{SRCH}</button></div>'
+            f'<div class="ph-text"><div class="ph-eye">{eye}</div><div class="ph-h">{title}</div><div class="ph-sub">{sub}</div></div></div>\n')
+
+def after(marker, html, start):
+    i = s.find(marker, s.find(start))
+    assert i > 0, marker
+    j = i + len(marker)
+    return s[:j] + html + s[j:]
+
+s = after('<div class="scroll">', hero('hero.jpg','CAMPUS MAP','Find Your Way.','Explore the campus, find rooms, and get where you need to go.','ph-map'), 'id="screen-map"')
+s = after('<div class="scroll">', hero('photos/hero-ministry.jpg','FIND A MINISTRY',"There&rsquo;s a place<br>for you.",'Find your people. Discover your place.','ph-pad'), 'id="screen-ministry"')
+s = after('<div class="scroll">', hero('photos/hero-nursery.jpg','NURSERY ROOMS','A Safe, Caring Place<br>for Your Child.',"Find your child&rsquo;s room by animal name."), 'id="screen-nursery"')
+old_g = '<div class="scroll" id="guide-body"></div>'
+assert old_g in s
+s = s.replace(old_g, '<div class="scroll">' + hero('photos/hero-guide.jpg','GUEST EXPERIENCE GUIDE','Make every<br>welcome matter.','Practical guidance, best practices and tools for an exceptional guest experience.','ph-pad') + '<div id="guide-body"></div></div>', 1)
 
 # JS at end of main script
 i = s.rfind("</script>")

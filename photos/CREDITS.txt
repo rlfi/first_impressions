@@ -2,3 +2,13 @@ Free photos from Pexels (pexels.com/license):
 adults.jpg   https://www.pexels.com/photo/4921404/
 students.jpg https://www.pexels.com/photo/5212674/
 kids.jpg     https://www.pexels.com/photo/27788084/
+hero-ministry.jpg  https://www.pexels.com/photo/11579595/
+hero-guide.jpg     https://www.pexels.com/photo/6248768/
+hero-nursery.jpg   https://www.pexels.com/photo/36276505/
+g-welcome.jpg      https://www.pexels.com/photo/5398879/
+g-initiative.jpg   https://www.pexels.com/photo/6593994/
+g-available.jpg    https://www.pexels.com/photo/5378701/
+g-visitors.jpg     https://www.pexels.com/photo/10484503/
+worship-center.jpg https://www.pexels.com/photo/34328505/
+
+illus3d/: Microsoft Fluent Emoji, 3D style (MIT license) https://github.com/microsoft/fluentui-emoji
