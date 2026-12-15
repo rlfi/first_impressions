@@ -349,3 +349,5 @@ svg.i{stroke-width:1.8}
 #captains-body input{border-radius:12px!important;border:1px solid rgba(14,27,44,.14)!important;background:#FFFDF9!important}
 #captains-body input:focus{outline:2px solid var(--gold);outline-offset:0}
 #captains-body .list-row:first-child .row-badge{color:var(--ink)!important}
+.px-thumb-ic{background:var(--ink);color:var(--gold-l);display:flex;align-items:center;justify-content:center}
+.px-thumb-ic svg.i{width:28px;height:28px;stroke-width:1.6}

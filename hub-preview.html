@@ -1094,6 +1094,8 @@ svg.i{stroke-width:1.8}
 #captains-body input{border-radius:12px!important;border:1px solid rgba(14,27,44,.14)!important;background:#FFFDF9!important}
 #captains-body input:focus{outline:2px solid var(--gold);outline-offset:0}
 #captains-body .list-row:first-child .row-badge{color:var(--ink)!important}
+.px-thumb-ic{background:var(--ink);color:var(--gold-l);display:flex;align-items:center;justify-content:center}
+.px-thumb-ic svg.i{width:28px;height:28px;stroke-width:1.6}
 
 </style>
 </head>
@@ -1850,7 +1852,10 @@ const guideSections = [
   {icon:'star',color:'var(--navy)',bg:'#e7ebf0',title:'Be Available',
     items:['Avoid huddling with volunteers','Avoid looking distracted','Be ready to help']},
   {icon:'people',color:'var(--purple)',bg:'var(--purple-bg)',title:'First-Time Visitors',
-    items:['Bring first-time guests to the closest welcome desk','Introduce them to a Next Steps coach to begin the guest process']}
+    items:['Bring first-time guests to the closest welcome desk','Introduce them to a Next Steps coach to begin the guest process']},
+  {icon:'info',color:'var(--orange)',bg:'var(--orange-bg)',title:'Thoughts You Should Know',
+    items:['Hear a great testimony? Share it with Pastor Ricky, Lisa, or Leanne so important, faith-building stories get into the right hands.',
+           "If something seems off, don't ignore the warning sign inside. Most guests are here for the right reasons, but don't dismiss interactions or observations that make you pause or wonder. Let the nearest Safety team member or Guest Experience leader know."]}
 ];
 /* ---------- DOOR LOCATION MAP (bottom of the Guide) ---------- */
 function doorRowsHTML(clickable){
@@ -2454,7 +2459,7 @@ function renderGuide(){
       const all = s.items.every((_,ii)=>pxChecks[si+'-'+ii]);
       return `<div class="px-sec ${pxGuideOpen===si?'open':''}">
         <div class="px-sh" onclick="pxGuideOpen=(pxGuideOpen===${si}?-1:${si});renderGuide()">
-          <div class="px-thumb" style="background-image:url(photos/${PX_GTHUMB[si]||PX_GTHUMB[0]}.jpg)">${all?`<span class="px-tick">${pxI('check')}</span>`:''}</div>
+          <div class="px-thumb ${PX_GTHUMB[si]?'':'px-thumb-ic'}" style="${PX_GTHUMB[si]?`background-image:url(photos/${PX_GTHUMB[si]}.jpg)`:''}">${PX_GTHUMB[si]?'':ic(s.icon)}${all?`<span class="px-tick">${pxI('check')}</span>`:''}</div>
           <div><div class="px-st">${s.title}</div><div class="px-sc">${s.items.length} practices</div></div>
           <div class="px-sa">${pxI('arr')}</div></div>
         <div class="px-items">${s.items.map((t,ii)=>{const on=pxChecks[si+'-'+ii];

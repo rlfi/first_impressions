@@ -106,7 +106,7 @@ function renderGuide(){
       const all = s.items.every((_,ii)=>pxChecks[si+'-'+ii]);
       return `<div class="px-sec ${pxGuideOpen===si?'open':''}">
         <div class="px-sh" onclick="pxGuideOpen=(pxGuideOpen===${si}?-1:${si});renderGuide()">
-          <div class="px-thumb" style="background-image:url(photos/${PX_GTHUMB[si]||PX_GTHUMB[0]}.jpg)">${all?`<span class="px-tick">${pxI('check')}</span>`:''}</div>
+          <div class="px-thumb ${PX_GTHUMB[si]?'':'px-thumb-ic'}" style="${PX_GTHUMB[si]?`background-image:url(photos/${PX_GTHUMB[si]}.jpg)`:''}">${PX_GTHUMB[si]?'':ic(s.icon)}${all?`<span class="px-tick">${pxI('check')}</span>`:''}</div>
           <div><div class="px-st">${s.title}</div><div class="px-sc">${s.items.length} practices</div></div>
           <div class="px-sa">${pxI('arr')}</div></div>
         <div class="px-items">${s.items.map((t,ii)=>{const on=pxChecks[si+'-'+ii];
