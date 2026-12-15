@@ -708,6 +708,9 @@
     50%{transform:translateY(-6px);}
   }
   .aerial-wrap{position:relative;border-radius:14px;overflow:hidden}
+  .door-photo{margin:0 16px 12px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+  .door-photo img{display:block;width:100%;height:190px;object-fit:cover}
+  .door-photo-cap{padding:10px 14px;font-size:14px;color:var(--text,#1f2937)}
   .aerial-door{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;background:rgba(239,68,68,.25);box-shadow:0 0 0 3px #ef4444;opacity:0;pointer-events:none;transition:opacity .2s}
   .aerial-door.on{opacity:1;animation:doorPulse 1.4s ease-out infinite}
   @keyframes doorPulse{0%{box-shadow:0 0 0 3px #ef4444,0 0 0 0 rgba(239,68,68,.55)}100%{box-shadow:0 0 0 3px #ef4444,0 0 0 18px rgba(239,68,68,0)}}
@@ -1175,6 +1178,7 @@ function buildDoorPicker(f){
   document.getElementById('door-picker').innerHTML = '';
 }
 const guestDoors = ['C','E','G','H','J','K','N']; /* the only doors guests actually use */
+var DOOR_PHOTOS = {K:'photos/doors/door-k.jpg'};
 var AERIAL_DOORS = {N:[53.5,35.0], C:[41.8,48.7], J:[44.9,51.4], K:[78.3,42.2], E:[27.6,63.3], H:[41.7,69.7]};
 function doorChipsHTML(f){
   return `<div class="door-chip-row rd-doors">${doorGroups[f].filter(d=>guestDoors.includes(d.letter)).map(d=>`<button class="door-chip${selectedDoor===d.letter?' active':''}" data-letter="${d.letter}" onclick="selectDoor('${d.letter}')">Door ${d.letter}</button>`).join('')}</div>`;
@@ -1483,7 +1487,7 @@ function doorRowsHTML(clickable){
     return `<div class="list-row" data-door="${L}" ${clickable && AERIAL_DOORS[L] ? `onclick="highlightAerialDoor('${L}',true)"` : 'style="cursor:default"'}>
       <div class="door-badge">${L}</div>
       <div class="row-text"><h4>Door ${L}${L==='K'?' · Main Entrance':L==='N'?' · Atrium Entrance':''}</h4>
-      <p>${lvl[f]}${near.length?' · '+near.join(', '):''}${gs?' · Guest Services desk':''}${AERIAL_DOORS[L]?'':' · not shown on the aerial map'}</p></div>
+      <p>${lvl[f]}${near.length?' · '+near.join(', '):''}${gs?' · Guest Services desk':''}${AERIAL_DOORS[L]?'':' · not shown on the aerial map'}${DOOR_PHOTOS[L]?' · photo':''}</p></div>
     </div>`;
   }).join('');
 }
@@ -1499,11 +1503,13 @@ function buildOutside(){
     `<div class="map-img-wrap aerial-wrap"><img class="map-img" src="doors-map.jpg" alt="Aerial campus map with door labels" onclick="openDoorMap()">${pins}
      <button class="aerial-exp" onclick="openDoorMap()"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Expand</button></div>`;
   document.getElementById('outside-panel').innerHTML =
-    `<div class="doors-hint">Tap a door to point it out on the map. Tap the map to expand and zoom.</div><div class="list-card">${doorRowsHTML(true)}</div>`;
+    `<div class="doors-hint">Tap a door to point it out on the map. Tap the map to expand and zoom.</div><div id="door-photo-slot"></div><div class="list-card">${doorRowsHTML(true)}</div>`;
 }
 function highlightAerialDoor(L, scroll){
   document.querySelectorAll('.aerial-door').forEach(el=>el.classList.toggle('on', el.dataset.door===L));
   document.querySelectorAll('#outside-panel .list-row').forEach(el=>el.classList.toggle('active', el.dataset.door===L));
+  const slot = document.getElementById('door-photo-slot');
+  if (slot) slot.innerHTML = (L && DOOR_PHOTOS[L]) ? `<div class="door-photo"><img src="${DOOR_PHOTOS[L]}" alt="Door ${L}"><div class="door-photo-cap"><b>Door ${L}</b>${L==='K'?' · Main Entrance':L==='N'?' · Atrium Entrance':''}</div></div>` : '';
   if (scroll){ const w=document.getElementById('floor-outside-wrap'); if(w) w.scrollIntoView({behavior:'smooth', block:'center'}); }
 }
 function showDoorOutside(L){

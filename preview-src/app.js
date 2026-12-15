@@ -139,6 +139,7 @@ var AREA_PHOTOS = [
   [/^ResCenter$/, 'photos/areas/rescenter.jpg'],
   [/^Community Room$/, 'photos/areas/community-room.jpg'],
   [/^Guest Services – Atrium/, 'photos/areas/gs-atrium.jpg'],
+  [/^Guest Services – Main Entrance/, 'photos/doors/door-k.jpg'],
   [/Ground Floor \(9th/, 'photos/areas/ground-floor.jpg'],
   [/^Atrium$/, 'photos/areas/atrium.jpg?v=2']
 ];
