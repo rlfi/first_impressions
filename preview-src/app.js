@@ -55,7 +55,7 @@ var pxI = n => `<svg class="i" viewBox="0 0 24 24">${PX[n]}</svg>`;
 var PX_GROUPS = [
   {k:'adults', t:'Adults', s:'Services, classes &amp; coffee', icon:'people', photo:'photos/adults.jpg', bg:'linear-gradient(135deg,#1E3A5F,#0E1B2C)',
     match:m=>!/school|grade|pre-k/i.test(m.title)},
-  {k:'students', t:'Students', s:'Middle &amp; High School', icon:'star', photo:'photos/students.jpg', bg:'linear-gradient(135deg,#5B3F99,#2B1F4F)',
+  {k:'students', t:'Students', s:'Middle &amp; High School', icon:'star', photo:'photos/students.jpg?v=3', bg:'linear-gradient(135deg,#5B3F99,#2B1F4F)',
     match:m=>/school/i.test(m.title)},
   {k:'kids', t:'Kids', s:'6 weeks – 5th grade', icon:'baby', photo:'photos/kids.jpg', bg:'linear-gradient(135deg,#C2702A,#6E3A12)',
     match:m=>/grade|pre-k/i.test(m.title)}
