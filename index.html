@@ -1108,6 +1108,13 @@ svg.i{stroke-width:1.8}
 .px-door-hit{margin-bottom:12px}
 .px-door-hit .door-badge{width:42px;height:42px;border-radius:12px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;font-size:20px}
 .px-door-ph{width:42px;height:42px;border-radius:12px;flex:0 0 42px;background-size:cover;background-position:center}
+/* area photo in the map hero */
+#screen-map .ph-swap{position:absolute;inset:0;background-size:cover;background-position:50% 45%;opacity:0;transition:opacity .45s ease;z-index:0}
+#screen-map .ph-hero.has-area .ph-swap{opacity:1}
+#screen-map .ph-hero > *:not(.ph-swap){position:relative;z-index:1}
+#screen-map .ph-hero::after{z-index:0}
+#screen-map .ph-hero .ph-h{transition:opacity .2s}
+#screen-map .room-detail .rd-banner{display:none}
 
 </style>
 </head>
@@ -2657,6 +2664,25 @@ function pxExpandMap(){
 
 /* ---------- HOME: captain sign-up banner sits under the Serving rows ---------- */
 (function(){ const b=document.getElementById('cap-banner'), slot=document.getElementById('cap-slot'); if(b&&slot) slot.appendChild(b); })();
+/* ---------- MAP: hero shows the selected area's photo ---------- */
+(function(){
+  const hero = document.querySelector('#screen-map .ph-hero'); if(!hero) return;
+  const eye = hero.querySelector('.ph-eye'), h = hero.querySelector('.ph-h'), sub = hero.querySelector('.ph-sub');
+  const def = {eye:eye.innerHTML, h:h.innerHTML, sub:sub.innerHTML};
+  const layer = document.createElement('div'); layer.className = 'ph-swap'; hero.insertBefore(layer, hero.firstChild);
+  function reset(){ hero.classList.remove('has-area'); eye.innerHTML=def.eye; h.innerHTML=def.h; sub.innerHTML=def.sub; }
+  function show(r){
+    const ph = areaPhoto(r.name);
+    if(!ph){ reset(); return; }
+    layer.style.backgroundImage = `url(${ph})`;
+    hero.classList.add('has-area');
+    eye.innerHTML = 'CAMPUS MAP · ' + (r.floor==='upper' ? 'MAIN LEVEL' : 'LEVEL 1');
+    h.textContent = r.name.replace(/\s*\((Door|Doors)[^)]*\)\s*$/,'');
+    sub.textContent = 'Suggested entrance: ' + r.entrance;
+  }
+  const sel = selectRoom; selectRoom = function(id){ sel(id); const r = roomById(id); if(r) show(r); };
+  const sf = setFloor; setFloor = function(f){ sf(f); reset(); };
+})();
 
 </script>
 </body>
