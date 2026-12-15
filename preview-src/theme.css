@@ -259,3 +259,14 @@ svg.i{stroke-width:1.8}
 /* ResKids brand on kids ministry detail */
 .detail-hero.is-reskids .detail-circle{display:none!important}
 .rk-logo{display:block;height:34px;width:auto;margin:6px auto 14px}
+
+/* campus map expand */
+#screen-map .map-wrap{position:relative}
+.map-exp{position:absolute;right:20px;bottom:18px;z-index:3;display:flex;align-items:center;gap:6px;border:none;background:rgba(14,27,44,.82);color:#fff;font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:7px 12px 7px 10px;cursor:pointer}
+.map-exp svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#screen-map .map-img{cursor:zoom-in}
+#zm-content .map-img-wrap{background:#fff;border-radius:0}
+.zm-chip{display:flex;align-items:center;gap:10px;background:#F7F1E6;color:var(--ink);border-radius:16px;padding:10px 10px 10px 14px}
+.zm-dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
+.zm-name{flex:1;font-weight:650;font-size:14px;line-height:1.25}
+.zm-chip button{border:none;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}

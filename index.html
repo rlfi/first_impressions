@@ -717,7 +717,11 @@
   .zm-btn{width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .zm-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
   .zm-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex}
-  .zm-scroll img{display:block;width:100%;height:auto;margin:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+  #zm-content{width:100%;margin:auto;flex:0 0 auto}
+  #zm-content img{display:block;width:100%;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+  #zm-foot:empty{display:none}
+  #zm-foot{padding:0 16px 4px}
+  .zoomer.has-foot .zm-ctrls{bottom:calc(118px + env(safe-area-inset-bottom))}
   .zm-ctrls .zm-btn{background:rgba(11,21,32,.82);box-shadow:0 4px 14px rgba(0,0,0,.35)}
   .zm-ctrls{z-index:2;position:absolute;right:16px;bottom:calc(52px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
   .zm-hint{color:rgba(255,255,255,.55);font-size:12px;text-align:center;padding:8px 0 calc(12px + env(safe-area-inset-bottom))}
@@ -1462,44 +1466,61 @@ function doorMapSectionHTML(){
     <div class="doors-hint">Tap the map to expand it. Pinch or double-tap to zoom.</div>
     <div class="list-card">${rows}</div></div>`;
 }
-let zmScale = 1;
-function zmSet(s, cx, cy){
-  const sc = document.querySelector('.zm-scroll'), img = document.getElementById('zm-img');
-  zmScale = Math.max(1, Math.min(5, s));
+let zmScale = 1, zmOnClose = null;
+function zmSet(sc_, cx, cy){
+  const sc = document.querySelector('.zm-scroll'), c = document.getElementById('zm-content');
+  zmScale = Math.max(1, Math.min(5, sc_));
   const r = sc.getBoundingClientRect();
   cx = (cx==null) ? r.width/2 : cx; cy = (cy==null) ? r.height/2 : cy;
-  const fx = (sc.scrollLeft + cx)/(img.offsetWidth||1), fy = (sc.scrollTop + cy)/(img.offsetHeight||1);
-  img.style.width = (zmScale*100)+'%';
-  sc.scrollLeft = fx*img.offsetWidth - cx; sc.scrollTop = fy*img.offsetHeight - cy;
+  const fx = (sc.scrollLeft + cx)/(c.offsetWidth||1), fy = (sc.scrollTop + cy)/(c.offsetHeight||1);
+  c.style.width = (zmScale*100)+'%';
+  sc.scrollLeft = fx*c.offsetWidth - cx; sc.scrollTop = fy*c.offsetHeight - cy;
 }
-function openDoorMap(){
+function zmEnsure(){
   let z = document.getElementById('zoomer');
-  if(!z){
-    const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>', P='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>', M='<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>';
-    document.body.insertAdjacentHTML('beforeend', `<div class="zoomer" id="zoomer">
-      <div class="zm-bar"><span>Door Location Map</span><button class="zm-btn" onclick="closeDoorMap()" aria-label="Close">${X}</button></div>
-      <div class="zm-scroll"><img id="zm-img" src="doors-map.jpg" alt="Aerial campus map with door labels"></div>
-      <div class="zm-ctrls"><button class="zm-btn" onclick="zmSet(zmScale*1.6)" aria-label="Zoom in">${P}</button><button class="zm-btn" onclick="zmSet(zmScale/1.6)" aria-label="Zoom out">${M}</button></div>
-      <div class="zm-hint">Pinch, double-tap, or use + / − to zoom</div></div>`);
-    z = document.getElementById('zoomer');
-    const sc = z.querySelector('.zm-scroll'); let d0=0, s0=1, lastTap=0;
-    const dist = t => Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY);
-    sc.addEventListener('touchstart', e=>{
-      if(e.touches.length===2){ d0=dist(e.touches); s0=zmScale; }
-      else if(e.touches.length===1){ const now=Date.now(); if(now-lastTap<300){ e.preventDefault(); const r=sc.getBoundingClientRect(); zmSet(zmScale>1.5?1:2.5, e.touches[0].clientX-r.left, e.touches[0].clientY-r.top); } lastTap=now; }
-    }, {passive:false});
-    sc.addEventListener('touchmove', e=>{
-      if(e.touches.length===2 && d0){ e.preventDefault(); const r=sc.getBoundingClientRect();
-        zmSet(s0*dist(e.touches)/d0, (e.touches[0].clientX+e.touches[1].clientX)/2-r.left, (e.touches[0].clientY+e.touches[1].clientY)/2-r.top); }
-    }, {passive:false});
-    sc.addEventListener('touchend', e=>{ if(e.touches.length<2) d0=0; });
-    sc.addEventListener('dblclick', e=>{ const r=sc.getBoundingClientRect(); zmSet(zmScale>1.5?1:2.5, e.clientX-r.left, e.clientY-r.top); });
-    document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDoorMap(); });
-  }
-  zmScale = 1; document.getElementById('zm-img').style.width='100%';
+  if(z) return z;
+  const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>', P='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>', M='<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>';
+  document.body.insertAdjacentHTML('beforeend', `<div class="zoomer" id="zoomer">
+    <div class="zm-bar"><span id="zm-title"></span><button class="zm-btn" onclick="closeZoom()" aria-label="Close">${X}</button></div>
+    <div class="zm-scroll"><div id="zm-content"></div></div>
+    <div class="zm-ctrls"><button class="zm-btn" onclick="zmSet(zmScale*1.6)" aria-label="Zoom in">${P}</button><button class="zm-btn" onclick="zmSet(zmScale/1.6)" aria-label="Zoom out">${M}</button></div>
+    <div id="zm-foot"></div>
+    <div class="zm-hint">Pinch, double-tap, or use + / − to zoom</div></div>`);
+  z = document.getElementById('zoomer');
+  const sc = z.querySelector('.zm-scroll'); let d0=0, s0=1, lastTap=0;
+  const dist = t => Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY);
+  sc.addEventListener('touchstart', e=>{
+    if(e.touches.length===2){ d0=dist(e.touches); s0=zmScale; }
+    else if(e.touches.length===1){ const now=Date.now(); if(now-lastTap<300 && !e.target.closest('button')){ e.preventDefault(); const r=sc.getBoundingClientRect(); zmSet(zmScale>1.5?1:2.5, e.touches[0].clientX-r.left, e.touches[0].clientY-r.top); } lastTap=now; }
+  }, {passive:false});
+  sc.addEventListener('touchmove', e=>{
+    if(e.touches.length===2 && d0){ e.preventDefault(); const r=sc.getBoundingClientRect();
+      zmSet(s0*dist(e.touches)/d0, (e.touches[0].clientX+e.touches[1].clientX)/2-r.left, (e.touches[0].clientY+e.touches[1].clientY)/2-r.top); }
+  }, {passive:false});
+  sc.addEventListener('touchend', e=>{ if(e.touches.length<2) d0=0; });
+  sc.addEventListener('dblclick', e=>{ if(e.target.closest('button')) return; const r=sc.getBoundingClientRect(); zmSet(zmScale>1.5?1:2.5, e.clientX-r.left, e.clientY-r.top); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeZoom(); });
+  return z;
+}
+/* content: an HTML string, or a live element that is moved in and put back on close */
+function openZoom(title, content, onClose){
+  const z = zmEnsure(), c = document.getElementById('zm-content');
+  document.getElementById('zm-title').textContent = title;
+  document.getElementById('zm-foot').innerHTML = ''; z.classList.remove('has-foot');
+  c.innerHTML = '';
+  if (typeof content === 'string') c.innerHTML = content; else c.appendChild(content);
+  zmOnClose = onClose || null;
+  zmScale = 1; c.style.width = '100%';
   z.classList.add('open'); document.body.style.overflow='hidden';
 }
-function closeDoorMap(){ const z=document.getElementById('zoomer'); if(z) z.classList.remove('open'); document.body.style.overflow=''; }
+function closeZoom(){
+  const z=document.getElementById('zoomer'); if(!z || !z.classList.contains('open')) return;
+  z.classList.remove('open'); document.body.style.overflow='';
+  const cb = zmOnClose; zmOnClose = null; if (cb) cb();
+  document.getElementById('zm-content').innerHTML='';
+}
+function openDoorMap(){ openZoom('Door Location Map', '<img src="doors-map.jpg" alt="Aerial campus map with door labels">'); }
+function closeDoorMap(){ closeZoom(); }
 function showDoorMap(){ go('guide'); setTimeout(()=>{ const el=document.getElementById('door-map-section'); if(el) el.scrollIntoView({behavior:'smooth'}); },150); }
 document.getElementById('guide-body').innerHTML = guideSections.map((s,si)=>`
   <div class="info-card">

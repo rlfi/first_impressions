@@ -195,3 +195,26 @@ runSearch = function(){
   if (!html) html = `<div class="cta-block"><p>No results for "${esc(raw)}".</p></div>`;
   resultsEl.innerHTML = html;
 };
+
+/* ---------- MAP: expand the campus map full screen (pins stay live) ---------- */
+function pxZoomFoot(){
+  const z = document.getElementById('zoomer'); if(!z || !z.classList.contains('open') || !z.dataset.map) return;
+  const r = roomById(selectedRoom);
+  document.getElementById('zm-foot').innerHTML = r ? `<div class="zm-chip"><span class="zm-dot" style="background:${r.color}"></span><span class="zm-name">${r.name}</span>
+    <button onclick="closeZoom();setTimeout(()=>document.getElementById('room-detail-slot').scrollIntoView({behavior:'smooth'}),80)">Details</button></div>` : '';
+  z.classList.toggle('has-foot', !!r);
+}
+function pxExpandMap(){
+  const holder = document.getElementById(currentFloor==='upper' ? 'floor-upper-wrap' : 'floor-main-wrap');
+  const el = holder.querySelector('.map-img-wrap'); if(!el) return;
+  openZoom(currentFloor==='upper' ? 'Main Level' : 'Level 1', el, ()=>{ holder.appendChild(el); document.getElementById('zoomer').dataset.map=''; });
+  document.getElementById('zoomer').dataset.map = '1';
+  pxZoomFoot();
+}
+(function(){
+  const mw = document.querySelector('#screen-map .map-wrap');
+  mw.insertAdjacentHTML('beforeend', `<button class="map-exp" onclick="pxExpandMap()"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Expand</button>`);
+  mw.querySelectorAll('.map-img').forEach(img=>img.addEventListener('click', ()=>{ if(!document.getElementById('zoomer')?.classList.contains('open')) pxExpandMap(); }));
+  const prev = selectRoom;
+  selectRoom = function(id){ prev(id); pxZoomFoot(); };
+})();
