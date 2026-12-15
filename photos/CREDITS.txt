@@ -12,7 +12,7 @@ g-visitors.jpg     https://www.pexels.com/photo/10484503/
 
 illus3d/: Microsoft Fluent Emoji, 3D style (MIT license) https://github.com/microsoft/fluentui-emoji
 
-photos/areas/: ResLife's own photos, provided by Mikey (ground-floor, atrium, gs-atrium, olive-tree, worship-center, rescenter)
+photos/areas/: ResLife's own photos, provided by Mikey (ground-floor, atrium, gs-atrium, olive-tree, worship-center, rescenter, community-room)
 photos/reskids-white.png: ResKids logo, provided by Mikey
 photos/iglesia-vida.jpg: Iglesia Vida graphic, provided by Mikey
 photos/growth-track.jpg: Next Steps Growth Track graphic, provided by Mikey
