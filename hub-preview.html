@@ -1358,6 +1358,7 @@ function ic(name){
     clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     pin:'<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
     info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+    restroom:'<circle cx="7" cy="4.5" r="1.8"/><path d="M5 21v-6.5H4.2L5.6 8.5h2.8l1.4 6H9V21"/><circle cx="17" cy="4.5" r="1.8"/><path d="M15.4 21v-6H14.6V8.5h4.8V15h-.8v6"/><path d="M12 3v18"/>',
     thought:'<path d="M7.5 15.5h10a4 4 0 0 0 .9-7.9A5.6 5.6 0 0 0 7.6 6.3 4.6 4.6 0 0 0 7.5 15.5z"/><circle cx="7.2" cy="19.3" r="1.5"/><circle cx="4.2" cy="21.8" r="0.9"/>'
   };
   return `<svg class="i" viewBox="0 0 24 24">${p[name]||p.info}</svg>`;
@@ -1532,6 +1533,12 @@ const rooms = [
   {id:21, num:'N', name:"Nursing Mothers' Room", floor:'upper', desc:'A private room for nursing mothers, on the Main Level Concourse beside the Worship Center.', entrance:'Atrium Entrance (Door N)', color:'var(--teal)', icon:'heart', x:63.8, y:48.0},
   {id:22, num:'P', name:'Parent/Child Room', floor:'main', desc:'A quiet room for a parent with a young child, on the Level 1 Concourse by the Worship Center balcony.', entrance:'Door C or Door J', color:'var(--green)', icon:'people', x:77.9, y:78.0},
   {id:23, num:'N', name:"Nursing Mothers' Room", floor:'main', desc:'A private room for nursing mothers, on the Level 1 Concourse by the Worship Center balcony.', entrance:'Door C or Door J', color:'var(--teal)', icon:'heart', x:79.5, y:79.7},
+  {id:24, num:'R', name:'Restrooms – Near the Atrium', floor:'upper', desc:"Main Level restrooms beside the Atrium, near Noah’s Ark.", entrance:'Atrium Entrance (Door N)', color:'#62666E', icon:'restroom', x:42.9, y:34.8},
+  {id:25, num:'R', name:'Restrooms – By the Chapel', floor:'upper', desc:"Main Level restrooms past the Chapel, near the Main Entrance.", entrance:'Main Entrance (Door K)', color:'#62666E', icon:'restroom', x:89.2, y:83.1},
+  {id:26, num:'R', name:'Restrooms – Ground Floor', floor:'main', desc:"Level 1 restrooms along the east side of the Ground Floor.", entrance:'Door E', color:'#62666E', icon:'restroom', x:58.4, y:38.4},
+  {id:27, num:'R', name:'Restrooms – By the Gym', floor:'main', desc:"Level 1 restrooms on the Ground Floor Concourse, beside the Gym and Guest Services.", entrance:'Door C or Door J', color:'#62666E', icon:'restroom', x:41.1, y:55.5},
+  {id:28, num:'R', name:'Restrooms – ResKids', floor:'main', desc:"Level 1 restrooms in the ResKids wing.", entrance:'Door C or Door J', color:'#62666E', icon:'restroom', x:29.7, y:64.9},
+  {id:29, num:'R', name:'Restrooms – Worship Center Balcony', floor:'main', desc:"Level 1 restrooms on the Level 1 Concourse, by the Worship Center balcony.", entrance:'Door C or Door J', color:'#62666E', icon:'restroom', x:87.3, y:84.7},
   {id:18, num:3, name:'Guest Services – Ground Floor (Doors C & J)', floor:'main', desc:'Guest Services desk near the Ground Floor Concourse.', entrance:'Door C or Door J', color:'var(--red)', icon:'info', x:44.4, y:52.5}
 ];
 function roomById(id){ return rooms.find(r=>r.id===id); }
@@ -1624,7 +1631,7 @@ function updatePathLine(){
 }
 
 document.getElementById('floor-upper-wrap').innerHTML =
-  `<div class="map-img-wrap"><img class="map-img" src="map-main-level-v2.png" alt="Main Level campus map">${buildMapPins('upper')}${buildDoorPins('upper')}<svg class="path-svg" id="path-upper" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,0"/></svg></div>`;
+  `<div class="map-img-wrap"><img class="map-img" src="map-main-level.png?v=2" alt="Main Level campus map">${buildMapPins('upper')}${buildDoorPins('upper')}<svg class="path-svg" id="path-upper" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,0"/></svg></div>`;
 document.getElementById('floor-main-wrap').innerHTML =
   `<div class="map-img-wrap"><img class="map-img" src="map-level1.png" alt="Level 1 campus map">${buildMapPins('main')}${buildDoorPins('main')}<svg class="path-svg" id="path-main" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,0"/></svg></div>`;
 buildFloorLegend('upper');
@@ -2253,7 +2260,7 @@ const chatRules = [
   {kw:["hispanic", "spanish"], a:"Iglesia Vida, our Spanish-language service, meets at ResCenter on Sundays with Pastor Luis Quezada."},
   {kw:["lost", "lost and found"], a:"Sunday AM: direct to Door K and let the Safety Team know. Monday–Thursday 8:30am–4pm: Front Office (Door G) or call 616.534.4923."},
   {kw:["emergency"], a:"If a pastor is needed right away, call 616.534.4923, option 2, and leave a message. Our on-duty pastor will get back to you shortly."},
-  {kw:["restroom", "bathroom"], a:"Restrooms are marked with a green dot on the Campus Map — check the Map tab for the one nearest you."},
+  {kw:["restroom", "bathroom"], a:"<b>Restrooms</b> — Main Level: near the Atrium and by the Chapel. Level 1: on the Ground Floor, by the Gym (Ground Floor Concourse), in the ResKids wing, and by the Worship Center balcony. Search \"restroom\" or open the Campus Map and tap one for directions."},
   {kw:["nursery", "infant", "infants", "baby", "babies", "toddler", "toddlers", "newborn"], a:"<b>Nursery</b> — Every Child Loved. Every Family Welcomed.<br>Ages 6 weeks – 5/6 years. Sundays 9 & 11 AM and 5 PM on the last Sunday of the month (Main Floor); Wednesdays 6:30 PM (Upstairs). Kids move up by birthday, and move to ResKids on Move-Up Day when they start kindergarten."},
   {kw:["nursery check in", "nursery check-in", "check in a baby", "check in my baby", "nursery hours"], a:"Nursery check-in opens 15 minutes before service and closes 30 minutes after service begins. Nursery-aged kids can also be checked in at the ResKids check-in."},
   {kw:["diaper", "diapers", "wipes", "potty", "potty trained", "potty-trained", "changing"], a:"Diapers and wipes are supplied, and the team checks or changes every child at least once. Only females 13+ change diapers or help with bathroom needs. Every Nursery room has a private bathroom for potty-trained kids. Parents can add a label with special instructions (potty training, snack, etc.)."},
@@ -2526,7 +2533,7 @@ function areaPhoto(name){ const hit = AREA_PHOTOS.find(([re])=>re.test(name||'')
     if (!ph) ph = {'Free Coffee':'photos/areas/community-room.jpg'}[m.title] || null;
     ph = ({'sunpm:Main Service':'photos/sunday-night.jpg'})[day+':'+m.title] || ph;
     const hero = document.querySelector('#md-body .detail-hero');
-    const brand = {'Iglesia Vida':'photos/iglesia-vida.jpg','Growth Track':'photos/growth-track.jpg'}[m.title];
+    const brand = {'Iglesia Vida':'photos/iglesia-vida.jpg'}[m.title];
     if (hero && brand){ hero.classList.add('has-brand'); hero.insertAdjacentHTML('afterbegin', `<img class="md-brand" src="${brand}" alt="${m.title}">`); ph = null; }
     if (hero && /ResKids|Zone/.test(m.loc||'')){ hero.classList.add('is-reskids'); hero.insertAdjacentHTML('afterbegin','<img class="rk-logo" src="photos/reskids-white.png" alt="ResKids">'); }
     if (ph && hero){ hero.classList.add('has-photo'); hero.style.setProperty("--ph", `linear-gradient(180deg,rgba(14,27,44,.3),rgba(14,27,44,.9)),url(${ph}) center/cover`); }
