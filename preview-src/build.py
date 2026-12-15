@@ -120,6 +120,13 @@ for page in ['catch-team.html','seating.html','sms-signup.html']:
 i = s.rfind("</script>")
 s = s[:i] + js + "\n" + s[i:]
 open('index.html', 'w').write(s)
-# old preview link: forward to the main app, keeping ?query and #hash
-open('hub-preview.html', 'w').write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ResLife Hub</title><script>location.replace("index.html"+location.search+location.hash)</script></head><body></body></html>')
+# PREVIEW: live app + preview-only changes (preview-src/preview.css / preview.js). Promote by moving them into theme.css / app.js.
+pv = s.replace("<title>", "<title>[Preview] ", 1)
+pv = pv.replace('<link rel="manifest" href="manifest.json?v=2">', '<link rel="manifest" href="manifest-preview.json?v=1">', 1)
+pv = pv.replace('<meta name="apple-mobile-web-app-title" content="ResLife Hub">', '<meta name="apple-mobile-web-app-title" content="Hub Preview">', 1)
+import os
+if os.path.exists('preview-src/preview.css'): pv = pv.replace("</style>", open('preview-src/preview.css').read() + "\n</style>", 1)
+if os.path.exists('preview-src/preview.js'):
+    j = pv.rfind("</script>"); pv = pv[:j] + open('preview-src/preview.js').read() + "\n" + pv[j:]
+open('hub-preview.html', 'w').write(pv)
 print("built")

@@ -1,0 +1,7 @@
+/* PREVIEW: area photo in the map hero */
+#screen-map .ph-swap{position:absolute;inset:0;background-size:cover;background-position:50% 45%;opacity:0;transition:opacity .45s ease;z-index:0}
+#screen-map .ph-hero.has-area .ph-swap{opacity:1}
+#screen-map .ph-hero > *:not(.ph-swap){position:relative;z-index:1}
+#screen-map .ph-hero::after{z-index:0}
+#screen-map .ph-hero .ph-h{transition:opacity .2s}
+#screen-map .room-detail .rd-banner{display:none}
