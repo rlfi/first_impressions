@@ -152,6 +152,7 @@ function areaPhoto(name){ const hit = AREA_PHOTOS.find(([re])=>re.test(name||'')
   if (typeof selectedRoom!=='undefined' && selectedRoom) selectRoom(selectedRoom);
   const origMin = openMinistry;
   openMinistry = function(day, i){
+    if (ministries[day][i] && ministries[day][i].url) return origMin(day, i);
     origMin(day, i);
     const m = ministries[day][i]; let ph = null;
     if (m.mapRoom){ const r = roomById(m.mapRoom); ph = r && areaPhoto(r.name); }
