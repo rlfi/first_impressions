@@ -707,6 +707,10 @@
     0%,100%{transform:translateY(0);}
     50%{transform:translateY(-6px);}
   }
+  .doors-map{margin:12px 16px 6px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#fff;cursor:zoom-in}
+  .doors-map img{display:block;width:100%;height:auto}
+  .doors-hint{font-size:12px;color:var(--muted);text-align:center;margin:4px 16px 14px}
+  .door-badge{width:40px;height:40px;border-radius:12px;background:var(--teal);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;flex:0 0 40px}
 </style>
 </head>
 <body>
@@ -905,6 +909,15 @@
   </div>
 
   <!-- MORE -->
+  <div class="screen" id="screen-doors">
+    <div class="top-bar">
+      <button class="icon-btn" onclick="back()"><span id="icon-doors-back"></span></button>
+      <h1>Door Location Map</h1>
+      <div style="width:40px"></div>
+    </div>
+    <div class="scroll" id="doors-body"></div>
+  </div>
+
   <div class="screen" id="screen-more">
     <div class="top-bar left-align">
       <h1 style="text-align:left;">More</h1>
@@ -965,7 +978,7 @@ const staticIcons = {
   'icon-ministry-back':'back','icon-ministry-search':'search',
   'icon-mdetail-back':'back',
   'icon-guide-back':'back',
-  'icon-nursery-back':'back','icon-contacts-back':'back','icon-captains-back':'back',
+  'icon-nursery-back':'back','icon-contacts-back':'back','icon-doors-back':'back','icon-captains-back':'back',
   'icon-search-bar':'search','icon-chat-send':'send','icon-cover-chev':'chevron-up'
 };
 Object.entries(staticIcons).forEach(([id,name])=>{
@@ -1625,6 +1638,7 @@ function showCaptainCategory(key){
 }
 renderCaptainCategories();
 const moreLinks = [
+  {icon:'map', color:'var(--teal-dark)', bg:'var(--teal-pale)', title:'Door Location Map', sub:'Every guest door on campus', go:'doors'},
   {icon:'heart', color:'var(--orange)', bg:'var(--orange-bg)', title:'Guest Experience Guide', sub:'Best practices & steps', go:'guide'},
   {icon:'baby', color:'var(--red)', bg:'var(--red-bg)', title:'Nursery Rooms', sub:'Find age & room', go:'nursery'},
   {icon:'external', color:'var(--teal-dark)', bg:'var(--teal-pale)', title:'Team Captain Site', sub:'', external:'https://drive.google.com/drive/folders/1jf-SD4vZ0hSmhBbXrbgbZK6mlgHxPMwu'}
@@ -1651,6 +1665,28 @@ Object.entries(ministries).forEach(([day,list])=>list.forEach((m,i)=>searchIndex
 searchIndex.push({type:'FAQ',title:'Emergency Procedures',sub:'Call 616.534.4923 opt. 2',action:()=>go('contacts'), icon:'warn',color:'var(--red)',bg:'var(--red-bg)'});
 searchIndex.push({type:'FAQ',title:'Lost & Found',sub:'Front Office, Door G',action:()=>go('contacts'), icon:'bag',color:'var(--orange)',bg:'var(--orange-bg)'});
 searchIndex.push({type:'FAQ',title:'Pastoral Care',sub:'616.524.9121',action:()=>go('contacts'), icon:'people',color:'var(--purple)',bg:'var(--purple-bg)'});
+
+/* ---------- DOOR LOCATION MAP ---------- */
+function renderDoors(){
+  const lvl = {upper:'Main Level', main:'Level 1'};
+  const rows = guestDoors.map(L=>{
+    const f = doorGroups.upper.some(d=>d.letter===L) ? 'upper' : 'main';
+    const near = rooms.filter(r=>new RegExp('Door '+L+'\\b').test(r.entrance) && !/^Guest Services/.test(r.name)).map(r=>r.name.replace(/ \(.*\)$/,''));
+    const gs = rooms.some(r=>/^Guest Services/.test(r.name) && new RegExp('Door '+L+'\\b').test(r.entrance));
+    const onAerial = L!=='G';
+    return `<div class="list-row" style="cursor:default">
+      <div class="door-badge">${L}</div>
+      <div class="row-text"><h4>Door ${L}${L==='K'?' · Main Entrance':L==='N'?' · Atrium Entrance':''}</h4>
+      <p>${lvl[f]}${near.length?' · '+near.join(', '):''}${gs?' · Guest Services desk':''}${onAerial?'':' · not shown on the aerial map'}</p></div>
+    </div>`;
+  }).join('');
+  document.getElementById('doors-body').innerHTML = `
+    <div class="doors-map" onclick="window.open('doors-map.jpg','_blank')"><img src="doors-map.jpg" alt="Aerial campus map with door labels"></div>
+    <div class="doors-hint">Tap the map to open it full size and zoom in.</div>
+    <div class="list-card">${rows}</div>`;
+}
+renderDoors();
+searchIndex.push({type:'FAQ',title:'Door Location Map',sub:'Aerial map of every guest door',action:()=>go('doors'), icon:'map',color:'var(--teal-dark)',bg:'var(--teal-pale)'});
 
 function searchFor(q){
   document.getElementById('search-input').value = q;
