@@ -86,6 +86,9 @@ for sid, args in [
 for page in ['catch-team.html','seating.html','sms-signup.html']:
     s = s.replace("'"+page+"'", "'"+page+"?theme=2'").replace('"'+page+'"', '"'+page+'?theme=2"')
 
+# Main Level map with the R RESLIFE logo (preview copy; live keeps map-main-level.png)
+s = s.replace('src="map-main-level.png"', 'src="map-main-level-v2.png"')
+
 # JS at end of main script
 i = s.rfind("</script>")
 s = s[:i] + js + "\n" + s[i:]
