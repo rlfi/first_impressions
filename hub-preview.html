@@ -1357,7 +1357,8 @@ function ic(name){
     leaf:'<path d="M20 4S6 4 6 16c0 3 2 4 4 4C22 20 20 4 20 4z"/><path d="M8 20c0-6 4-10 10-13"/>',
     clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     pin:'<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
-    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>'
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+    thought:'<path d="M7.5 15.5h10a4 4 0 0 0 .9-7.9A5.6 5.6 0 0 0 7.6 6.3 4.6 4.6 0 0 0 7.5 15.5z"/><circle cx="7.2" cy="19.3" r="1.5"/><circle cx="4.2" cy="21.8" r="0.9"/>'
   };
   return `<svg class="i" viewBox="0 0 24 24">${p[name]||p.info}</svg>`;
 }
@@ -1853,7 +1854,7 @@ const guideSections = [
     items:['Avoid huddling with volunteers','Avoid looking distracted','Be ready to help']},
   {icon:'people',color:'var(--purple)',bg:'var(--purple-bg)',title:'First-Time Visitors',
     items:['Bring first-time guests to the closest welcome desk','Introduce them to a Next Steps coach to begin the guest process']},
-  {icon:'info',color:'var(--orange)',bg:'var(--orange-bg)',title:'Thoughts You Should Know',
+  {icon:'thought',color:'var(--orange)',bg:'var(--orange-bg)',title:'Thoughts You Should Know',
     items:['Hear a great testimony? Share it with Pastor Ricky, Lisa, or Leanne so important, faith-building stories get into the right hands.',
            "If something seems off, don't ignore the warning sign inside. Most guests are here for the right reasons, but don't dismiss interactions or observations that make you pause or wonder. Let the nearest Safety team member or Guest Experience leader know."]}
 ];
