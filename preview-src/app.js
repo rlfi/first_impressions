@@ -155,6 +155,8 @@ function areaPhoto(name){ const hit = AREA_PHOTOS.find(([re])=>re.test(name||'')
     const m = ministries[day][i]; let ph = null;
     if (m.mapRoom){ const r = roomById(m.mapRoom); ph = r && areaPhoto(r.name); }
     const hero = document.querySelector('#md-body .detail-hero');
+    const brand = {'Iglesia Vida':'photos/iglesia-vida.jpg'}[m.title];
+    if (hero && brand){ hero.classList.add('has-brand'); hero.insertAdjacentHTML('afterbegin', `<img class="md-brand" src="${brand}" alt="${m.title}">`); ph = null; }
     if (hero && /ResKids|Zone/.test(m.loc||'')){ hero.classList.add('is-reskids'); hero.insertAdjacentHTML('afterbegin','<img class="rk-logo" src="photos/reskids-white.png" alt="ResKids">'); }
     if (ph && hero){ hero.classList.add('has-photo'); hero.style.setProperty("--ph", `linear-gradient(180deg,rgba(14,27,44,.3),rgba(14,27,44,.9)),url(${ph}) center/cover`); }
   };

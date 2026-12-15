@@ -276,3 +276,10 @@ svg.i{stroke-width:1.8}
 #screen-map #floor-outside-wrap .aerial-wrap{border-radius:16px}
 #screen-ministry .rd-outside,#screen-map .rd-outside{color:var(--teal-dark)}
 #guide-body .doors-link{margin:18px 16px 8px}
+
+/* ministry brand image (e.g. Iglesia Vida) */
+.detail-hero.has-brand{padding-top:0!important}
+.detail-hero.has-brand .detail-circle{display:none!important}
+.md-brand{display:block;width:calc(100% + 40px);max-width:none;margin:0 -20px 16px;aspect-ratio:1/1;object-fit:cover;max-height:340px}
+.detail-hero.has-brand h2{display:none}
+.detail-hero.has-brand .md-brand{margin-bottom:12px}

@@ -14,3 +14,4 @@ illus3d/: Microsoft Fluent Emoji, 3D style (MIT license) https://github.com/micr
 
 photos/areas/: ResLife's own photos, provided by Mikey (ground-floor, atrium, gs-atrium, olive-tree, worship-center)
 photos/reskids-white.png: ResKids logo, provided by Mikey
+photos/iglesia-vida.jpg: Iglesia Vida graphic, provided by Mikey
