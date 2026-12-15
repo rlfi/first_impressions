@@ -1097,11 +1097,11 @@ document.getElementById('home-tiles').innerHTML = tiles.map(t=>`
 const rooms = [
   {id:1, num:1, name:'Worship Center: Main Level', floor:'upper', desc:'Main sanctuary and general seating on the Main Level.', entrance:'Main Entrance (Door K)', color:'var(--orange)', x:78.7, y:51.9},
   {id:2, num:2, name:'Chapel', floor:'upper', desc:'Smaller worship space used for chapel services and events.', entrance:'Door K', color:'var(--green)', x:82.7, y:73.5},
-  {id:3, num:3, name:'Guest Services (Doors K, N, C & J)', floor:'upper', desc:'First stop for guests near the Main Entrance — welcome desk and Guest Services.', entrance:'Main Entrance (Door K)', color:'var(--red)', icon:'info', x:71.2, y:70.6},
+  {id:3, num:3, name:'Guest Services – Main Entrance (Door K)', floor:'upper', desc:'First stop for guests near the Main Entrance — welcome desk and Guest Services.', entrance:'Main Entrance (Door K)', color:'var(--red)', icon:'info', x:71.2, y:70.6},
   {id:4, num:4, name:'Community Room', floor:'upper', desc:'Community gathering space.', entrance:'Door K', color:'var(--blue)', x:56.0, y:73.3},
   {id:5, num:5, name:"Noah's Ark Nursery/Preschool", floor:'upper', desc:'Nursery & preschool care, 6 weeks – 5/6 years.', entrance:'Atrium Entrance (Door N)', color:'var(--orange)', x:48.3, y:48.0},
   {id:6, num:6, name:'Atrium', floor:'upper', desc:'Atrium lobby connecting to the Ivanrest Ave entrance.', entrance:'Atrium Entrance (Door N)', color:'var(--purple)', x:51.5, y:27.5},
-  {id:17, num:3, name:'Guest Services (Doors K, N, C & J)', floor:'upper', desc:'Guest Services desk near the Atrium entrance.', entrance:'Atrium Entrance (Door N)', color:'var(--red)', icon:'info', x:55.5, y:36.5},
+  {id:17, num:3, name:'Guest Services – Atrium (Door N)', floor:'upper', desc:'Guest Services desk near the Atrium entrance.', entrance:'Atrium Entrance (Door N)', color:'var(--red)', icon:'info', x:55.5, y:36.5},
   {id:7, num:2, name:'ResCenter', floor:'main', desc:'Hosts Iglesia Vida on Sundays and the Wednesday Night Main Service.', entrance:'Door G', color:'var(--green)', x:17.9, y:52.6},
   {id:16, num:1, name:'Main Office', floor:'main', desc:'', entrance:'Door G', color:'var(--teal-dark)', x:10.0, y:62.0},
   {id:19, num:3, name:'ResKids', floor:'main', desc:'Kids ministry classrooms for Kindergarten through 2nd grade.', entrance:'Door C or Door J', color:'var(--purple)', x:30.7, y:68.2},
@@ -1113,7 +1113,7 @@ const rooms = [
   {id:13, num:9, name:'Olive Tree Café', floor:'main', desc:'Coffee & snacks.', entrance:'Door G', color:'var(--blue)', x:70.1, y:83.8},
   {id:14, num:10, name:"Noah's Ark Nursery/Preschool", floor:'main', desc:'Nursery & preschool care, 6 weeks – 5/6 years.', entrance:'Door C or Door J', color:'var(--orange)', x:65.8, y:64.6},
   {id:15, num:11, name:'Walking By Faith', floor:'main', desc:'Ministry meeting space.', entrance:'Door J', color:'var(--purple)', x:31.0, y:40.2},
-  {id:18, num:3, name:'Guest Services (Doors K, N, C & J)', floor:'main', desc:'Guest Services desk near the Ground Floor Concourse.', entrance:'Door C or Door J', color:'var(--red)', icon:'info', x:44.4, y:52.5}
+  {id:18, num:3, name:'Guest Services – Ground Floor (Doors C & J)', floor:'main', desc:'Guest Services desk near the Ground Floor Concourse.', entrance:'Door C or Door J', color:'var(--red)', icon:'info', x:44.4, y:52.5}
 ];
 function roomById(id){ return rooms.find(r=>r.id===id); }
 
@@ -1656,21 +1656,41 @@ function searchFor(q){
   document.getElementById('search-input').value = q;
   runSearch();
 }
+var SEARCH_STOP = new Set('where whats what is are the a an closest nearest near how do does i im to find can for my of in at on and me get there it you your go with show tell about please s'.split(' '));
+var SEARCH_SYN = {bathroom:'restroom',bathrooms:'restroom',toilet:'restroom',toilets:'restroom',washroom:'restroom',restrooms:'restroom',kids:'kid',children:'kid',child:'kid',cafe:'café'};
+function searchTokens(q){
+  return q.toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9é]+/).filter(Boolean)
+    .map(w=>SEARCH_SYN[w]||w).filter(w=>!SEARCH_STOP.has(w))
+    .map(w=>w.length>4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0,-1) : w);
+}
 function runSearch(){
-  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const raw = document.getElementById('search-input').value.trim();
+  const q = raw.toLowerCase();
   const defaultEl = document.getElementById('search-default');
   const resultsEl = document.getElementById('search-results');
   if(!q){ defaultEl.style.display=''; resultsEl.style.display='none'; return; }
   defaultEl.style.display='none'; resultsEl.style.display='';
-  const matches = searchIndex.filter(it=>it.title.toLowerCase().includes(q)||it.sub.toLowerCase().includes(q)).slice(0,12);
-  resultsEl.innerHTML = matches.length ? `<div class="list-card">${
-    matches.map((m,i)=>`
+  const toks = searchTokens(q);
+  const matches = searchIndex.map(it=>{
+    const t = it.title.toLowerCase(), s = it.sub.toLowerCase();
+    let sc = (t.includes(q)?10:0) + (s.includes(q)?4:0);
+    toks.forEach(w=>{ if(t.includes(w)) sc+=3; else if(s.includes(w)) sc+=1; });
+    return {it, sc};
+  }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,12).map(x=>x.it);
+  const qn = ' '+toks.join(' ')+' ';
+  const answers = (typeof chatRules!=='undefined'?chatRules:[]).filter(r=>r.kw.some(k=>{ const kt = searchTokens(k).join(' '); return kt && (qn.includes(' '+kt+' ') || q.includes(k)); })).slice(0,2);
+  const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let html = answers.map(r=>`<div class="list-card" style="padding:14px 16px;margin-bottom:12px;"><div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:6px;">Quick answer</div><div style="font-size:14px;line-height:1.45;">${r.a}</div>${/restroom/.test(r.kw.join(' '))?`<button class="chip" style="margin-top:10px;" onclick="go('map')">Open Campus Map</button>`:''}</div>`).join('');
+  if (matches.length) html += `<div class="list-card">${
+    matches.map(m=>`
     <div class="list-row" onclick="searchIndex_click(${searchIndex.indexOf(m)})">
       <div class="row-badge" style="background:${m.bg};color:${m.color};">${ic(m.icon)}</div>
       <div class="row-text"><h4>${m.title}</h4><p>${m.sub}</p></div>
       <div class="chev">${ic('chevron')}</div>
     </div>`).join('')
-  }</div>` : `<div class="cta-block"><p>No results for "${q}".</p></div>`;
+  }</div>`;
+  if (!html) html = `<div class="cta-block"><p>No results for "${esc(raw)}".</p></div>`;
+  resultsEl.innerHTML = html;
 }
 function searchIndex_click(i){ searchIndex[i].action(); }
 

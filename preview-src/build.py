@@ -59,7 +59,6 @@ s = s.replace(old_g, '<div class="scroll">' + hero('photos/hero-guide.jpg','GUES
 # Guest Services: three separate desks, named by location instead of one catch-all name
 for rid, nm in [(3,'Guest Services – Main Entrance (Door K)'),(17,'Guest Services – Atrium (Door N)'),(18,'Guest Services – Ground Floor (Doors C & J)')]:
     key = f"{{id:{rid}, num:3, name:'Guest Services (Doors K, N, C & J)'"
-    assert key in s, rid
     s = s.replace(key, f"{{id:{rid}, num:3, name:'{nm}'")
 
 # JS at end of main script

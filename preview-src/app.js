@@ -133,7 +133,9 @@ buildNurseryToggle(); renderNursery(); buildMinistryToggle(); renderMinistryList
 
 /* ---------- AREA PHOTOS (real ResLife photos where we have them) ---------- */
 var AREA_PHOTOS = [
-  [/^Worship Center: Main/, 'photos/worship-center.jpg'],
+  [/^Worship Center/, 'photos/areas/worship-center.jpg'],
+  [/^Olive Tree/, 'photos/areas/olive-tree.jpg'],
+  [/^Guest Services – Atrium/, 'photos/areas/gs-atrium.jpg'],
   [/Ground Floor \(9th/, 'photos/areas/ground-floor.jpg'],
   [/^Atrium$/, 'photos/areas/atrium.jpg']
 ];
@@ -152,6 +154,7 @@ function areaPhoto(name){ const hit = AREA_PHOTOS.find(([re])=>re.test(name||'')
     const m = ministries[day][i]; let ph = null;
     if (m.mapRoom){ const r = roomById(m.mapRoom); ph = r && areaPhoto(r.name); }
     const hero = document.querySelector('#md-body .detail-hero');
+    if (hero && /ResKids|Zone/.test(m.loc||'')){ hero.classList.add('is-reskids'); hero.insertAdjacentHTML('afterbegin','<img class="rk-logo" src="photos/reskids-white.png" alt="ResKids">'); }
     if (ph && hero){ hero.classList.add('has-photo'); hero.style.setProperty("--ph", `linear-gradient(180deg,rgba(14,27,44,.3),rgba(14,27,44,.9)),url(${ph}) center/cover`); }
   };
 })();
