@@ -1035,7 +1035,8 @@ Object.entries(staticIcons).forEach(([id,name])=>{
 
 /* ---------- NAV STACK ---------- */
 const initialHash = (location.hash||'').replace('#','');
-let stack = ['cover'];
+/* Coming back from Catch Team / Seating / Sign-up (?home=1) skips the cover and lands on Home */
+let stack = (new URLSearchParams(location.search).get('home')==='1') ? ['home'] : ['cover'];
 const rootTabs = ['home','map','search','chat','more'];
 const validScreens = ['home','map','search','chat','more','guide','contacts','captains'];
 
