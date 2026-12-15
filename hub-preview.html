@@ -1785,10 +1785,11 @@ document.getElementById('guide-body').innerHTML = guideSections.map((s,si)=>`
   <div style="text-align:center;padding:4px 16px 6px;">
     <button class="reset-checks-btn" onclick="resetChecks()">Reset checklist</button>
   </div>
+` + doorMapSectionHTML() + `
   <div class="mission-banner" style="margin:16px;">
     <div class="m-title">MISSION</div>
     <div class="m-body">See A Need Fill A Need - Phil 2:4</div>
-  </div>` + doorMapSectionHTML();
+  </div>`;
 function toggleCheck(si,ii){
   const row = document.getElementById(`check-${si}-${ii}`);
   row.classList.toggle('checked');
