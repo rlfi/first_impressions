@@ -140,6 +140,7 @@ var AREA_PHOTOS = [
   [/^Community Room$/, 'photos/areas/community-room.jpg'],
   [/^Noah/, 'photos/areas/noahs-ark.jpg'],
   [/^ResKids$/, 'photos/areas/reskids.jpg'],
+  [/^The Zone/, 'photos/areas/reskids.jpg'],
   [/^Oneighty/, 'photos/areas/oneighty.jpg'],
   [/^Guest Services – Atrium/, 'photos/areas/gs-atrium.jpg'],
   [/^Guest Services – Main Entrance/, 'photos/doors/door-k.jpg'],
