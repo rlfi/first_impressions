@@ -42,6 +42,11 @@ s = s.replace(old, """  {id:34, num:'B', name:'Word Shop Bookstore', floor:'uppe
 """ + old, 1)
 s = s.replace("map-main-level.png?v=2", "map-main-level.png?v=3")
 
+# Wi-Fi: WINSOULS is the password
+old = 'a:"<b>Wi-Fi:</b> WINSOULS"'
+assert old in s
+s = s.replace(old, 'a:"<b>Wi-Fi password:</b> WINSOULS"', 1)
+
 # Find a Ministry: editorial intro + search shortcut
 old = '''      <div class="pill-toggle" id="ministry-toggle"></div>
       <div id="ministry-list"></div>'''
