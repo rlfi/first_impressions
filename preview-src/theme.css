@@ -284,3 +284,39 @@ svg.i{stroke-width:1.8}
 .detail-hero.has-brand h2{display:none}
 .detail-hero.has-brand .md-brand{margin-bottom:12px}
 #screen-ministry .day-note{background:#F7F1E6;color:var(--ink);border:1px solid rgba(14,27,44,.08)}
+
+/* =========== 2.2 — utility screens in the redesign theme =========== */
+:root{--gold-d:#9A7534}
+#screen-contacts>.top-bar,#screen-captains>.top-bar,#screen-search>.top-bar,#screen-chat>.top-bar,#screen-more>.top-bar{display:none!important}
+.ux-head{background:var(--ink);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 22px 22px;border-radius:0 0 26px 26px;position:relative;flex:0 0 auto;
+  background-image:radial-gradient(120% 90% at 100% 0%,rgba(201,169,110,.16),transparent 60%)}
+.ux-head .lx-logo{width:30px;height:30px}
+.ux-head .lx-word{font-size:12px}
+.ux-eye{margin-top:18px;font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--gold-l)}
+.ux-h{font-family:LxSerif;font-size:36px;line-height:1.02;margin-top:6px}
+.ux-sub{font-size:14px;color:rgba(255,255,255,.75);margin-top:6px;line-height:1.35}
+#screen-captains .scroll>p:first-child{display:none}
+
+/* gold line icons instead of pastel bubbles */
+#screen-contacts .badge-icon,#screen-contacts .ic-head>div:first-child,
+#screen-captains .row-badge,#screen-more .row-badge,#screen-search .row-badge{background:transparent!important;color:var(--gold-d)!important;width:30px!important;height:30px!important;flex:0 0 30px}
+#screen-captains .row-badge svg,#screen-more .row-badge svg,#screen-search .row-badge svg{stroke-width:1.7}
+
+/* Map › Outside door list */
+.door-badge{background:var(--ink)!important;color:var(--gold-l)!important;font-family:LxSerif;font-weight:400!important;font-size:21px!important;border-radius:12px}
+#outside-panel .list-row.active{background:#F7F1E6!important}
+
+/* contacts */
+#contacts-body{padding-top:14px}
+#contacts-body .alert-card{padding:18px 18px 16px!important}
+#contacts-body .alert-card .a-num{font-family:LxSans;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#contacts-body .alert-card p{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14.5px!important;margin-top:10px!important;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.ux-call{display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 11px;border-radius:999px;background:var(--gold);color:var(--ink)!important;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;margin:3px 0}
+.ux-call svg.i{width:15px;height:15px;stroke-width:2.2}
+.alert-card .ux-call{background:var(--gold-l)}
+#contacts-body .info-card{padding:16px 18px!important;margin-bottom:12px!important}
+#contacts-body .info-card .ic-head{margin-bottom:8px!important;gap:10px}
+#contacts-body .info-card .badge{background:transparent!important;color:var(--gold-d)!important;width:26px!important;height:26px!important}
+#contacts-body .info-card h4{font-size:17px!important}
+#contacts-body .info-card p{font-size:14px!important;line-height:1.5!important;color:#4b5563}
+.ux-note{flex-basis:100%;font-size:13px;color:rgba(255,255,255,.65);line-height:1.4}

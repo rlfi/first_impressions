@@ -65,6 +65,23 @@ for rid, nm in [(3,'Guest Services – Main Entrance (Door K)'),(17,'Guest Servi
 s = s.replace('<link rel="manifest" href="manifest.json">', '<link rel="manifest" href="manifest-preview.json?v=1">', 1)
 s = s.replace('<meta name="apple-mobile-web-app-title" content="ResLife Hub">', '<meta name="apple-mobile-web-app-title" content="Hub Preview">', 1)
 
+# ---------- 2.2: compact navy headers on utility screens ----------
+def uxhead(eye, title, sub='', back=True, extra=''):
+    b = f'<button class="ph-btn" onclick="back()" aria-label="Back">{BACK}</button>' if back else ''
+    return (f'<div class="ux-head"><div class="ph-top">{b}'
+            f'<div class="lx-brand"><img class="lx-logo" src="logo-white.png" alt=""><div class="lx-word">RESLIFE</div></div>{extra}</div>'
+            f'<div class="ux-eye">{eye}</div><div class="ux-h">{title}</div>' + (f'<div class="ux-sub">{sub}</div>' if sub else '') + '</div>\n')
+for sid, args in [
+    ('contacts', ('STAY CONNECTED','Important Contacts','Tap a number to call.')),
+    ('captains', ('SERVING','Contact Your Captain','Pick your team, then tap your captain to text them.')),
+    ('search',   ('FIND ANYTHING','Search','Ministries, rooms, and common questions.', False)),
+    ('chat',     ('ASK RESLIFE','ResLife Assistant','Times, ages, locations, and how to help a guest.', False)),
+    ('more',     ('MORE','More','Guides, nursery rooms, and team resources.', False)),
+]:
+    marker = f'<div class="screen" id="screen-{sid}">'
+    assert marker in s, sid
+    s = s.replace(marker, marker + '\n' + uxhead(*args), 1)
+
 # JS at end of main script
 i = s.rfind("</script>")
 s = s[:i] + js + "\n" + s[i:]

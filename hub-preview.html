@@ -1030,6 +1030,42 @@ svg.i{stroke-width:1.8}
 .detail-hero.has-brand .md-brand{margin-bottom:12px}
 #screen-ministry .day-note{background:#F7F1E6;color:var(--ink);border:1px solid rgba(14,27,44,.08)}
 
+/* =========== 2.2 — utility screens in the redesign theme =========== */
+:root{--gold-d:#9A7534}
+#screen-contacts>.top-bar,#screen-captains>.top-bar,#screen-search>.top-bar,#screen-chat>.top-bar,#screen-more>.top-bar{display:none!important}
+.ux-head{background:var(--ink);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 22px 22px;border-radius:0 0 26px 26px;position:relative;flex:0 0 auto;
+  background-image:radial-gradient(120% 90% at 100% 0%,rgba(201,169,110,.16),transparent 60%)}
+.ux-head .lx-logo{width:30px;height:30px}
+.ux-head .lx-word{font-size:12px}
+.ux-eye{margin-top:18px;font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--gold-l)}
+.ux-h{font-family:LxSerif;font-size:36px;line-height:1.02;margin-top:6px}
+.ux-sub{font-size:14px;color:rgba(255,255,255,.75);margin-top:6px;line-height:1.35}
+#screen-captains .scroll>p:first-child{display:none}
+
+/* gold line icons instead of pastel bubbles */
+#screen-contacts .badge-icon,#screen-contacts .ic-head>div:first-child,
+#screen-captains .row-badge,#screen-more .row-badge,#screen-search .row-badge{background:transparent!important;color:var(--gold-d)!important;width:30px!important;height:30px!important;flex:0 0 30px}
+#screen-captains .row-badge svg,#screen-more .row-badge svg,#screen-search .row-badge svg{stroke-width:1.7}
+
+/* Map › Outside door list */
+.door-badge{background:var(--ink)!important;color:var(--gold-l)!important;font-family:LxSerif;font-weight:400!important;font-size:21px!important;border-radius:12px}
+#outside-panel .list-row.active{background:#F7F1E6!important}
+
+/* contacts */
+#contacts-body{padding-top:14px}
+#contacts-body .alert-card{padding:18px 18px 16px!important}
+#contacts-body .alert-card .a-num{font-family:LxSans;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#contacts-body .alert-card p{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14.5px!important;margin-top:10px!important;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.ux-call{display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 11px;border-radius:999px;background:var(--gold);color:var(--ink)!important;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;margin:3px 0}
+.ux-call svg.i{width:15px;height:15px;stroke-width:2.2}
+.alert-card .ux-call{background:var(--gold-l)}
+#contacts-body .info-card{padding:16px 18px!important;margin-bottom:12px!important}
+#contacts-body .info-card .ic-head{margin-bottom:8px!important;gap:10px}
+#contacts-body .info-card .badge{background:transparent!important;color:var(--gold-d)!important;width:26px!important;height:26px!important}
+#contacts-body .info-card h4{font-size:17px!important}
+#contacts-body .info-card p{font-size:14px!important;line-height:1.5!important;color:#4b5563}
+.ux-note{flex-basis:100%;font-size:13px;color:rgba(255,255,255,.65);line-height:1.4}
+
 </style>
 </head>
 <body>
@@ -1179,6 +1215,8 @@ svg.i{stroke-width:1.8}
 
   <!-- CONTACTS -->
   <div class="screen" id="screen-contacts">
+<div class="ux-head"><div class="ph-top"><button class="ph-btn" onclick="back()" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="lx-brand"><img class="lx-logo" src="logo-white.png" alt=""><div class="lx-word">RESLIFE</div></div></div><div class="ux-eye">STAY CONNECTED</div><div class="ux-h">Important Contacts</div><div class="ux-sub">Tap a number to call.</div></div>
+
     <div class="top-bar">
       <button class="icon-btn" onclick="back()"><span id="icon-contacts-back"></span></button>
       <h1>Important Contacts</h1>
@@ -1189,6 +1227,8 @@ svg.i{stroke-width:1.8}
 
   <!-- CAPTAINS -->
   <div class="screen" id="screen-captains">
+<div class="ux-head"><div class="ph-top"><button class="ph-btn" onclick="back()" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="lx-brand"><img class="lx-logo" src="logo-white.png" alt=""><div class="lx-word">RESLIFE</div></div></div><div class="ux-eye">SERVING</div><div class="ux-h">Contact Your Captain</div><div class="ux-sub">Pick your team, then tap your captain to text them.</div></div>
+
     <div class="top-bar">
       <button class="icon-btn" onclick="back()"><span id="icon-captains-back"></span></button>
       <h1>Contact Your Captain</h1>
@@ -1202,6 +1242,8 @@ svg.i{stroke-width:1.8}
 
   <!-- SEARCH -->
   <div class="screen" id="screen-search">
+<div class="ux-head"><div class="ph-top"><div class="lx-brand"><img class="lx-logo" src="logo-white.png" alt=""><div class="lx-word">RESLIFE</div></div></div><div class="ux-eye">FIND ANYTHING</div><div class="ux-h">Search</div><div class="ux-sub">Ministries, rooms, and common questions.</div></div>
+
     <div class="top-bar left-align">
       <h1 style="text-align:left;padding-right:0;">Search</h1>
     </div>
@@ -1227,6 +1269,8 @@ svg.i{stroke-width:1.8}
 
   <!-- CHAT -->
   <div class="screen" id="screen-chat">
+<div class="ux-head"><div class="ph-top"><div class="lx-brand"><img class="lx-logo" src="logo-white.png" alt=""><div class="lx-word">RESLIFE</div></div></div><div class="ux-eye">ASK RESLIFE</div><div class="ux-h">ResLife Assistant</div><div class="ux-sub">Times, ages, locations, and how to help a guest.</div></div>
+
     <div class="top-bar left-align">
       <div class="bot-avatar">R</div>
       <h1 style="text-align:left;">ResLife Assistant</h1>
@@ -1242,6 +1286,8 @@ svg.i{stroke-width:1.8}
 
   <!-- MORE -->
   <div class="screen" id="screen-more">
+<div class="ux-head"><div class="ph-top"><div class="lx-brand"><img class="lx-logo" src="logo-white.png" alt=""><div class="lx-word">RESLIFE</div></div></div><div class="ux-eye">MORE</div><div class="ux-h">More</div><div class="ux-sub">Guides, nursery rooms, and team resources.</div></div>
+
     <div class="top-bar left-align">
       <h1 style="text-align:left;">More</h1>
     </div>
@@ -2502,6 +2548,32 @@ function pxExpandMap(){
   mw.querySelectorAll('.map-img').forEach(img=>img.addEventListener('click', ()=>{ if(!document.getElementById('zoomer')?.classList.contains('open')) pxExpandMap(); }));
   const prev = selectRoom;
   selectRoom = function(id){ prev(id); pxZoomFoot(); };
+})();
+
+/* ---------- CONTACTS: every phone number becomes a tap-to-call button ---------- */
+(function(){
+  const body = document.getElementById('contacts-body'); if(!body) return;
+  const PHONE = /(\(?\d{3}\)?[\s.\-]?\d{3}[.\-]\d{4})(\s*OPT\.?\s*(\d))?/g;
+  const CALL = '<svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+  const walk = el => {
+    [...el.childNodes].forEach(n=>{
+      if (n.nodeType===3 && PHONE.test(n.nodeValue)){
+        PHONE.lastIndex = 0;
+        const html = n.nodeValue.replace(PHONE, (all, num, optPart, opt)=>{
+          const digits = num.replace(/\D/g,'');
+          return `<a class="ux-call" href="tel:+1${digits}${opt?','+opt:''}">${CALL}<span>${num}${opt?' · opt '+opt:''}</span></a>`;
+        });
+        const span = document.createElement('span'); span.innerHTML = html; n.replaceWith(...span.childNodes);
+      } else if (n.nodeType===1 && n.tagName!=='A') walk(n);
+    });
+  };
+  walk(body);
+  const a = body.querySelector('.alert-card .a-head'); if (a) a.lastChild.textContent = ' IF YOU NEED HELP NOW';
+  body.querySelectorAll('.alert-card p').forEach(p=>{
+    const t = p.lastChild; if (t && t.nodeType===3 && /^\s*—\s*/.test(t.nodeValue)){
+      const s = document.createElement('small'); s.className='ux-note'; s.textContent = t.nodeValue.replace(/^\s*—\s*/,''); s.textContent = s.textContent.charAt(0).toUpperCase()+s.textContent.slice(1); t.replaceWith(s);
+    }
+  });
 })();
 
 </script>

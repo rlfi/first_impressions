@@ -230,3 +230,29 @@ function pxExpandMap(){
   const prev = selectRoom;
   selectRoom = function(id){ prev(id); pxZoomFoot(); };
 })();
+
+/* ---------- CONTACTS: every phone number becomes a tap-to-call button ---------- */
+(function(){
+  const body = document.getElementById('contacts-body'); if(!body) return;
+  const PHONE = /(\(?\d{3}\)?[\s.\-]?\d{3}[.\-]\d{4})(\s*OPT\.?\s*(\d))?/g;
+  const CALL = '<svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+  const walk = el => {
+    [...el.childNodes].forEach(n=>{
+      if (n.nodeType===3 && PHONE.test(n.nodeValue)){
+        PHONE.lastIndex = 0;
+        const html = n.nodeValue.replace(PHONE, (all, num, optPart, opt)=>{
+          const digits = num.replace(/\D/g,'');
+          return `<a class="ux-call" href="tel:+1${digits}${opt?','+opt:''}">${CALL}<span>${num}${opt?' · opt '+opt:''}</span></a>`;
+        });
+        const span = document.createElement('span'); span.innerHTML = html; n.replaceWith(...span.childNodes);
+      } else if (n.nodeType===1 && n.tagName!=='A') walk(n);
+    });
+  };
+  walk(body);
+  const a = body.querySelector('.alert-card .a-head'); if (a) a.lastChild.textContent = ' IF YOU NEED HELP NOW';
+  body.querySelectorAll('.alert-card p').forEach(p=>{
+    const t = p.lastChild; if (t && t.nodeType===3 && /^\s*—\s*/.test(t.nodeValue)){
+      const s = document.createElement('small'); s.className='ux-note'; s.textContent = t.nodeValue.replace(/^\s*—\s*/,''); s.textContent = s.textContent.charAt(0).toUpperCase()+s.textContent.slice(1); t.replaceWith(s);
+    }
+  });
+})();
