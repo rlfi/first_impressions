@@ -32,6 +32,16 @@ assert old in s
 s = s.replace(old, old + """
   {kw:["elevator", "elevators", "lift", "wheelchair", "accessible", "accessibility", "stairs"], a:"<b>Elevators</b> — Two elevators connect the Main Level and Level 1: one in the Atrium (Door N), down to the Ground Floor Concourse; and one next to the Chapel (Door K), down to Level 1 by the Worship Center balcony. Search \\"elevator\\" or open the Campus Map and tap one for directions."},""", 1)
 
+# Main Level layout update (redesign): Guest Services moved by Door K; Word Shop Bookstore where Guest Services was
+old = "icon:'info', x:71.2, y:70.6}"
+assert s.count(old)==1
+s = s.replace(old, "icon:'info', x:69.8, y:76.5}", 1)
+old = "  {id:4, num:4, name:'Community Room'"
+assert old in s
+s = s.replace(old, """  {id:34, num:'B', name:'Word Shop Bookstore', floor:'upper', desc:'Bookstore on the Main Level Concourse, just behind Guest Services as you come in the Main Entrance.', entrance:'Main Entrance (Door K)', color:'#2C3E63', icon:'bag', x:71.2, y:70.6},
+""" + old, 1)
+s = s.replace("map-main-level.png?v=2", "map-main-level.png?v=3")
+
 # Find a Ministry: editorial intro + search shortcut
 old = '''      <div class="pill-toggle" id="ministry-toggle"></div>
       <div id="ministry-list"></div>'''
