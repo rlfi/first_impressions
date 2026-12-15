@@ -707,6 +707,16 @@
     0%,100%{transform:translateY(0);}
     50%{transform:translateY(-6px);}
   }
+  .aerial-wrap{position:relative;border-radius:14px;overflow:hidden}
+  .aerial-door{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;background:rgba(239,68,68,.25);box-shadow:0 0 0 3px #ef4444;opacity:0;pointer-events:none;transition:opacity .2s}
+  .aerial-door.on{opacity:1;animation:doorPulse 1.4s ease-out infinite}
+  @keyframes doorPulse{0%{box-shadow:0 0 0 3px #ef4444,0 0 0 0 rgba(239,68,68,.55)}100%{box-shadow:0 0 0 3px #ef4444,0 0 0 18px rgba(239,68,68,0)}}
+  .aerial-exp{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;border:none;background:rgba(14,27,44,.8);color:#fff;font:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:7px 12px 7px 10px;cursor:pointer}
+  .aerial-exp svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  #outside-panel .list-row{cursor:pointer}
+  #outside-panel .list-row.active{background:var(--teal-pale)}
+  .rd-outside{display:inline-flex;align-items:center;gap:6px;margin:-2px 0 10px;border:none;background:none;padding:0;color:var(--teal-dark);font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .doors-link{margin:16px}
   .doors-sec-title{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 20px 8px}
   .doors-map{position:relative;margin:0 16px 6px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#fff;cursor:zoom-in}
   .doors-exp{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;background:rgba(14,27,44,.78);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:7px 12px 7px 10px}
@@ -802,15 +812,18 @@
       <div class="underline-tabs">
         <button class="floor-btn active" data-floor="upper" onclick="setFloor('upper')">Main Level</button>
         <button class="floor-btn" data-floor="main" onclick="setFloor('main')">Level 1</button>
+        <button class="floor-btn" data-floor="outside" onclick="setFloor('outside')">Outside</button>
       </div>
       <div id="door-picker"></div>
       <div class="map-wrap">
         <div id="floor-upper-wrap"></div>
         <div id="floor-main-wrap" style="display:none"></div>
+        <div id="floor-outside-wrap" style="display:none"></div>
       </div>
       <div class="legend-list" id="activity-legend"></div>
       <div class="legend-list" id="category-legend" style="padding-top:0;"></div>
       <div id="room-detail-slot"></div>
+      <div id="outside-panel" style="display:none"></div>
     </div>
     <div class="bottom-nav" id="nav-map"></div>
   </div>
@@ -1031,7 +1044,7 @@ function render(){
   if(top!=='splash' && top!=='cover'){
     let hashScreen = top;
     if(top==='map' && typeof currentFloor!=='undefined'){
-      hashScreen = currentFloor==='upper' ? 'map-mainlevel' : 'map-level1';
+      hashScreen = currentFloor==='upper' ? 'map-mainlevel' : currentFloor==='outside' ? 'map-outside' : 'map-level1';
     }
     try{ history.replaceState(history.state, '', '#'+hashScreen); }catch(e){}
   }
@@ -1162,6 +1175,7 @@ function buildDoorPicker(f){
   document.getElementById('door-picker').innerHTML = '';
 }
 const guestDoors = ['C','E','G','H','J','K','N']; /* the only doors guests actually use */
+var AERIAL_DOORS = {N:[53.5,35.0], C:[41.8,48.7], J:[44.9,51.4], K:[78.3,42.2], E:[27.6,63.3], H:[41.7,69.7]};
 function doorChipsHTML(f){
   return `<div class="door-chip-row rd-doors">${doorGroups[f].filter(d=>guestDoors.includes(d.letter)).map(d=>`<button class="door-chip${selectedDoor===d.letter?' active':''}" data-letter="${d.letter}" onclick="selectDoor('${d.letter}')">Door ${d.letter}</button>`).join('')}</div>`;
 }
@@ -1229,6 +1243,7 @@ document.getElementById('floor-main-wrap').innerHTML =
   `<div class="map-img-wrap"><img class="map-img" src="map-level1.png" alt="Level 1 campus map">${buildMapPins('main')}${buildDoorPins('main')}<svg class="path-svg" id="path-main" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,0"/></svg></div>`;
 buildFloorLegend('upper');
 buildDoorPicker('upper');
+buildOutside();
 
 let currentFloor='upper';
 let selectedRoom=1;
@@ -1240,6 +1255,15 @@ function setFloor(f){
   document.querySelectorAll('.floor-btn').forEach(b=>b.classList.toggle('active', b.dataset.floor===f));
   document.getElementById('floor-upper-wrap').style.display = f==='upper' ? '' : 'none';
   document.getElementById('floor-main-wrap').style.display = f==='main' ? '' : 'none';
+  const out = f==='outside';
+  document.getElementById('floor-outside-wrap').style.display = out ? '' : 'none';
+  document.getElementById('outside-panel').style.display = out ? '' : 'none';
+  ['activity-legend','category-legend','room-detail-slot'].forEach(id=>{ const el=document.getElementById(id); if(el) el.style.display = out ? 'none' : ''; });
+  if (out){
+    highlightAerialDoor(null);
+    try{ history.replaceState(history.state, '', '#map-outside'); }catch(e){}
+    return;
+  }
   buildFloorLegend(f);
   buildDoorPicker(f);
   const firstRoom = rooms.find(r=>r.floor===f);
@@ -1262,6 +1286,7 @@ function selectRoom(id){
       <div class="rd-head"><div class="rd-num">${ic(r.icon||'pin')}</div><h3>${r.name}</h3></div>
       ${r.desc?`<p class="rd-desc">${r.desc}</p>`:''}
       <div class="rd-entrance">${ic('pin')} Suggested entrance: ${r.entrance}</div>
+      ${(()=>{ const m=(r.entrance||'').match(/Door ([A-Z])/); return m && AERIAL_DOORS[m[1]] ? `<button class="rd-outside" onclick="showDoorOutside('${m[1]}')">See Door ${m[1]} from outside ›</button>` : ''; })()}
       <div class="rd-doors-label">Came in another door? Tap it to see your path.</div>
       ${doorChipsHTML(currentFloor)}
       <button class="btn-primary" id="dir-btn" onclick="showDirections(${r.id})">Get Directions <span class="btn-chev" id="dir-chev">${ic('chevron-down')}</span></button>
@@ -1447,25 +1472,43 @@ const guideSections = [
     items:['Bring first-time guests to the closest welcome desk','Introduce them to a Next Steps coach to begin the guest process']}
 ];
 /* ---------- DOOR LOCATION MAP (bottom of the Guide) ---------- */
-function doorMapSectionHTML(){
+function doorRowsHTML(clickable){
   const lvl = {upper:'Main Level', main:'Level 1'};
-  const rows = guestDoors.map(L=>{
+  return guestDoors.map(L=>{
     const f = doorGroups.upper.some(d=>d.letter===L) ? 'upper' : 'main';
     const re = new RegExp('Door '+L+'\\b');
     const near = rooms.filter(r=>re.test(r.entrance) && !/^Guest Services/.test(r.name)).map(r=>r.name.replace(/ \(.*\)$/,''));
     const gs = rooms.some(r=>/^Guest Services/.test(r.name) && re.test(r.entrance));
-    return `<div class="list-row" style="cursor:default">
+    return `<div class="list-row" data-door="${L}" ${clickable && AERIAL_DOORS[L] ? `onclick="highlightAerialDoor('${L}',true)"` : 'style="cursor:default"'}>
       <div class="door-badge">${L}</div>
       <div class="row-text"><h4>Door ${L}${L==='K'?' · Main Entrance':L==='N'?' · Atrium Entrance':''}</h4>
-      <p>${lvl[f]}${near.length?' · '+near.join(', '):''}${gs?' · Guest Services desk':''}${L==='G'?' · not shown on the aerial map':''}</p></div>
+      <p>${lvl[f]}${near.length?' · '+near.join(', '):''}${gs?' · Guest Services desk':''}${AERIAL_DOORS[L]?'':' · not shown on the aerial map'}</p></div>
     </div>`;
   }).join('');
-  return `<div id="door-map-section">
-    <div class="doors-sec-title">Door Location Map</div>
-    <div class="doors-map" onclick="openDoorMap()"><img src="doors-map.jpg" alt="Aerial campus map with door labels">
-      <span class="doors-exp"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Expand</span></div>
-    <div class="doors-hint">Tap the map to expand it. Pinch or double-tap to zoom.</div>
-    <div class="list-card">${rows}</div></div>`;
+}
+function doorMapSectionHTML(){
+  return `<div class="list-card doors-link" id="door-map-section"><div class="list-row" onclick="showDoorMap()">
+    <div class="row-badge" style="background:var(--teal-pale);color:var(--teal-dark);">${ic('map')}</div>
+    <div class="row-text"><h4>Door Location Map</h4><p>Every guest door, on the Map's Outside view</p></div>
+    <div class="chev">${ic('chevron')}</div></div></div>`;
+}
+function buildOutside(){
+  const pins = Object.entries(AERIAL_DOORS).map(([L,[x,y]])=>`<div class="aerial-door" data-door="${L}" style="left:${x}%;top:${y}%"></div>`).join('');
+  document.getElementById('floor-outside-wrap').innerHTML =
+    `<div class="map-img-wrap aerial-wrap"><img class="map-img" src="doors-map.jpg" alt="Aerial campus map with door labels" onclick="openDoorMap()">${pins}
+     <button class="aerial-exp" onclick="openDoorMap()"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Expand</button></div>`;
+  document.getElementById('outside-panel').innerHTML =
+    `<div class="doors-hint">Tap a door to point it out on the map. Tap the map to expand and zoom.</div><div class="list-card">${doorRowsHTML(true)}</div>`;
+}
+function highlightAerialDoor(L, scroll){
+  document.querySelectorAll('.aerial-door').forEach(el=>el.classList.toggle('on', el.dataset.door===L));
+  document.querySelectorAll('#outside-panel .list-row').forEach(el=>el.classList.toggle('active', el.dataset.door===L));
+  if (scroll){ const w=document.getElementById('floor-outside-wrap'); if(w) w.scrollIntoView({behavior:'smooth', block:'center'}); }
+}
+function showDoorOutside(L){
+  if (stack[stack.length-1]!=='map') go('map');
+  setFloor('outside');
+  setTimeout(()=>highlightAerialDoor(L, true), 80);
 }
 let zmScale = 1, zmOnClose = null;
 function zmSet(sc_, cx, cy){
@@ -1520,9 +1563,14 @@ function closeZoom(){
   const cb = zmOnClose; zmOnClose = null; if (cb) cb();
   document.getElementById('zm-content').innerHTML='';
 }
-function openDoorMap(){ openZoom('Door Location Map', '<img src="doors-map.jpg" alt="Aerial campus map with door labels">'); }
+function openDoorMap(){
+  const on = document.querySelector('.aerial-door.on'), L = on ? on.dataset.door : null;
+  const pin = L ? `<div class="aerial-door on" style="left:${AERIAL_DOORS[L][0]}%;top:${AERIAL_DOORS[L][1]}%"></div>` : '';
+  openZoom('Door Location Map', `<div style="position:relative"><img src="doors-map.jpg" alt="Aerial campus map with door labels">${pin}</div>`);
+  if (L) setTimeout(()=>{ const r=document.querySelector('.zm-scroll').getBoundingClientRect(); zmSet(2.2, AERIAL_DOORS[L][0]/100*r.width, AERIAL_DOORS[L][1]/100*r.width); }, 30);
+}
 function closeDoorMap(){ closeZoom(); }
-function showDoorMap(){ go('guide'); setTimeout(()=>{ const el=document.getElementById('door-map-section'); if(el) el.scrollIntoView({behavior:'smooth'}); },150); }
+function showDoorMap(){ if (stack[stack.length-1]!=='map') go('map'); setFloor('outside'); }
 document.getElementById('guide-body').innerHTML = guideSections.map((s,si)=>`
   <div class="info-card">
     <div class="ic-head">${badgeIcon(s.icon,s.color,s.bg,34)}<h4>${s.title}</h4></div>
@@ -1912,6 +1960,7 @@ render();
 (function(){
   if(initialHash==='map-mainlevel'){ setFloor('upper'); }
   else if(initialHash==='map-level1'){ setFloor('main'); }
+  else if(initialHash==='map-outside'){ setFloor('outside'); }
 })();
 </script>
 </body>

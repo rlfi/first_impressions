@@ -205,6 +205,7 @@ function pxZoomFoot(){
   z.classList.toggle('has-foot', !!r);
 }
 function pxExpandMap(){
+  if (currentFloor==='outside') { openDoorMap(); return; }
   const holder = document.getElementById(currentFloor==='upper' ? 'floor-upper-wrap' : 'floor-main-wrap');
   const el = holder.querySelector('.map-img-wrap'); if(!el) return;
   openZoom(currentFloor==='upper' ? 'Main Level' : 'Level 1', el, ()=>{ holder.appendChild(el); document.getElementById('zoomer').dataset.map=''; });

@@ -270,3 +270,9 @@ svg.i{stroke-width:1.8}
 .zm-dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
 .zm-name{flex:1;font-weight:650;font-size:14px;line-height:1.25}
 .zm-chip button{border:none;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+
+/* outside view */
+#screen-map .aerial-exp{display:none}
+#screen-map #floor-outside-wrap .aerial-wrap{border-radius:16px}
+#screen-ministry .rd-outside,#screen-map .rd-outside{color:var(--teal-dark)}
+#guide-body .doors-link{margin:18px 16px 8px}
