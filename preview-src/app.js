@@ -199,7 +199,13 @@ runSearch = function(){
   const qn = ' '+toks.join(' ')+' ';
   const answers = chatRules.filter(r=>r.kw.some(k=>{ const kt = pxTokens(k).join(' '); const kw = new RegExp('(^|[^a-z0-9])'+k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)'); return (kt && qn.includes(' '+kt+' ')) || kw.test(q); })).slice(0,2);
   const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  let html = answers.map(r=>`<div class="sr-answer"><div class="sr-k">Quick answer</div><div class="sr-a">${r.a}</div>${/restroom/.test(r.kw.join(' '))?`<button class="sr-btn" onclick="go('map')">Open Campus Map</button>`:''}</div>`).join('');
+  const dm = q.match(/\b(?:door|entrance|entry)\s*([a-z])\b/);
+  const dL = dm && guestDoors.includes(dm[1].toUpperCase()) ? dm[1].toUpperCase() : null;
+  let html = dL ? `<div class="list-card px-door-hit"><div class="list-row" onclick="showDoorOutside('${dL}')">
+      ${DOOR_PHOTOS[dL] ? `<div class="px-door-ph" style="background-image:url('${DOOR_PHOTOS[dL]}')"></div>` : `<div class="door-badge">${dL}</div>`}
+      <div class="row-text"><h4>Door ${dL}</h4><p>See it on the outside map</p></div>
+      <div class="chev">${ic('chevron')}</div></div></div>` : '';
+  html += answers.map(r=>`<div class="sr-answer"><div class="sr-k">Quick answer</div><div class="sr-a">${r.a}</div>${/restroom/.test(r.kw.join(' '))?`<button class="sr-btn" onclick="go('map')">Open Campus Map</button>`:''}</div>`).join('');
   if (scored.length) html += `<div class="list-card">${scored.map(m=>`
     <div class="list-row" onclick="searchIndex_click(${searchIndex.indexOf(m)})">
       <div class="row-badge" style="background:${m.bg};color:${m.color};">${ic(m.icon)}</div>
