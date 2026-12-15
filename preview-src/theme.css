@@ -283,3 +283,4 @@ svg.i{stroke-width:1.8}
 .md-brand{display:block;width:calc(100% + 40px);max-width:none;margin:0 -20px 16px;height:auto;object-fit:cover;max-height:390px}
 .detail-hero.has-brand h2{display:none}
 .detail-hero.has-brand .md-brand{margin-bottom:12px}
+#screen-ministry .day-note{background:#F7F1E6;color:var(--ink);border:1px solid rgba(14,27,44,.08)}

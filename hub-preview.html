@@ -741,6 +741,8 @@
   .doors-map img{display:block;width:100%;height:auto}
   .doors-hint{font-size:12px;color:var(--muted);text-align:center;margin:4px 16px 14px}
   .door-badge{width:40px;height:40px;border-radius:12px;background:var(--teal);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;flex:0 0 40px}
+  .day-note{display:flex;align-items:flex-start;gap:10px;margin:0 16px 12px;padding:12px 14px;border-radius:14px;background:var(--teal-pale);color:var(--teal-dark);font-size:13.5px;line-height:1.4}
+  .day-note svg{width:18px;height:18px;flex:0 0 18px;margin-top:1px}
 
 /* ================= GUEST EXPERIENCE 2.0 PREVIEW THEME ================= */
 @font-face{font-family:LxSerif;src:url(fonts/serif.woff2) format('woff2');font-display:swap}
@@ -1026,6 +1028,7 @@ svg.i{stroke-width:1.8}
 .md-brand{display:block;width:calc(100% + 40px);max-width:none;margin:0 -20px 16px;height:auto;object-fit:cover;max-height:390px}
 .detail-hero.has-brand h2{display:none}
 .detail-hero.has-brand .md-brand{margin-bottom:12px}
+#screen-ministry .day-note{background:#F7F1E6;color:var(--ink);border:1px solid rgba(14,27,44,.08)}
 
 </style>
 </head>
@@ -1635,7 +1638,7 @@ const ministries = {
     {icon:'baby',color:'var(--blue)',bg:'var(--blue-bg)',title:'6 Weeks – Pre-K',loc:'Nursery & Preschool',pastor:'Pastor Carson Doll',entrance:'Door N', desc:'Infants through Pre-K are cared for in the Nursery & Preschool area.', how:'Enter through Door N; nursery check-in is just past the lobby.', mapFile:'map-mainlevel.html', mapRoom:5, mapDoors:['N']}
   ],
   sunpm:[
-    {icon:'people',color:'var(--green)',bg:'var(--green-bg)',title:'Main Service',loc:'Ground Floor',pastor:'Pastor Daniel VanderKlok',entrance:'Door C or J', desc:'Our evening service, gathering on the Ground Floor.', how:'Enter through Door C or Door J and follow the hallway to the Ground Floor.', mapFile:'map-level1.html', mapRoom:10, mapDoors:['C','J']},
+    {icon:'people',color:'var(--green)',bg:'var(--green-bg)',title:'Main Service',loc:'Ground Floor',pastor:'Pastor Daniel VanderKlok',entrance:'Door C or J', desc:'Our evening service, held on the last Sunday of each month and gathering on the Ground Floor.', how:'Enter through Door C or Door J and follow the hallway to the Ground Floor.', mapFile:'map-level1.html', mapRoom:10, mapDoors:['C','J']},
     {icon:'coffee',color:'var(--orange)',bg:'var(--orange-bg)',title:'Free Coffee',loc:'Ground Floor Lobby',pastor:'', entrance:'Door C', desc:'Free coffee available in the Ground Floor Lobby.', how:'Enter through Door C; coffee is set up in the lobby.', mapFile:'map-level1.html', mapDoors:['C']},
     {icon:'leaf',color:'var(--green)',bg:'var(--green-bg)',title:'Growth Track',loc:'Chapel',pastor:'', entrance:'Door K', desc:'Take your next step in membership, discipleship, and serving.', how:'Enter through Door K and follow signage to the Chapel.', mapFile:'map-mainlevel.html', mapRoom:2, mapDoors:['K']},
     {icon:'external',color:'var(--teal-dark)',bg:'var(--teal-pale)',title:'Other Classes',loc:'Classes & Events on Church Center',pastor:'', entrance:'', desc:'Classes and events vary by season. See the full list and register on Church Center.', how:'', url:'https://reslife.churchcenter.com/registrations/events'},
@@ -1657,6 +1660,8 @@ const ministries = {
   ]
 };
 let currentDay='sunam';
+const DAY_NOTES = {sunpm:'The Sunday evening service meets on the <b>last Sunday of each month</b>.'};
+function dayNoteHTML(day){ return DAY_NOTES[day] ? `<div class="day-note">${ic('clock')}<span>${DAY_NOTES[day]}</span></div>` : ''; }
 function buildMinistryToggle(){
   const labels=[{k:'sunam',l:'SUNDAY AM'},{k:'sunpm',l:'SUNDAY PM'},{k:'wed',l:'WEDNESDAY'}];
   document.getElementById('ministry-toggle').innerHTML = labels.map(o=>
@@ -1665,7 +1670,7 @@ function buildMinistryToggle(){
 function setDay(d){ currentDay=d; buildMinistryToggle(); renderMinistryList(); }
 function renderMinistryList(){
   const items = ministries[currentDay];
-  document.getElementById('ministry-list').innerHTML = `<div class="list-card">${
+  document.getElementById('ministry-list').innerHTML = dayNoteHTML(currentDay) + `<div class="list-card">${
     items.map((m,i)=>`
     <div class="list-row" onclick="openMinistry('${currentDay}',${i})">
       <div class="row-badge" style="background:${m.bg};color:${m.color};">${ic(m.icon)}</div>
@@ -2097,7 +2102,7 @@ document.getElementById('recent-list').innerHTML = recent.map(r=>`<div class="re
 
 const searchIndex = [];
 rooms.forEach(r=>searchIndex.push({type:'Room',title:r.name,sub:'Suggested entrance: '+r.entrance,action:()=>{go('map'); setTimeout(()=>{ setFloor(r.floor); selectRoom(r.id); },50);}, icon:r.icon||'pin', color:'var(--teal)', bg:'var(--teal-pale)'}));
-const dayLabel={sunam:'Sunday AM',sunpm:'Sunday PM',wed:'Wednesday'};
+const dayLabel={sunam:'Sunday AM',sunpm:'Sunday PM (last Sunday)',wed:'Wednesday'};
 Object.entries(ministries).forEach(([day,list])=>list.forEach((m,i)=>searchIndex.push({type:'Ministry',title:m.title,sub:dayLabel[day]+' · '+m.loc,action:()=>openMinistry(day,i), icon:m.icon,color:m.color,bg:m.bg})));
 searchIndex.push({type:'FAQ',title:'Emergency Procedures',sub:'Call 616.534.4923 opt. 2',action:()=>go('contacts'), icon:'warn',color:'var(--red)',bg:'var(--red-bg)'});
 searchIndex.push({type:'FAQ',title:'Lost & Found',sub:'Front Office, Door G',action:()=>go('contacts'), icon:'bag',color:'var(--orange)',bg:'var(--orange-bg)'});
@@ -2152,7 +2157,8 @@ const chatRules = [
   {kw:["register","registration","sign up","signup","sign-up","classes","class","events","event","church center"], a:"Classes, events, camps, and retreats that need sign-up are all on Church Center: <a href=\"https://reslife.churchcenter.com/registrations/events\" target=\"_blank\" rel=\"noopener\">Register on Church Center</a>. People register with their phone number, and any fees are paid there."},
   {kw:["pickup", "pick up", "pick-up", "preschool", "drop off", "drop-off"], a:"Parents pick up preschoolers in the Nursery & Preschool area. If you're on the Lower Level, go to your child's classroom door. If you're on the Upper Level, exit through Door N. Parents should head there right after service, and a guardian receipt is required for every pickup."},
   {kw:["growth track"], a:"Growth Track meets in the Chapel at every service — enter through Door K. It's also offered as an online class."},
-  {kw:["coffee"], a:"Free coffee is in the Main Lobby (Sunday AM), the Ground Floor Lobby (Sunday PM), or the ResCenter Lobby (Wednesday)."},
+  {kw:["evening service","sunday evening","sunday night","sunday pm","night service","5 pm"], a:"The Sunday evening service now meets on the <b>last Sunday of each month</b>, on the Ground Floor with Pastor Daniel VanderKlok. Enter through Door C or Door J."},
+  {kw:["coffee"], a:"Free coffee is in the Main Lobby (Sunday AM), the Ground Floor Lobby (Sunday evening, last Sunday of the month), or the ResCenter Lobby (Wednesday)."},
   {kw:["first time", "first-time", "visitor", "new here"], a:"Bring first-time guests to the closest welcome desk and introduce them to a Next Steps coach to begin the guest process."},
   {kw:["pastoral", "pastoral care", "pastor", "care"], a:"For pastoral care, the main contact is Pastor Matt Yonker. Pastors Nick Mayo and Pat Binish (Senior Care) are also on the team. Direct: 616.524.9121 · Church: 616.534.4923."},
   {kw:["nurse"], a:"For a nurse, contact Watch Command at (616) 261-3775."},
@@ -2161,7 +2167,7 @@ const chatRules = [
   {kw:["lost", "lost and found"], a:"Sunday AM: direct to Door K and let the Safety Team know. Monday–Thursday 8:30am–4pm: Front Office (Door G) or call 616.534.4923."},
   {kw:["emergency"], a:"If a pastor is needed right away, call 616.534.4923, option 2, and leave a message. Our on-duty pastor will get back to you shortly."},
   {kw:["restroom", "bathroom"], a:"Restrooms are marked with a green dot on the Campus Map — check the Map tab for the one nearest you."},
-  {kw:["nursery", "infant", "infants", "baby", "babies", "toddler", "toddlers", "newborn"], a:"<b>Nursery</b> — Every Child Loved. Every Family Welcomed.<br>Ages 6 weeks – 5/6 years. Sundays 9 & 11 AM and 5 PM (Main Floor); Wednesdays 6:30 PM (Upstairs). Kids move up by birthday, and move to ResKids on Move-Up Day when they start kindergarten."},
+  {kw:["nursery", "infant", "infants", "baby", "babies", "toddler", "toddlers", "newborn"], a:"<b>Nursery</b> — Every Child Loved. Every Family Welcomed.<br>Ages 6 weeks – 5/6 years. Sundays 9 & 11 AM and 5 PM on the last Sunday of the month (Main Floor); Wednesdays 6:30 PM (Upstairs). Kids move up by birthday, and move to ResKids on Move-Up Day when they start kindergarten."},
   {kw:["nursery check in", "nursery check-in", "check in a baby", "check in my baby", "nursery hours"], a:"Nursery check-in opens 15 minutes before service and closes 30 minutes after service begins. Nursery-aged kids can also be checked in at the ResKids check-in."},
   {kw:["diaper", "diapers", "wipes", "potty", "potty trained", "potty-trained", "changing"], a:"Diapers and wipes are supplied, and the team checks or changes every child at least once. Only females 13+ change diapers or help with bathroom needs. Every Nursery room has a private bathroom for potty-trained kids. Parents can add a label with special instructions (potty training, snack, etc.)."},
   {kw:["snack", "snacks", "cracker", "crackers", "allergy", "allergies", "gluten", "dairy", "bottle", "bottles", "sippy", "outside food"], a:"<b>Nursery:</b> club crackers and water (dairy-free); a gluten-free option is available. No outside food, but bottles and sippy cups are fine.<br><b>ResKids & The Zone:</b> no snack is served, to avoid allergy issues."},
@@ -2176,10 +2182,10 @@ const chatRules = [
   {kw:["nursery curriculum", "nursery lesson", "what do they do in the nursery", "nursery schedule"], a:"ResLife Nursery writes its own curriculum (ages 1–5/6): playtime, worship (1+), offering, lesson, memory verse, coloring sheet/activity, snack, and play. Teachers of 6-week to 1-year-olds speak Bible verses, promises, and prayers over each baby as they hold them."},
   {kw:["special needs", "sensory", "disability", "disabilities", "autism", "buddy", "buddies", "one-on-one", "one on one"], a:"<b>Special Needs Room</b> (Nursery area): Sunday 11 AM, for any child who does better with less structure — low ratios and sensory toys. Check in at the Nursery check-in.<br><b>ResKids One-On-One Buddies:</b> 2nd service; must be scheduled in advance with the ResKids office."},
   {kw:["receipt", "guardian receipt", "guardian"], a:"A guardian receipt is required to pick up any child. In ResKids, parents show the receipt to the leader at the Exit door."},
-  {kw:["reskids", "res kids", "kindergarten", "kindergartner", "1st grade", "2nd grade", "first grade", "second grade", "first grader", "second grader", "1st grader", "2nd grader", "1st graders", "2nd graders", "kindergartener", "kindergarteners", "k-2"], a:"<b>ResKids (K–2nd grade)</b> — Word, Worship & Fun. Sundays 9 & 11 AM and 5 PM; Wednesdays 6:30 PM.<br>Kids start in the room with play, go to the gym for games and worship, then come back for the Word, prayer, and play. Two leaders are always in the room, and no one without a guardian receipt is allowed in the area."},
+  {kw:["reskids", "res kids", "kindergarten", "kindergartner", "1st grade", "2nd grade", "first grade", "second grade", "first grader", "second grader", "1st grader", "2nd grader", "1st graders", "2nd graders", "kindergartener", "kindergarteners", "k-2"], a:"<b>ResKids (K–2nd grade)</b> — Word, Worship & Fun. Sundays 9 & 11 AM and 5 PM on the last Sunday of the month; Wednesdays 6:30 PM.<br>Kids start in the room with play, go to the gym for games and worship, then come back for the Word, prayer, and play. Two leaders are always in the room, and no one without a guardian receipt is allowed in the area."},
   {kw:["check in", "check-in", "checkin", "kiosk", "register my kids", "register kids", "sign in"], a:"ResKids check-in is at the kiosks, using the parent's phone number. Families who added household members on the Plan Your Visit form are already set up. To add children or register for the first time, use the computer station instead of the iPad kiosk. Kids are placed in rooms automatically based on past rooms or availability."},
   {kw:["safe haven", "overstimulated", "overwhelmed"], a:"ResKids has a Safe Haven for kids who get overstimulated. The team is great at resolving fears and issues; if a parent is needed, they'll text."},
-  {kw:["zone", "the zone", "3rd grade", "4th grade", "5th grade", "third grade", "fourth grade", "fifth grade", "3rd", "4th", "5th", "3-5", "3rd grader", "4th grader", "5th grader", "3rd graders", "4th graders", "5th graders"], a:"<b>The Zone (ResKids 3rd–5th grade)</b> with Pastor Victoria Hernandez — enter through Door C. Sundays 9 & 11 AM and 5 PM: small group activity, game, worship, Word, and fun. Each new visitor is paired with a peer \"leader\" who helps them try the small groups; they stay with one group for a month before changing. Wednesdays 6:30 PM: game, worship, Word, fun. No snack. Check in at the main ResKids check-in; a guardian receipt is required for pickup."},
+  {kw:["zone", "the zone", "3rd grade", "4th grade", "5th grade", "third grade", "fourth grade", "fifth grade", "3rd", "4th", "5th", "3-5", "3rd grader", "4th grader", "5th grader", "3rd graders", "4th graders", "5th graders"], a:"<b>The Zone (ResKids 3rd–5th grade)</b> with Pastor Victoria Hernandez — enter through Door C. Sundays 9 & 11 AM and 5 PM on the last Sunday of the month: small group activity, game, worship, Word, and fun. Each new visitor is paired with a peer \"leader\" who helps them try the small groups; they stay with one group for a month before changing. Wednesdays 6:30 PM: game, worship, Word, fun. No snack. Check in at the main ResKids check-in; a guardian receipt is required for pickup."},
   {kw:["youth", "student ministry", "students", "teen", "teens", "teenager"], a:"<b>Youth</b> — Every Student Known. Every Student Discipled.<br>Middle School meets Sundays at 9 & 11 AM; High School meets Sundays at 9 AM only (so students can serve 2nd service). Sunday format: worship, message with table discussion, feedback, and a Spiritual Discipline Challenge. No parent check-in required. Youth services are not streamed."},
   {kw:["middle school", "junior high", "180", "oneighty", "6th", "7th", "8th", "sixth grade", "seventh grade", "eighth grade"], a:"<b>Middle School</b> meets in the 180 with Pastor James Hall — Sundays 9 & 11 AM, plus Community Night every Sunday evening in the 180. Enter through Door C."},
   {kw:["high school", "9th", "10th", "11th", "12th", "freshman", "sophomore", "junior", "senior in high", "bendra"], a:"<b>High School</b> meets on the Ground Floor with Pastors Ben & Kendra Lepsch — Sundays 9 AM only. Enter through Door C or Door J.<br>Sunday nights (2nd & 4th Sundays) at Ben & Kendra's home (\"Bendra's\"): 6–8 PM hangout and food, 8–9 PM worship and prayer. Reach out to Kendra for details."},
@@ -2337,7 +2343,7 @@ function pxToggleGroup(k){ pxOpen[k]=!pxOpen[k]; renderMinistryList(); }
 function renderMinistryList(){
   if (!PX_GROUPS) return;
   const items = ministries[currentDay].map((m,i)=>({m,i}));
-  document.getElementById('ministry-list').innerHTML = PX_GROUPS.map(g=>{
+  document.getElementById('ministry-list').innerHTML = dayNoteHTML(currentDay) + PX_GROUPS.map(g=>{
     const rows = items.filter(x=>g.match(x.m));
     if (!rows.length) return '';
     return `<div class="px-cat ${pxOpen[g.k]?'open':''}" style="background:linear-gradient(180deg,rgba(8,14,24,.05) 0%,rgba(8,14,24,.35) 45%,rgba(8,14,24,.82) 100%),url('${g.photo}') center/cover,${g.bg}" onclick="pxToggleGroup('${g.k}')">

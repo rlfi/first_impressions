@@ -70,7 +70,7 @@ function pxToggleGroup(k){ pxOpen[k]=!pxOpen[k]; renderMinistryList(); }
 function renderMinistryList(){
   if (!PX_GROUPS) return;
   const items = ministries[currentDay].map((m,i)=>({m,i}));
-  document.getElementById('ministry-list').innerHTML = PX_GROUPS.map(g=>{
+  document.getElementById('ministry-list').innerHTML = dayNoteHTML(currentDay) + PX_GROUPS.map(g=>{
     const rows = items.filter(x=>g.match(x.m));
     if (!rows.length) return '';
     return `<div class="px-cat ${pxOpen[g.k]?'open':''}" style="background:linear-gradient(180deg,rgba(8,14,24,.05) 0%,rgba(8,14,24,.35) 45%,rgba(8,14,24,.82) 100%),url('${g.photo}') center/cover,${g.bg}" onclick="pxToggleGroup('${g.k}')">
