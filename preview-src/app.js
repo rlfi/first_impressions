@@ -161,6 +161,7 @@ function areaPhoto(name){ const hit = AREA_PHOTOS.find(([re])=>re.test(name||'')
     origMin(day, i);
     const m = ministries[day][i]; let ph = null;
     if (m.mapRoom){ const r = roomById(m.mapRoom); ph = r && areaPhoto(r.name); }
+    if (!ph) ph = {'Free Coffee':'photos/areas/community-room.jpg'}[m.title] || null;
     const hero = document.querySelector('#md-body .detail-hero');
     const brand = {'Iglesia Vida':'photos/iglesia-vida.jpg','Growth Track':'photos/growth-track.jpg'}[m.title];
     if (hero && brand){ hero.classList.add('has-brand'); hero.insertAdjacentHTML('afterbegin', `<img class="md-brand" src="${brand}" alt="${m.title}">`); ph = null; }
