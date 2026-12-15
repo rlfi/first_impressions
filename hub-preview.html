@@ -1887,7 +1887,7 @@ function doorMapSectionHTML(){
 function buildOutside(){
   const pins = Object.entries(AERIAL_DOORS).map(([L,[x,y]])=>`<div class="aerial-door" data-door="${L}" style="left:${x}%;top:${y}%"></div>`).join('');
   document.getElementById('floor-outside-wrap').innerHTML =
-    `<div class="map-img-wrap aerial-wrap"><img class="map-img" src="doors-map.jpg?v=3" alt="Aerial campus map with door labels" onclick="openDoorMap()">${pins}
+    `<div class="map-img-wrap aerial-wrap"><img class="map-img" src="doors-map.jpg?v=4" alt="Aerial campus map with door labels" onclick="openDoorMap()">${pins}
      <button class="aerial-exp" onclick="openDoorMap()"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Expand</button></div>`;
   document.getElementById('outside-panel').innerHTML =
     `<div class="doors-hint">Tap a door to point it out on the map. Tap the map to expand and zoom.</div><div id="door-photo-slot"></div><div class="list-card">${doorRowsHTML(true)}</div>`;
@@ -1960,7 +1960,7 @@ function closeZoom(){
 function openDoorMap(){
   const on = document.querySelector('.aerial-door.on'), L = on ? on.dataset.door : null;
   const pin = L ? `<div class="aerial-door on" style="left:${AERIAL_DOORS[L][0]}%;top:${AERIAL_DOORS[L][1]}%"></div>` : '';
-  openZoom('Door Location Map', `<div style="position:relative"><img src="doors-map.jpg?v=3" alt="Aerial campus map with door labels">${pin}</div>`);
+  openZoom('Door Location Map', `<div style="position:relative"><img src="doors-map.jpg?v=4" alt="Aerial campus map with door labels">${pin}</div>`);
   if (L) setTimeout(()=>{ const r=document.querySelector('.zm-scroll').getBoundingClientRect(); zmSet(2.2, AERIAL_DOORS[L][0]/100*r.width, AERIAL_DOORS[L][1]/100*r.width); }, 30);
 }
 function closeDoorMap(){ closeZoom(); }
