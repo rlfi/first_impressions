@@ -1838,7 +1838,7 @@ var SEARCH_SYN = {bathroom:'restroom',bathrooms:'restroom',toilet:'restroom',toi
 function searchTokens(q){
   return q.toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9é]+/).filter(Boolean)
     .map(w=>SEARCH_SYN[w]||w).filter(w=>!SEARCH_STOP.has(w))
-    .map(w=>w.length>4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0,-1) : w);
+    .map(w=>w.length>4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0,-1) : w).filter(w=>w.length>2 || /\d/.test(w));
 }
 function runSearch(){
   const raw = document.getElementById('search-input').value.trim();
@@ -1855,7 +1855,7 @@ function runSearch(){
     return {it, sc};
   }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,12).map(x=>x.it);
   const qn = ' '+toks.join(' ')+' ';
-  const answers = (typeof chatRules!=='undefined'?chatRules:[]).filter(r=>r.kw.some(k=>{ const kt = searchTokens(k).join(' '); return kt && (qn.includes(' '+kt+' ') || q.includes(k)); })).slice(0,2);
+  const answers = (typeof chatRules!=='undefined'?chatRules:[]).filter(r=>r.kw.some(k=>{ const kt = searchTokens(k).join(' '); const kw = new RegExp('(^|[^a-z0-9])'+k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)'); return (kt && qn.includes(' '+kt+' ')) || kw.test(q); })).slice(0,2);
   const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   let html = answers.map(r=>`<div class="list-card" style="padding:14px 16px;margin-bottom:12px;"><div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:6px;">Quick answer</div><div style="font-size:14px;line-height:1.45;">${r.a}</div>${/restroom/.test(r.kw.join(' '))?`<button class="chip" style="margin-top:10px;" onclick="go('map')">Open Campus Map</button>`:''}</div>`).join('');
   if (matches.length) html += `<div class="list-card">${
