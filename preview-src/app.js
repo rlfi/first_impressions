@@ -176,7 +176,7 @@ function areaPhoto(name){ const hit = AREA_PHOTOS.find(([re])=>re.test(name||'')
 
 /* ---------- SEARCH: keyword matching + quick answers ---------- */
 var PX_STOP = new Set('where whats what is are the a an closest nearest near how do does i im to find can for my of in at on and me get there it you your go with show tell about please s'.split(' '));
-var PX_SYN = {bathroom:'restroom',bathrooms:'restroom',toilet:'restroom',toilets:'restroom',washroom:'restroom',restrooms:'restroom',kids:'kid',children:'kid',child:'kid',cafe:'café'};
+var PX_SYN = {bathroom:'restroom',bathrooms:'restroom',toilet:'restroom',toilets:'restroom',washroom:'restroom',restrooms:'restroom',elevators:'elevator',kids:'kid',children:'kid',child:'kid',cafe:'café'};
 function pxTokens(q){
   return q.toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9é]+/).filter(Boolean)
     .map(w=>PX_SYN[w]||w).filter(w=>!PX_STOP.has(w))
@@ -205,7 +205,7 @@ runSearch = function(){
       ${DOOR_PHOTOS[dL] ? `<div class="px-door-ph" style="background-image:url('${DOOR_PHOTOS[dL]}')"></div>` : `<div class="door-badge">${dL}</div>`}
       <div class="row-text"><h4>Door ${dL}</h4><p>See it on the outside map</p></div>
       <div class="chev">${ic('chevron')}</div></div></div>` : '';
-  html += answers.map(r=>`<div class="sr-answer"><div class="sr-k">Quick answer</div><div class="sr-a">${r.a}</div>${/restroom/.test(r.kw.join(' '))?`<button class="sr-btn" onclick="go('map')">Open Campus Map</button>`:''}</div>`).join('');
+  html += answers.map(r=>`<div class="sr-answer"><div class="sr-k">Quick answer</div><div class="sr-a">${r.a}</div>${/restroom|elevator/.test(r.kw.join(' '))?`<button class="sr-btn" onclick="go('map')">Open Campus Map</button>`:''}</div>`).join('');
   if (scored.length) html += `<div class="list-card">${scored.map(m=>`
     <div class="list-row" onclick="searchIndex_click(${searchIndex.indexOf(m)})">
       <div class="row-badge" style="background:${m.bg};color:${m.color};">${ic(m.icon)}</div>

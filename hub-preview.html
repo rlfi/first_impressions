@@ -1370,6 +1370,7 @@ function ic(name){
     clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     pin:'<path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
     info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+    elevator:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 10l3-3 3 3"/><path d="M9 14l3 3 3-3"/>',
     restroom:'<circle cx="7" cy="4.5" r="1.8"/><path d="M5 21v-6.5H4.2L5.6 8.5h2.8l1.4 6H9V21"/><circle cx="17" cy="4.5" r="1.8"/><path d="M15.4 21v-6H14.6V8.5h4.8V15h-.8v6"/><path d="M12 3v18"/>',
     thought:'<path d="M7.5 15.5h10a4 4 0 0 0 .9-7.9A5.6 5.6 0 0 0 7.6 6.3 4.6 4.6 0 0 0 7.5 15.5z"/><circle cx="7.2" cy="19.3" r="1.5"/><circle cx="4.2" cy="21.8" r="0.9"/>'
   };
@@ -1551,6 +1552,10 @@ const rooms = [
   {id:27, num:'R', name:'Restrooms – By the Gym', floor:'main', desc:"Level 1 restrooms on the Ground Floor Concourse, beside the Gym and Guest Services.", entrance:'Door C or Door J', color:'#62666E', icon:'restroom', x:41.1, y:55.5},
   {id:28, num:'R', name:'Restrooms – ResKids', floor:'main', desc:"Level 1 restrooms in the ResKids wing.", entrance:'Door C or Door J', color:'#62666E', icon:'restroom', x:29.7, y:64.9},
   {id:29, num:'R', name:'Restrooms – Worship Center Balcony', floor:'main', desc:"Level 1 restrooms on the Level 1 Concourse, by the Worship Center balcony.", entrance:'Door C or Door J', color:'#62666E', icon:'restroom', x:87.3, y:84.7},
+  {id:30, num:'E', name:'Elevator – Atrium', floor:'upper', desc:"Main Level elevator in the Atrium, near Guest Services. Goes down to the Ground Floor Concourse on Level 1.", entrance:'Atrium Entrance (Door N)', color:'#3D6FB4', icon:'elevator', x:52.7, y:38.7},
+  {id:31, num:'E', name:'Elevator – By the Chapel', floor:'upper', desc:"Main Level elevator next to the Chapel, just inside the Main Entrance. Goes down to Level 1 by the Worship Center balcony.", entrance:'Main Entrance (Door K)', color:'#3D6FB4', icon:'elevator', x:78.5, y:79.1},
+  {id:32, num:'E', name:'Elevator – Ground Floor Concourse', floor:'main', desc:"Level 1 elevator at the end of the Ground Floor Concourse, by the stairs up to the Atrium (Door N).", entrance:'Door C or Door J', color:'#3D6FB4', icon:'elevator', x:67.7, y:59.6},
+  {id:33, num:'E', name:'Elevator – Worship Center Balcony', floor:'main', desc:"Level 1 elevator by the Worship Center balcony. Goes up to the Main Level next to the Chapel.", entrance:'Main Entrance (Door K)', color:'#3D6FB4', icon:'elevator', x:85.6, y:88.0},
   {id:18, num:3, name:'Guest Services – Ground Floor (Doors C & J)', floor:'main', desc:'Guest Services desk near the Ground Floor Concourse.', entrance:'Door C or Door J', color:'var(--red)', icon:'info', x:44.4, y:52.5}
 ];
 function roomById(id){ return rooms.find(r=>r.id===id); }
@@ -2260,6 +2265,7 @@ function searchIndex_click(i){ searchIndex[i].action(); }
 
 /* ---------- CHAT ---------- */
 const chatRules = [
+  {kw:["elevator", "elevators", "lift", "wheelchair", "accessible", "accessibility", "stairs"], a:"<b>Elevators</b> — Two elevators connect the Main Level and Level 1: one in the Atrium (Door N), down to the Ground Floor Concourse; and one next to the Chapel (Door K), down to Level 1 by the Worship Center balcony. Search \"elevator\" or open the Campus Map and tap one for directions."},
   {kw:["register","registration","sign up","signup","sign-up","classes","class","events","event","church center"], a:"Classes, events, camps, and retreats that need sign-up are all on Church Center: <a href=\"https://reslife.churchcenter.com/registrations/events\" target=\"_blank\" rel=\"noopener\">Register on Church Center</a>. People register with their phone number, and any fees are paid there."},
   {kw:["pickup", "pick up", "pick-up", "preschool", "drop off", "drop-off"], a:"Parents pick up preschoolers in the Nursery & Preschool area. If you're on the Lower Level, go to your child's classroom door. If you're on the Upper Level, exit through Door N. Parents should head there right after service, and a guardian receipt is required for every pickup."},
   {kw:["growth track"], a:"Growth Track meets in the Chapel at every service — enter through Door K. It's also offered as an online class."},
@@ -2558,7 +2564,7 @@ function areaPhoto(name){ const hit = AREA_PHOTOS.find(([re])=>re.test(name||'')
 
 /* ---------- SEARCH: keyword matching + quick answers ---------- */
 var PX_STOP = new Set('where whats what is are the a an closest nearest near how do does i im to find can for my of in at on and me get there it you your go with show tell about please s'.split(' '));
-var PX_SYN = {bathroom:'restroom',bathrooms:'restroom',toilet:'restroom',toilets:'restroom',washroom:'restroom',restrooms:'restroom',kids:'kid',children:'kid',child:'kid',cafe:'café'};
+var PX_SYN = {bathroom:'restroom',bathrooms:'restroom',toilet:'restroom',toilets:'restroom',washroom:'restroom',restrooms:'restroom',elevators:'elevator',kids:'kid',children:'kid',child:'kid',cafe:'café'};
 function pxTokens(q){
   return q.toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9é]+/).filter(Boolean)
     .map(w=>PX_SYN[w]||w).filter(w=>!PX_STOP.has(w))
@@ -2587,7 +2593,7 @@ runSearch = function(){
       ${DOOR_PHOTOS[dL] ? `<div class="px-door-ph" style="background-image:url('${DOOR_PHOTOS[dL]}')"></div>` : `<div class="door-badge">${dL}</div>`}
       <div class="row-text"><h4>Door ${dL}</h4><p>See it on the outside map</p></div>
       <div class="chev">${ic('chevron')}</div></div></div>` : '';
-  html += answers.map(r=>`<div class="sr-answer"><div class="sr-k">Quick answer</div><div class="sr-a">${r.a}</div>${/restroom/.test(r.kw.join(' '))?`<button class="sr-btn" onclick="go('map')">Open Campus Map</button>`:''}</div>`).join('');
+  html += answers.map(r=>`<div class="sr-answer"><div class="sr-k">Quick answer</div><div class="sr-a">${r.a}</div>${/restroom|elevator/.test(r.kw.join(' '))?`<button class="sr-btn" onclick="go('map')">Open Campus Map</button>`:''}</div>`).join('');
   if (scored.length) html += `<div class="list-card">${scored.map(m=>`
     <div class="list-row" onclick="searchIndex_click(${searchIndex.indexOf(m)})">
       <div class="row-badge" style="background:${m.bg};color:${m.color};">${ic(m.icon)}</div>

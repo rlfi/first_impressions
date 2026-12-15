@@ -16,6 +16,22 @@ s = s.replace(old, '''      <div class="lx-hero">
 ''' + old, 1)
 s = s.replace('<div class="tiles" id="home-tiles"></div>', '<div class="tiles" id="home-tiles"></div>', 1)
 
+# Elevators (redesign only): two elevators, each serving both levels
+old = "  {id:18, num:3, name:'Guest Services – Ground Floor"
+assert old in s
+s = s.replace(old, """  {id:30, num:'E', name:'Elevator – Atrium', floor:'upper', desc:"Main Level elevator in the Atrium, near Guest Services. Goes down to the Ground Floor Concourse on Level 1.", entrance:'Atrium Entrance (Door N)', color:'#3D6FB4', icon:'elevator', x:52.7, y:38.7},
+  {id:31, num:'E', name:'Elevator – By the Chapel', floor:'upper', desc:"Main Level elevator next to the Chapel, just inside the Main Entrance. Goes down to Level 1 by the Worship Center balcony.", entrance:'Main Entrance (Door K)', color:'#3D6FB4', icon:'elevator', x:78.5, y:79.1},
+  {id:32, num:'E', name:'Elevator – Ground Floor Concourse', floor:'main', desc:"Level 1 elevator at the end of the Ground Floor Concourse, by the stairs up to the Atrium (Door N).", entrance:'Door C or Door J', color:'#3D6FB4', icon:'elevator', x:67.7, y:59.6},
+  {id:33, num:'E', name:'Elevator – Worship Center Balcony', floor:'main', desc:"Level 1 elevator by the Worship Center balcony. Goes up to the Main Level next to the Chapel.", entrance:'Main Entrance (Door K)', color:'#3D6FB4', icon:'elevator', x:85.6, y:88.0},
+""" + old, 1)
+old = "    restroom:'"
+assert old in s
+s = s.replace(old, "    elevator:'<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M9 10l3-3 3 3\"/><path d=\"M9 14l3 3 3-3\"/>',\n" + old, 1)
+old = "const chatRules = ["
+assert old in s
+s = s.replace(old, old + """
+  {kw:["elevator", "elevators", "lift", "wheelchair", "accessible", "accessibility", "stairs"], a:"<b>Elevators</b> — Two elevators connect the Main Level and Level 1: one in the Atrium (Door N), down to the Ground Floor Concourse; and one next to the Chapel (Door K), down to Level 1 by the Worship Center balcony. Search \\"elevator\\" or open the Campus Map and tap one for directions."},""", 1)
+
 # Find a Ministry: editorial intro + search shortcut
 old = '''      <div class="pill-toggle" id="ministry-toggle"></div>
       <div id="ministry-list"></div>'''
