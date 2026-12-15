@@ -46,7 +46,7 @@ var pxI = n => `<svg class="i" viewBox="0 0 24 24">${PX[n]}</svg>`;
      </div>
      <div class="lx-sec" style="margin-top:22px">ResLife</div>
      <div class="lx-card">
-       ${row('ext','#7C5CBF','#EFE9FB','ResLife Website','Ministries &amp; more','', 'https://reslife.org/ministries/')}
+       ${row('ext','#7C5CBF','#EFE9FB','ResLife Website','Ministries &amp; more','', 'https://reslife.org/')}
        ${row('cal','#0F7A6E','#E2F6F2','Classes &amp; Events',"See what's coming up",'', 'https://reslife.churchcenter.com/registrations/events')}
      </div>`;
 })();
