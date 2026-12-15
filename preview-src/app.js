@@ -138,6 +138,7 @@ var AREA_PHOTOS = [
   [/^Olive Tree/, 'photos/areas/olive-tree.jpg'],
   [/^ResCenter$/, 'photos/areas/rescenter.jpg'],
   [/^Community Room$/, 'photos/areas/community-room.jpg'],
+  [/^Chapel$/, 'photos/areas/chapel.jpg'],
   [/^Noah/, 'photos/areas/noahs-ark.jpg'],
   [/^ResKids$/, 'photos/areas/reskids.jpg'],
   [/^The Zone/, 'photos/areas/reskids.jpg'],
