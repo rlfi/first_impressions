@@ -61,6 +61,10 @@ for rid, nm in [(3,'Guest Services – Main Entrance (Door K)'),(17,'Guest Servi
     key = f"{{id:{rid}, num:3, name:'Guest Services (Doors K, N, C & J)'"
     s = s.replace(key, f"{{id:{rid}, num:3, name:'{nm}'")
 
+# Home Screen: the preview gets its own manifest so the icon opens hub-preview.html, not the live app
+s = s.replace('<link rel="manifest" href="manifest.json">', '<link rel="manifest" href="manifest-preview.json?v=1">', 1)
+s = s.replace('<meta name="apple-mobile-web-app-title" content="ResLife Hub">', '<meta name="apple-mobile-web-app-title" content="Hub Preview">', 1)
+
 # JS at end of main script
 i = s.rfind("</script>")
 s = s[:i] + js + "\n" + s[i:]
