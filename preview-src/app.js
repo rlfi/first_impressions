@@ -140,7 +140,7 @@ var AREA_PHOTOS = [
   [/^Community Room$/, 'photos/areas/community-room.jpg'],
   [/^Guest Services – Atrium/, 'photos/areas/gs-atrium.jpg'],
   [/Ground Floor \(9th/, 'photos/areas/ground-floor.jpg'],
-  [/^Atrium$/, 'photos/areas/atrium.jpg']
+  [/^Atrium$/, 'photos/areas/atrium.jpg?v=2']
 ];
 function areaPhoto(name){ const hit = AREA_PHOTOS.find(([re])=>re.test(name||'')); return hit ? hit[1] : null; }
 (function(){
