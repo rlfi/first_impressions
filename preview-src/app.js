@@ -42,7 +42,7 @@ var pxI = n => `<svg class="i" viewBox="0 0 24 24">${PX[n]}</svg>`;
        ${row('text','#E35660','#FDEAEC','Contact Your Captain',"Text if you can't serve","go('captains')")}
        ${row('phone','#16A394','#E2F6F2','Important Contacts','Staff &amp; emergency info',"go('contacts')")}
        ${row('q','#4A90D9','#E8F2FC','Quick Answers','Common questions',"go('search')")}
-       ${row('hand','#3FB37F','#E6F7EE','Catch Team','Serve dates &amp; positions',"location.href='catch-team.html'")}
+       ${row('hand','#3FB37F','#E6F7EE','Catch Team','Serve dates &amp; positions',"location.href='catch-team.html?theme=2'")}
      </div>
      <div class="lx-sec" style="margin-top:22px">ResLife</div>
      <div class="lx-card">

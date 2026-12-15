@@ -82,6 +82,10 @@ for sid, args in [
     assert marker in s, sid
     s = s.replace(marker, marker + '\n' + uxhead(*args), 1)
 
+# separate pages open in the redesign theme when reached from the preview
+for page in ['catch-team.html','seating.html','sms-signup.html']:
+    s = s.replace("'"+page+"'", "'"+page+"?theme=2'").replace('"'+page+'"', '"'+page+'?theme=2"')
+
 # JS at end of main script
 i = s.rfind("</script>")
 s = s[:i] + js + "\n" + s[i:]

@@ -1066,6 +1066,35 @@ svg.i{stroke-width:1.8}
 #contacts-body .info-card p{font-size:14px!important;line-height:1.5!important;color:#4b5563}
 .ux-note{flex-basis:100%;font-size:13px;color:rgba(255,255,255,.65);line-height:1.4}
 
+/* =========== 2.3 — remove leftover teal accents (map pins/legend dots keep their area colors) =========== */
+/* phone numbers: plain bold links, small gold icon (no pills) */
+.ux-call,.alert-card .ux-call{background:none!important;padding:0!important;margin:0!important;border-radius:0;color:var(--ink)!important;font-weight:700;font-size:15px;gap:6px;text-decoration:underline;text-decoration-color:rgba(154,117,52,.45);text-underline-offset:3px}
+.ux-call svg.i{color:var(--gold-d);width:14px;height:14px}
+.alert-card .ux-call{color:#fff!important;text-decoration-color:rgba(230,207,160,.5)}
+.alert-card .ux-call svg.i{color:var(--gold-l)}
+#contacts-body .alert-card p{padding-top:9px;margin-top:9px!important}
+
+/* map area card */
+.rd-num{background:var(--ink)!important;color:var(--gold-l)!important}
+.rd-entrance,.rd-entrance svg{color:var(--ink)!important}
+.rd-entrance svg{color:var(--gold-d)!important}
+.rd-outside{color:var(--gold-d)!important}
+.legend-list .row.active{color:var(--ink)!important;font-weight:700}
+.directions-drop p,.directions-drop,.md-directions-drop p,#room-detail-slot .directions-drop p{color:var(--ink)!important}
+.directions-drop,.md-directions-drop{background:#F7F1E6!important;border-color:rgba(154,117,52,.2)!important}
+.directions-drop svg,.md-directions-drop svg{color:var(--gold-d)!important}
+
+/* ministry list + detail */
+#ministry-list .row-badge,#guide-body .row-badge{background:transparent!important;color:var(--gold-d)!important;width:30px!important;height:30px!important;flex:0 0 30px}
+#ministry-list .row-text p svg,#md-body svg.i{color:var(--gold-d)!important}
+.detail-hero .pastor{color:var(--gold-l)!important}
+
+/* captain form */
+#cm-send{background:var(--ink)!important;border-radius:14px!important}
+#captains-body input{border-radius:12px!important;border:1px solid rgba(14,27,44,.14)!important;background:#FFFDF9!important}
+#captains-body input:focus{outline:2px solid var(--gold);outline-offset:0}
+#captains-body .list-row:first-child .row-badge{color:var(--ink)!important}
+
 </style>
 </head>
 <body>
@@ -1121,7 +1150,7 @@ svg.i{stroke-width:1.8}
         <div class="lx-hello"><div class="lx-date" id="lx-date"></div><div class="lx-h1" id="lx-greet"></div><div class="lx-tag">See a need. Fill a need.</div></div>
       </div>
       <div class="lx-body" id="lx-body"></div>
-      <a class="cap-banner" id="cap-banner" href="sms-signup.html" hidden>
+      <a class="cap-banner" id="cap-banner" href="sms-signup.html?theme=2" hidden>
         <span id="icon-cap-banner"></span>
         <div class="cb-text">
           <h3>Captains: sign up for text alerts</h3>
@@ -1466,7 +1495,7 @@ const tiles = [
   {icon:'question', color:'var(--blue)', bg:'var(--blue-bg)', title:'Quick Answers', sub:'Common questions', go:'search'},
   {icon:'phone', color:'var(--teal-dark)', bg:'var(--teal-pale)', title:'Important Contacts', sub:'Staff & emergency info', go:'contacts'},
   {icon:'chat', color:'var(--red)', bg:'var(--red-bg)', title:'Contact Your Captain', sub:"Text if you can't serve", go:'captains'},
-  {icon:'hand', color:'var(--blue)', bg:'var(--blue-bg)', title:'Catch Team', sub:'Serve dates & positions', link:'catch-team.html'}
+  {icon:'hand', color:'var(--blue)', bg:'var(--blue-bg)', title:'Catch Team', sub:'Serve dates & positions', link:'catch-team.html?theme=2'}
 ];
 document.getElementById('home-tiles').innerHTML = tiles.map(t=>`
   <div class="tile" onclick="${t.external?`window.open('${t.external}','_blank')`:t.link?`location.href='${t.link}'`:`go('${t.go}')`}">
@@ -1642,7 +1671,7 @@ function selectRoom(id){
       <div class="directions-drop" id="directions-drop">
         <div class="directions-drop-inner">${ic('pin')}<p id="directions-text"></p></div>
       </div>
-      ${isWorshipCenter?`<button class="btn-secondary" style="margin-top:10px;" onclick="window.open('seating.html','_blank')">View Seating Chart ${ic('external')}</button>`:''}
+      ${isWorshipCenter?`<button class="btn-secondary" style="margin-top:10px;" onclick="window.open('seating.html?theme=2','_blank')">View Seating Chart ${ic('external')}</button>`:''}
     </div>`;
   updatePathLine();
 }
@@ -1751,7 +1780,7 @@ function openMinistry(day, idx){
         const fl = m.mapFile.includes('level1') ? 'main' : 'upper';
         return `<button class="btn-secondary" style="margin-top:10px;" onclick="openMapAt('${fl}',${m.mapRoom||0},'${(m.mapDoors||[])[0]||''}')">View on Map ${ic('pin')}</button>`;
       })():''}
-      ${isWorshipCenter?`<button class="btn-secondary" style="margin-top:10px;" onclick="window.open('seating.html','_blank')">View Seating Chart ${ic('external')}</button>`:''}
+      ${isWorshipCenter?`<button class="btn-secondary" style="margin-top:10px;" onclick="window.open('seating.html?theme=2','_blank')">View Seating Chart ${ic('external')}</button>`:''}
       ${isNursery?`
       <button class="btn-secondary" id="md-nursery-btn" onclick="toggleMdNursery()" style="margin-top:10px;">Find Your Child's Room <span class="btn-chev" id="md-nursery-chev">${ic('chevron-down')}</span></button>
       <div class="directions-drop" id="md-nursery-drop">
@@ -2361,7 +2390,7 @@ var pxI = n => `<svg class="i" viewBox="0 0 24 24">${PX[n]}</svg>`;
        ${row('text','#E35660','#FDEAEC','Contact Your Captain',"Text if you can't serve","go('captains')")}
        ${row('phone','#16A394','#E2F6F2','Important Contacts','Staff &amp; emergency info',"go('contacts')")}
        ${row('q','#4A90D9','#E8F2FC','Quick Answers','Common questions',"go('search')")}
-       ${row('hand','#3FB37F','#E6F7EE','Catch Team','Serve dates &amp; positions',"location.href='catch-team.html'")}
+       ${row('hand','#3FB37F','#E6F7EE','Catch Team','Serve dates &amp; positions',"location.href='catch-team.html?theme=2'")}
      </div>
      <div class="lx-sec" style="margin-top:22px">ResLife</div>
      <div class="lx-card">

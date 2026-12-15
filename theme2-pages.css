@@ -1,0 +1,31 @@
+/* Redesign theme for the separate pages (Catch Team, Seating Chart, Captain sign-up).
+   Only active when the page is opened from the redesign preview (?theme=2) — the live Hub is unaffected. */
+@font-face{font-family:LxSerif;src:url(fonts/serif.woff2) format('woff2');font-display:swap}
+html.t2{--teal:#0E1B2C;--teal-dark:#0E1B2C;--teal-pale:#F7F1E6;--gold:#C9A96E;--gold-pale:#F7F1E6;--bg:#F4F1EA;--navy:#0E1B2C;--line:rgba(14,27,44,.08)}
+html.t2 body{background:#F4F1EA}
+
+/* Catch Team */
+html.t2 .top-bar{background:#0E1B2C!important;border-bottom:none!important;color:#fff;border-radius:0 0 22px 22px}
+html.t2 .top-bar h1{font-family:LxSerif;font-weight:400!important;font-size:26px!important;color:#fff}
+html.t2 .top-bar .icon-btn{background:rgba(255,255,255,.14)!important;color:#fff!important}
+html.t2 .card{border:none!important;border-radius:20px!important}
+html.t2 .card.gold{border-top:none!important;box-shadow:0 6px 18px rgba(15,30,45,.08),inset 0 3px 0 #C9A96E!important}
+html.t2 .badge{background:transparent!important;color:#9A7534!important}
+html.t2 .btn.primary{background:#0E1B2C!important;color:#fff!important;border-radius:14px!important}
+html.t2 .btn.ghost{color:#0E1B2C!important;border-color:rgba(14,27,44,.18)!important}
+html.t2 .linkbtn{color:#9A7534!important}
+html.t2 input,html.t2 select,html.t2 textarea{border-radius:12px!important;border:1px solid rgba(14,27,44,.14)!important;background:#FFFDF9!important}
+
+/* Seating Chart */
+html.t2 header{background:#0E1B2C!important;color:#fff!important;border-radius:0 0 22px 22px;border-bottom:none!important}
+html.t2 header h1{font-family:LxSerif;font-weight:400!important;font-size:30px!important;color:#fff!important}
+html.t2 .brand span{color:#E6CFA0!important}
+html.t2 .brand img{filter:brightness(0) invert(1)}
+html.t2 .hint-top{color:rgba(255,255,255,.7)!important}
+html.t2 .total-chip{background:rgba(255,255,255,.12)!important;color:#fff!important}
+html.t2 .total-chip.grand{background:#E6CFA0!important;color:#0E1B2C!important}
+html.t2 .tabs{background:#E9E4DA!important;border-radius:999px!important}
+html.t2 .tabs button{border-radius:999px!important}
+html.t2 .tabs button.active{background:#0E1B2C!important;color:#fff!important}
+html.t2 .back-bar{background:#0E1B2C!important;color:#fff!important}
+html.t2 .back-bar a{color:#E6CFA0!important}
