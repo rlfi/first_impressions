@@ -44,6 +44,7 @@ var pxI = n => `<svg class="i" viewBox="0 0 24 24">${PX[n]}</svg>`;
        ${row('q','#4A90D9','#E8F2FC','Quick Answers','Common questions',"go('search')")}
        ${row('hand','#3FB37F','#E6F7EE','Catch Team','Serve dates &amp; positions',"location.href='catch-team.html?theme=2'")}
      </div>
+     <div id="cap-slot"></div>
      <div class="lx-sec" style="margin-top:22px">ResLife</div>
      <div class="lx-card">
        ${row('ext','#7C5CBF','#EFE9FB','ResLife Website','Ministries &amp; more','', 'https://reslife.org/')}
@@ -258,3 +259,6 @@ function pxExpandMap(){
     }
   });
 })();
+
+/* ---------- HOME: captain sign-up banner sits under the Serving rows ---------- */
+(function(){ const b=document.getElementById('cap-banner'), slot=document.getElementById('cap-slot'); if(b&&slot) slot.appendChild(b); })();

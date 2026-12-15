@@ -1097,6 +1097,13 @@ svg.i{stroke-width:1.8}
 .px-thumb-ic{background:var(--ink);color:var(--gold-l);display:flex;align-items:center;justify-content:center}
 .px-thumb-ic svg.i{width:28px;height:28px;stroke-width:1.6}
 
+/* captain sign-up banner in the redesign (dark glass, gold icon, title visible) */
+#screen-home .cap-banner{margin:10px 0 0!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(201,169,110,.38)!important;border-left:1px solid rgba(201,169,110,.38)!important;box-shadow:none!important;border-radius:18px!important;padding:14px 14px!important;color:#fff!important}
+#screen-home .cap-banner h3{color:#fff!important;font-size:14.5px!important;font-weight:700!important;margin:0 0 3px!important}
+#screen-home .cap-banner p{color:rgba(255,255,255,.62)!important;font-size:12.5px!important}
+#screen-home .cap-banner .badge{background:rgba(201,169,110,.16)!important;color:var(--gold)!important;border-radius:12px!important}
+#screen-home .cap-banner .cb-chev{color:rgba(255,255,255,.4)!important}
+
 </style>
 </head>
 <body>
@@ -2414,6 +2421,7 @@ var pxI = n => `<svg class="i" viewBox="0 0 24 24">${PX[n]}</svg>`;
        ${row('q','#4A90D9','#E8F2FC','Quick Answers','Common questions',"go('search')")}
        ${row('hand','#3FB37F','#E6F7EE','Catch Team','Serve dates &amp; positions',"location.href='catch-team.html?theme=2'")}
      </div>
+     <div id="cap-slot"></div>
      <div class="lx-sec" style="margin-top:22px">ResLife</div>
      <div class="lx-card">
        ${row('ext','#7C5CBF','#EFE9FB','ResLife Website','Ministries &amp; more','', 'https://reslife.org/')}
@@ -2628,6 +2636,9 @@ function pxExpandMap(){
     }
   });
 })();
+
+/* ---------- HOME: captain sign-up banner sits under the Serving rows ---------- */
+(function(){ const b=document.getElementById('cap-banner'), slot=document.getElementById('cap-slot'); if(b&&slot) slot.appendChild(b); })();
 
 </script>
 </body>

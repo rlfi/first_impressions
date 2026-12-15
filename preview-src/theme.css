@@ -351,3 +351,10 @@ svg.i{stroke-width:1.8}
 #captains-body .list-row:first-child .row-badge{color:var(--ink)!important}
 .px-thumb-ic{background:var(--ink);color:var(--gold-l);display:flex;align-items:center;justify-content:center}
 .px-thumb-ic svg.i{width:28px;height:28px;stroke-width:1.6}
+
+/* captain sign-up banner in the redesign (dark glass, gold icon, title visible) */
+#screen-home .cap-banner{margin:10px 0 0!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(201,169,110,.38)!important;border-left:1px solid rgba(201,169,110,.38)!important;box-shadow:none!important;border-radius:18px!important;padding:14px 14px!important;color:#fff!important}
+#screen-home .cap-banner h3{color:#fff!important;font-size:14.5px!important;font-weight:700!important;margin:0 0 3px!important}
+#screen-home .cap-banner p{color:rgba(255,255,255,.62)!important;font-size:12.5px!important}
+#screen-home .cap-banner .badge{background:rgba(201,169,110,.16)!important;color:var(--gold)!important;border-radius:12px!important}
+#screen-home .cap-banner .cb-chev{color:rgba(255,255,255,.4)!important}
