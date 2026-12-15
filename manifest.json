@@ -3,8 +3,8 @@
   "short_name": "Guest Services Hub",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#eafaf6",
-  "theme_color": "#eafaf6",
+  "background_color": "#0E1B2C",
+  "theme_color": "#0E1B2C",
   "orientation": "portrait",
   "icons": [
     { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },

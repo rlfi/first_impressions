@@ -1,8 +1,8 @@
 import re
-src = open('index.html').read()
+src = open('preview-src/base.html').read()  # source of the app (the old design); build writes index.html
 theme = open('preview-src/theme.css').read()
 js = open('preview-src/app.js').read()
-s = src.replace("<title>", "<title>[Preview] ", 1)
+s = src
 s = s.replace("</style>", theme + "\n</style>", 1)
 
 # Home: photo hero + body container (Catch Team is just a link inside)
@@ -92,9 +92,8 @@ for rid, nm in [(3,'Guest Services – Main Entrance (Door K)'),(17,'Guest Servi
     key = f"{{id:{rid}, num:3, name:'Guest Services (Doors K, N, C & J)'"
     s = s.replace(key, f"{{id:{rid}, num:3, name:'{nm}'")
 
-# Home Screen: the preview gets its own manifest so the icon opens hub-preview.html, not the live app
-s = s.replace('<link rel="manifest" href="manifest.json">', '<link rel="manifest" href="manifest-preview.json?v=1">', 1)
-s = s.replace('<meta name="apple-mobile-web-app-title" content="ResLife Hub">', '<meta name="apple-mobile-web-app-title" content="Hub Preview">', 1)
+# Home Screen manifest (cache-busted)
+s = s.replace('<link rel="manifest" href="manifest.json">', '<link rel="manifest" href="manifest.json?v=2">', 1)
 
 # ---------- 2.2: compact navy headers on utility screens ----------
 def uxhead(eye, title, sub='', back=True, extra=''):
@@ -120,5 +119,7 @@ for page in ['catch-team.html','seating.html','sms-signup.html']:
 # JS at end of main script
 i = s.rfind("</script>")
 s = s[:i] + js + "\n" + s[i:]
-open('hub-preview.html', 'w').write(s)
+open('index.html', 'w').write(s)
+# old preview link: forward to the main app, keeping ?query and #hash
+open('hub-preview.html', 'w').write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ResLife Hub</title><script>location.replace("index.html"+location.search+location.hash)</script></head><body></body></html>')
 print("built")
