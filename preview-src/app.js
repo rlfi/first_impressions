@@ -112,6 +112,7 @@ function renderGuide(){
         <div class="px-items">${s.items.map((t,ii)=>{const on=pxChecks[si+'-'+ii];
           return `<div class="px-it ${on?'on':''}" onclick="pxChecks['${si}-${ii}']=!pxChecks['${si}-${ii}'];pxSaveChecks();renderGuide()"><div class="px-cb">${on?pxI('check'):''}</div><span>${t}</span></div>`;}).join('')}</div>
       </div>`;}).join('') +
+    doorMapSectionHTML() +
     `<div class="px-quote"><div>See a need.<br>Fill a need.</div><small>PHILIPPIANS 2:4</small></div>
      <button class="px-reset" onclick="if(confirm('Reset your checklist?')){pxChecks={};pxSaveChecks();renderGuide();}">Reset checklist</button><div style="height:20px"></div>`;
 }

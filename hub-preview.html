@@ -707,7 +707,20 @@
     0%,100%{transform:translateY(0);}
     50%{transform:translateY(-6px);}
   }
-  .doors-map{margin:12px 16px 6px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#fff;cursor:zoom-in}
+  .doors-sec-title{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 20px 8px}
+  .doors-map{position:relative;margin:0 16px 6px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#fff;cursor:zoom-in}
+  .doors-exp{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;background:rgba(14,27,44,.78);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:7px 12px 7px 10px}
+  .doors-exp svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .zoomer{position:fixed;inset:0;z-index:9999;background:#0b1520;display:none;flex-direction:column}
+  .zoomer.open{display:flex}
+  .zm-bar{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 14px 10px 18px;color:#fff;font-weight:700;font-size:16px}
+  .zm-btn{width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .zm-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+  .zm-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex}
+  .zm-scroll img{display:block;width:100%;height:auto;margin:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+  .zm-ctrls .zm-btn{background:rgba(11,21,32,.82);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .zm-ctrls{z-index:2;position:absolute;right:16px;bottom:calc(52px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+  .zm-hint{color:rgba(255,255,255,.55);font-size:12px;text-align:center;padding:8px 0 calc(12px + env(safe-area-inset-bottom))}
   .doors-map img{display:block;width:100%;height:auto}
   .doors-hint{font-size:12px;color:var(--muted);text-align:center;margin:4px 16px 14px}
   .door-badge{width:40px;height:40px;border-radius:12px;background:var(--teal);color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;flex:0 0 40px}
@@ -1181,15 +1194,6 @@ svg.i{stroke-width:1.8}
   </div>
 
   <!-- MORE -->
-  <div class="screen" id="screen-doors">
-    <div class="top-bar">
-      <button class="icon-btn" onclick="back()"><span id="icon-doors-back"></span></button>
-      <h1>Door Location Map</h1>
-      <div style="width:40px"></div>
-    </div>
-    <div class="scroll" id="doors-body"></div>
-  </div>
-
   <div class="screen" id="screen-more">
     <div class="top-bar left-align">
       <h1 style="text-align:left;">More</h1>
@@ -1250,7 +1254,7 @@ const staticIcons = {
   'icon-ministry-back':'back','icon-ministry-search':'search',
   'icon-mdetail-back':'back',
   'icon-guide-back':'back',
-  'icon-nursery-back':'back','icon-contacts-back':'back','icon-doors-back':'back','icon-captains-back':'back',
+  'icon-nursery-back':'back','icon-contacts-back':'back','icon-captains-back':'back',
   'icon-search-bar':'search','icon-chat-send':'send','icon-cover-chev':'chevron-up'
 };
 Object.entries(staticIcons).forEach(([id,name])=>{
@@ -1709,6 +1713,66 @@ const guideSections = [
   {icon:'people',color:'var(--purple)',bg:'var(--purple-bg)',title:'First-Time Visitors',
     items:['Bring first-time guests to the closest welcome desk','Introduce them to a Next Steps coach to begin the guest process']}
 ];
+/* ---------- DOOR LOCATION MAP (bottom of the Guide) ---------- */
+function doorMapSectionHTML(){
+  const lvl = {upper:'Main Level', main:'Level 1'};
+  const rows = guestDoors.map(L=>{
+    const f = doorGroups.upper.some(d=>d.letter===L) ? 'upper' : 'main';
+    const re = new RegExp('Door '+L+'\\b');
+    const near = rooms.filter(r=>re.test(r.entrance) && !/^Guest Services/.test(r.name)).map(r=>r.name.replace(/ \(.*\)$/,''));
+    const gs = rooms.some(r=>/^Guest Services/.test(r.name) && re.test(r.entrance));
+    return `<div class="list-row" style="cursor:default">
+      <div class="door-badge">${L}</div>
+      <div class="row-text"><h4>Door ${L}${L==='K'?' · Main Entrance':L==='N'?' · Atrium Entrance':''}</h4>
+      <p>${lvl[f]}${near.length?' · '+near.join(', '):''}${gs?' · Guest Services desk':''}${L==='G'?' · not shown on the aerial map':''}</p></div>
+    </div>`;
+  }).join('');
+  return `<div id="door-map-section">
+    <div class="doors-sec-title">Door Location Map</div>
+    <div class="doors-map" onclick="openDoorMap()"><img src="doors-map.jpg" alt="Aerial campus map with door labels">
+      <span class="doors-exp"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Expand</span></div>
+    <div class="doors-hint">Tap the map to expand it. Pinch or double-tap to zoom.</div>
+    <div class="list-card">${rows}</div></div>`;
+}
+let zmScale = 1;
+function zmSet(s, cx, cy){
+  const sc = document.querySelector('.zm-scroll'), img = document.getElementById('zm-img');
+  zmScale = Math.max(1, Math.min(5, s));
+  const r = sc.getBoundingClientRect();
+  cx = (cx==null) ? r.width/2 : cx; cy = (cy==null) ? r.height/2 : cy;
+  const fx = (sc.scrollLeft + cx)/(img.offsetWidth||1), fy = (sc.scrollTop + cy)/(img.offsetHeight||1);
+  img.style.width = (zmScale*100)+'%';
+  sc.scrollLeft = fx*img.offsetWidth - cx; sc.scrollTop = fy*img.offsetHeight - cy;
+}
+function openDoorMap(){
+  let z = document.getElementById('zoomer');
+  if(!z){
+    const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>', P='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>', M='<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>';
+    document.body.insertAdjacentHTML('beforeend', `<div class="zoomer" id="zoomer">
+      <div class="zm-bar"><span>Door Location Map</span><button class="zm-btn" onclick="closeDoorMap()" aria-label="Close">${X}</button></div>
+      <div class="zm-scroll"><img id="zm-img" src="doors-map.jpg" alt="Aerial campus map with door labels"></div>
+      <div class="zm-ctrls"><button class="zm-btn" onclick="zmSet(zmScale*1.6)" aria-label="Zoom in">${P}</button><button class="zm-btn" onclick="zmSet(zmScale/1.6)" aria-label="Zoom out">${M}</button></div>
+      <div class="zm-hint">Pinch, double-tap, or use + / − to zoom</div></div>`);
+    z = document.getElementById('zoomer');
+    const sc = z.querySelector('.zm-scroll'); let d0=0, s0=1, lastTap=0;
+    const dist = t => Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY);
+    sc.addEventListener('touchstart', e=>{
+      if(e.touches.length===2){ d0=dist(e.touches); s0=zmScale; }
+      else if(e.touches.length===1){ const now=Date.now(); if(now-lastTap<300){ e.preventDefault(); const r=sc.getBoundingClientRect(); zmSet(zmScale>1.5?1:2.5, e.touches[0].clientX-r.left, e.touches[0].clientY-r.top); } lastTap=now; }
+    }, {passive:false});
+    sc.addEventListener('touchmove', e=>{
+      if(e.touches.length===2 && d0){ e.preventDefault(); const r=sc.getBoundingClientRect();
+        zmSet(s0*dist(e.touches)/d0, (e.touches[0].clientX+e.touches[1].clientX)/2-r.left, (e.touches[0].clientY+e.touches[1].clientY)/2-r.top); }
+    }, {passive:false});
+    sc.addEventListener('touchend', e=>{ if(e.touches.length<2) d0=0; });
+    sc.addEventListener('dblclick', e=>{ const r=sc.getBoundingClientRect(); zmSet(zmScale>1.5?1:2.5, e.clientX-r.left, e.clientY-r.top); });
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDoorMap(); });
+  }
+  zmScale = 1; document.getElementById('zm-img').style.width='100%';
+  z.classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeDoorMap(){ const z=document.getElementById('zoomer'); if(z) z.classList.remove('open'); document.body.style.overflow=''; }
+function showDoorMap(){ go('guide'); setTimeout(()=>{ const el=document.getElementById('door-map-section'); if(el) el.scrollIntoView({behavior:'smooth'}); },150); }
 document.getElementById('guide-body').innerHTML = guideSections.map((s,si)=>`
   <div class="info-card">
     <div class="ic-head">${badgeIcon(s.icon,s.color,s.bg,34)}<h4>${s.title}</h4></div>
@@ -1724,7 +1788,7 @@ document.getElementById('guide-body').innerHTML = guideSections.map((s,si)=>`
   <div class="mission-banner" style="margin:16px;">
     <div class="m-title">MISSION</div>
     <div class="m-body">See A Need Fill A Need - Phil 2:4</div>
-  </div>`;
+  </div>` + doorMapSectionHTML();
 function toggleCheck(si,ii){
   const row = document.getElementById(`check-${si}-${ii}`);
   row.classList.toggle('checked');
@@ -1910,7 +1974,6 @@ function showCaptainCategory(key){
 }
 renderCaptainCategories();
 const moreLinks = [
-  {icon:'map', color:'var(--teal-dark)', bg:'var(--teal-pale)', title:'Door Location Map', sub:'Every guest door on campus', go:'doors'},
   {icon:'heart', color:'var(--orange)', bg:'var(--orange-bg)', title:'Guest Experience Guide', sub:'Best practices & steps', go:'guide'},
   {icon:'baby', color:'var(--red)', bg:'var(--red-bg)', title:'Nursery Rooms', sub:'Find age & room', go:'nursery'},
   {icon:'external', color:'var(--teal-dark)', bg:'var(--teal-pale)', title:'Team Captain Site', sub:'', external:'https://drive.google.com/drive/folders/1jf-SD4vZ0hSmhBbXrbgbZK6mlgHxPMwu'}
@@ -1938,27 +2001,7 @@ searchIndex.push({type:'FAQ',title:'Emergency Procedures',sub:'Call 616.534.4923
 searchIndex.push({type:'FAQ',title:'Lost & Found',sub:'Front Office, Door G',action:()=>go('contacts'), icon:'bag',color:'var(--orange)',bg:'var(--orange-bg)'});
 searchIndex.push({type:'FAQ',title:'Pastoral Care',sub:'616.524.9121',action:()=>go('contacts'), icon:'people',color:'var(--purple)',bg:'var(--purple-bg)'});
 
-/* ---------- DOOR LOCATION MAP ---------- */
-function renderDoors(){
-  const lvl = {upper:'Main Level', main:'Level 1'};
-  const rows = guestDoors.map(L=>{
-    const f = doorGroups.upper.some(d=>d.letter===L) ? 'upper' : 'main';
-    const near = rooms.filter(r=>new RegExp('Door '+L+'\\b').test(r.entrance) && !/^Guest Services/.test(r.name)).map(r=>r.name.replace(/ \(.*\)$/,''));
-    const gs = rooms.some(r=>/^Guest Services/.test(r.name) && new RegExp('Door '+L+'\\b').test(r.entrance));
-    const onAerial = L!=='G';
-    return `<div class="list-row" style="cursor:default">
-      <div class="door-badge">${L}</div>
-      <div class="row-text"><h4>Door ${L}${L==='K'?' · Main Entrance':L==='N'?' · Atrium Entrance':''}</h4>
-      <p>${lvl[f]}${near.length?' · '+near.join(', '):''}${gs?' · Guest Services desk':''}${onAerial?'':' · not shown on the aerial map'}</p></div>
-    </div>`;
-  }).join('');
-  document.getElementById('doors-body').innerHTML = `
-    <div class="doors-map" onclick="window.open('doors-map.jpg','_blank')"><img src="doors-map.jpg" alt="Aerial campus map with door labels"></div>
-    <div class="doors-hint">Tap the map to open it full size and zoom in.</div>
-    <div class="list-card">${rows}</div>`;
-}
-renderDoors();
-searchIndex.push({type:'FAQ',title:'Door Location Map',sub:'Aerial map of every guest door',action:()=>go('doors'), icon:'map',color:'var(--teal-dark)',bg:'var(--teal-pale)'});
+searchIndex.push({type:'FAQ',title:'Door Location Map',sub:'Aerial map of every guest door',action:()=>showDoorMap(), icon:'map',color:'var(--teal-dark)',bg:'var(--teal-pale)'});
 
 function searchFor(q){
   document.getElementById('search-input').value = q;
@@ -2233,6 +2276,7 @@ function renderGuide(){
         <div class="px-items">${s.items.map((t,ii)=>{const on=pxChecks[si+'-'+ii];
           return `<div class="px-it ${on?'on':''}" onclick="pxChecks['${si}-${ii}']=!pxChecks['${si}-${ii}'];pxSaveChecks();renderGuide()"><div class="px-cb">${on?pxI('check'):''}</div><span>${t}</span></div>`;}).join('')}</div>
       </div>`;}).join('') +
+    doorMapSectionHTML() +
     `<div class="px-quote"><div>See a need.<br>Fill a need.</div><small>PHILIPPIANS 2:4</small></div>
      <button class="px-reset" onclick="if(confirm('Reset your checklist?')){pxChecks={};pxSaveChecks();renderGuide();}">Reset checklist</button><div style="height:20px"></div>`;
 }
