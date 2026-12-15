@@ -17,3 +17,4 @@ photos/reskids-white.png: ResKids logo, provided by Mikey
 photos/iglesia-vida.jpg: Iglesia Vida graphic, provided by Mikey
 photos/growth-track.jpg: Next Steps Growth Track graphic, provided by Mikey
 photos/doors/: door photos provided by Mikey (door-k.jpg)
+photos/sunday-night.jpg: Sunday night service photo, provided by Mikey
